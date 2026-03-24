@@ -1,0 +1,246 @@
+{
+  "id": "science_technology",
+  "displayName": "Science & Technology",
+  "words": [
+    {
+      "word": "Quantum Entanglement",
+      "hints": [
+        "trade-offs emerge between speed and accuracy",
+        "infrastructure constraints influence adoption",
+        "standards and protocols enable interoperability"
+      ]
+    },
+    {
+      "word": "Neural Network",
+      "hints": [
+        "breakthroughs usually follow incremental advances",
+        "modeling choices shape expected outcomes",
+        "research papers refine definitions over time"
+      ]
+    },
+    {
+      "word": "CRISPR",
+      "hints": [
+        "trade-offs emerge between speed and accuracy",
+        "standards and protocols enable interoperability",
+        "infrastructure constraints influence adoption"
+      ]
+    },
+    {
+      "word": "Blockchain",
+      "hints": [
+        "scaling from lab to deployment is nontrivial",
+        "breakthroughs usually follow incremental advances",
+        "research papers refine definitions over time"
+      ]
+    },
+    {
+      "word": "Dark Matter",
+      "hints": [
+        "core understanding depends on underlying mechanisms",
+        "modeling choices shape expected outcomes",
+        "scaling from lab to deployment is nontrivial"
+      ]
+    },
+    {
+      "word": "Machine Learning",
+      "hints": [
+        "real-world applications expose practical limits",
+        "standards and protocols enable interoperability",
+        "trade-offs emerge between speed and accuracy"
+      ]
+    },
+    {
+      "word": "Nanotechnology",
+      "hints": [
+        "modeling choices shape expected outcomes",
+        "failure modes reveal design assumptions",
+        "breakthroughs usually follow incremental advances"
+      ]
+    },
+    {
+      "word": "Photosynthesis",
+      "hints": [
+        "breakthroughs usually follow incremental advances",
+        "standards and protocols enable interoperability",
+        "research papers refine definitions over time"
+      ]
+    },
+    {
+      "word": "Superconductor",
+      "hints": [
+        "real-world applications expose practical limits",
+        "core understanding depends on underlying mechanisms",
+        "measurement precision changes interpretation"
+      ]
+    },
+    {
+      "word": "Genome Sequencing",
+      "hints": [
+        "scaling from lab to deployment is nontrivial",
+        "interdisciplinary work often drives progress",
+        "modeling choices shape expected outcomes"
+      ]
+    },
+    {
+      "word": "Quantum Computing",
+      "hints": [
+        "interdisciplinary work often drives progress",
+        "real-world applications expose practical limits",
+        "research papers refine definitions over time"
+      ]
+    },
+    {
+      "word": "Renewable Energy",
+      "hints": [
+        "trade-offs emerge between speed and accuracy",
+        "breakthroughs usually follow incremental advances",
+        "real-world applications expose practical limits"
+      ]
+    },
+    {
+      "word": "Particle Accelerator",
+      "hints": [
+        "measurement precision changes interpretation",
+        "research papers refine definitions over time",
+        "trade-offs emerge between speed and accuracy"
+      ]
+    },
+    {
+      "word": "Cloud Computing",
+      "hints": [
+        "measurement precision changes interpretation",
+        "standards and protocols enable interoperability",
+        "modeling choices shape expected outcomes"
+      ]
+    },
+    {
+      "word": "Cybersecurity",
+      "hints": [
+        "scaling from lab to deployment is nontrivial",
+        "research papers refine definitions over time",
+        "modeling choices shape expected outcomes"
+      ]
+    },
+    {
+      "word": "Lithium Battery",
+      "hints": [
+        "breakthroughs usually follow incremental advances",
+        "scaling from lab to deployment is nontrivial",
+        "failure modes reveal design assumptions"
+      ]
+    },
+    {
+      "word": "Semiconductor",
+      "hints": [
+        "core understanding depends on underlying mechanisms",
+        "failure modes reveal design assumptions",
+        "interdisciplinary work often drives progress"
+      ]
+    },
+    {
+      "word": "Encryption",
+      "hints": [
+        "scaling from lab to deployment is nontrivial",
+        "trade-offs emerge between speed and accuracy",
+        "interdisciplinary work often drives progress"
+      ]
+    },
+    {
+      "word": "Bioinformatics",
+      "hints": [
+        "trade-offs emerge between speed and accuracy",
+        "infrastructure constraints influence adoption",
+        "failure modes reveal design assumptions"
+      ]
+    },
+    {
+      "word": "Telescope Array",
+      "hints": [
+        "trade-offs emerge between speed and accuracy",
+        "research papers refine definitions over time",
+        "modeling choices shape expected outcomes"
+      ]
+    },
+    {
+      "word": "Fusion Reactor",
+      "hints": [
+        "core understanding depends on underlying mechanisms",
+        "modeling choices shape expected outcomes",
+        "scaling from lab to deployment is nontrivial"
+      ]
+    },
+    {
+      "word": "Signal Processing",
+      "hints": [
+        "failure modes reveal design assumptions",
+        "standards and protocols enable interoperability",
+        "measurement precision changes interpretation"
+      ]
+    },
+    {
+      "word": "Robotics",
+      "hints": [
+        "breakthroughs usually follow incremental advances",
+        "scaling from lab to deployment is nontrivial",
+        "research papers refine definitions over time"
+      ]
+    },
+    {
+      "word": "Exoplanet",
+      "hints": [
+        "scaling from lab to deployment is nontrivial",
+        "measurement precision changes interpretation",
+        "failure modes reveal design assumptions"
+      ]
+    },
+    {
+      "word": "Data Center",
+      "hints": [
+        "modeling choices shape expected outcomes",
+        "standards and protocols enable interoperability",
+        "scaling from lab to deployment is nontrivial"
+      ]
+    },
+    {
+      "word": "Distributed System",
+      "hints": [
+        "failure modes reveal design assumptions",
+        "modeling choices shape expected outcomes",
+        "core understanding depends on underlying mechanisms"
+      ]
+    },
+    {
+      "word": "Thermodynamics",
+      "hints": [
+        "trade-offs emerge between speed and accuracy",
+        "breakthroughs usually follow incremental advances",
+        "modeling choices shape expected outcomes"
+      ]
+    },
+    {
+      "word": "Genetic Drift",
+      "hints": [
+        "failure modes reveal design assumptions",
+        "standards and protocols enable interoperability",
+        "core understanding depends on underlying mechanisms"
+      ]
+    },
+    {
+      "word": "Microprocessor",
+      "hints": [
+        "trade-offs emerge between speed and accuracy",
+        "real-world applications expose practical limits",
+        "research papers refine definitions over time"
+      ]
+    },
+    {
+      "word": "Optical Fiber",
+      "hints": [
+        "standards and protocols enable interoperability",
+        "research papers refine definitions over time",
+        "failure modes reveal design assumptions"
+      ]
+    }
+  ]
+}

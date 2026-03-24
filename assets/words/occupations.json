@@ -1,0 +1,246 @@
+{
+  "id": "occupations",
+  "displayName": "Occupations",
+  "words": [
+    {
+      "word": "Architect",
+      "hints": [
+        "field experience changes judgment under pressure",
+        "tools and documentation are central to quality",
+        "specialized jargon signals domain fluency"
+      ]
+    },
+    {
+      "word": "Paramedic",
+      "hints": [
+        "continuing education keeps practice current",
+        "specialized jargon signals domain fluency",
+        "coordination with other roles is routine"
+      ]
+    },
+    {
+      "word": "Journalist",
+      "hints": [
+        "coordination with other roles is routine",
+        "daily workflow is driven by deadlines and standards",
+        "problem-solving style varies by setting"
+      ]
+    },
+    {
+      "word": "Carpenter",
+      "hints": [
+        "certification or licensing often gates entry",
+        "continuing education keeps practice current",
+        "specialized jargon signals domain fluency"
+      ]
+    },
+    {
+      "word": "Accountant",
+      "hints": [
+        "field experience changes judgment under pressure",
+        "certification or licensing often gates entry",
+        "specialized jargon signals domain fluency"
+      ]
+    },
+    {
+      "word": "Chef",
+      "hints": [
+        "client or patient communication is a core skill",
+        "specialized jargon signals domain fluency",
+        "certification or licensing often gates entry"
+      ]
+    },
+    {
+      "word": "Pilot",
+      "hints": [
+        "tools and documentation are central to quality",
+        "specialized jargon signals domain fluency",
+        "coordination with other roles is routine"
+      ]
+    },
+    {
+      "word": "Pharmacist",
+      "hints": [
+        "field experience changes judgment under pressure",
+        "client or patient communication is a core skill",
+        "certification or licensing often gates entry"
+      ]
+    },
+    {
+      "word": "Electrician",
+      "hints": [
+        "client or patient communication is a core skill",
+        "field experience changes judgment under pressure",
+        "small errors can have outsized consequences"
+      ]
+    },
+    {
+      "word": "Translator",
+      "hints": [
+        "field experience changes judgment under pressure",
+        "daily workflow is driven by deadlines and standards",
+        "regulatory context affects everyday tasks"
+      ]
+    },
+    {
+      "word": "Dentist",
+      "hints": [
+        "small errors can have outsized consequences",
+        "ethical guidelines shape decision-making",
+        "client or patient communication is a core skill"
+      ]
+    },
+    {
+      "word": "Lawyer",
+      "hints": [
+        "continuing education keeps practice current",
+        "ethical guidelines shape decision-making",
+        "small errors can have outsized consequences"
+      ]
+    },
+    {
+      "word": "Nurse",
+      "hints": [
+        "problem-solving style varies by setting",
+        "tools and documentation are central to quality",
+        "client or patient communication is a core skill"
+      ]
+    },
+    {
+      "word": "Firefighter",
+      "hints": [
+        "small errors can have outsized consequences",
+        "tools and documentation are central to quality",
+        "regulatory context affects everyday tasks"
+      ]
+    },
+    {
+      "word": "Animator",
+      "hints": [
+        "specialized jargon signals domain fluency",
+        "certification or licensing often gates entry",
+        "tools and documentation are central to quality"
+      ]
+    },
+    {
+      "word": "Data Analyst",
+      "hints": [
+        "tools and documentation are central to quality",
+        "ethical guidelines shape decision-making",
+        "coordination with other roles is routine"
+      ]
+    },
+    {
+      "word": "Urban Planner",
+      "hints": [
+        "regulatory context affects everyday tasks",
+        "certification or licensing often gates entry",
+        "problem-solving style varies by setting"
+      ]
+    },
+    {
+      "word": "Mechanic",
+      "hints": [
+        "specialized jargon signals domain fluency",
+        "field experience changes judgment under pressure",
+        "small errors can have outsized consequences"
+      ]
+    },
+    {
+      "word": "Social Worker",
+      "hints": [
+        "coordination with other roles is routine",
+        "small errors can have outsized consequences",
+        "specialized jargon signals domain fluency"
+      ]
+    },
+    {
+      "word": "Meteorologist",
+      "hints": [
+        "tools and documentation are central to quality",
+        "continuing education keeps practice current",
+        "regulatory context affects everyday tasks"
+      ]
+    },
+    {
+      "word": "Librarian",
+      "hints": [
+        "client or patient communication is a core skill",
+        "daily workflow is driven by deadlines and standards",
+        "small errors can have outsized consequences"
+      ]
+    },
+    {
+      "word": "Geologist",
+      "hints": [
+        "problem-solving style varies by setting",
+        "coordination with other roles is routine",
+        "continuing education keeps practice current"
+      ]
+    },
+    {
+      "word": "Therapist",
+      "hints": [
+        "certification or licensing often gates entry",
+        "coordination with other roles is routine",
+        "small errors can have outsized consequences"
+      ]
+    },
+    {
+      "word": "Plumber",
+      "hints": [
+        "tools and documentation are central to quality",
+        "continuing education keeps practice current",
+        "small errors can have outsized consequences"
+      ]
+    },
+    {
+      "word": "Teacher",
+      "hints": [
+        "certification or licensing often gates entry",
+        "problem-solving style varies by setting",
+        "small errors can have outsized consequences"
+      ]
+    },
+    {
+      "word": "Veterinarian",
+      "hints": [
+        "regulatory context affects everyday tasks",
+        "tools and documentation are central to quality",
+        "problem-solving style varies by setting"
+      ]
+    },
+    {
+      "word": "Sommelier",
+      "hints": [
+        "continuing education keeps practice current",
+        "regulatory context affects everyday tasks",
+        "client or patient communication is a core skill"
+      ]
+    },
+    {
+      "word": "UX Researcher",
+      "hints": [
+        "daily workflow is driven by deadlines and standards",
+        "tools and documentation are central to quality",
+        "problem-solving style varies by setting"
+      ]
+    },
+    {
+      "word": "Archaeologist",
+      "hints": [
+        "tools and documentation are central to quality",
+        "client or patient communication is a core skill",
+        "problem-solving style varies by setting"
+      ]
+    },
+    {
+      "word": "Actuary",
+      "hints": [
+        "problem-solving style varies by setting",
+        "certification or licensing often gates entry",
+        "coordination with other roles is routine"
+      ]
+    }
+  ]
+}

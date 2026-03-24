@@ -1,0 +1,246 @@
+{
+  "id": "animals",
+  "displayName": "Animals",
+  "words": [
+    {
+      "word": "Axolotl",
+      "hints": [
+        "diet clues often reveal ecological role",
+        "predator-prey balance shapes local population",
+        "breeding rituals are surprisingly specialized"
+      ]
+    },
+    {
+      "word": "Capybara",
+      "hints": [
+        "social structure varies widely by environment",
+        "conservation status affects research priority",
+        "vocalization or signaling method is distinctive"
+      ]
+    },
+    {
+      "word": "Komodo Dragon",
+      "hints": [
+        "camouflage strategy is central to survival",
+        "field guides emphasize habitat adaptation details",
+        "movement pattern helps identification in the wild"
+      ]
+    },
+    {
+      "word": "Snow Leopard",
+      "hints": [
+        "breeding rituals are surprisingly specialized",
+        "camouflage strategy is central to survival",
+        "diet clues often reveal ecological role"
+      ]
+    },
+    {
+      "word": "Octopus",
+      "hints": [
+        "breeding rituals are surprisingly specialized",
+        "camouflage strategy is central to survival",
+        "conservation status affects research priority"
+      ]
+    },
+    {
+      "word": "Emperor Penguin",
+      "hints": [
+        "field guides emphasize habitat adaptation details",
+        "breeding rituals are surprisingly specialized",
+        "camouflage strategy is central to survival"
+      ]
+    },
+    {
+      "word": "Red Panda",
+      "hints": [
+        "social structure varies widely by environment",
+        "camouflage strategy is central to survival",
+        "conservation status affects research priority"
+      ]
+    },
+    {
+      "word": "Orangutan",
+      "hints": [
+        "diet clues often reveal ecological role",
+        "social structure varies widely by environment",
+        "camouflage strategy is central to survival"
+      ]
+    },
+    {
+      "word": "Fennec Fox",
+      "hints": [
+        "diet clues often reveal ecological role",
+        "tracking signs are easier than direct sightings",
+        "field guides emphasize habitat adaptation details"
+      ]
+    },
+    {
+      "word": "Blue Whale",
+      "hints": [
+        "juvenile traits differ sharply from adults",
+        "tracking signs are easier than direct sightings",
+        "conservation status affects research priority"
+      ]
+    },
+    {
+      "word": "Sea Otter",
+      "hints": [
+        "behavior shifts noticeably between seasons",
+        "juvenile traits differ sharply from adults",
+        "social structure varies widely by environment"
+      ]
+    },
+    {
+      "word": "Armadillo",
+      "hints": [
+        "movement pattern helps identification in the wild",
+        "field guides emphasize habitat adaptation details",
+        "vocalization or signaling method is distinctive"
+      ]
+    },
+    {
+      "word": "Meerkat",
+      "hints": [
+        "tracking signs are easier than direct sightings",
+        "conservation status affects research priority",
+        "vocalization or signaling method is distinctive"
+      ]
+    },
+    {
+      "word": "Pangolin",
+      "hints": [
+        "breeding rituals are surprisingly specialized",
+        "behavior shifts noticeably between seasons",
+        "movement pattern helps identification in the wild"
+      ]
+    },
+    {
+      "word": "Narwhal",
+      "hints": [
+        "social structure varies widely by environment",
+        "movement pattern helps identification in the wild",
+        "conservation status affects research priority"
+      ]
+    },
+    {
+      "word": "Manta Ray",
+      "hints": [
+        "field guides emphasize habitat adaptation details",
+        "tracking signs are easier than direct sightings",
+        "diet clues often reveal ecological role"
+      ]
+    },
+    {
+      "word": "Salamander",
+      "hints": [
+        "diet clues often reveal ecological role",
+        "predator-prey balance shapes local population",
+        "field guides emphasize habitat adaptation details"
+      ]
+    },
+    {
+      "word": "Hedgehog",
+      "hints": [
+        "camouflage strategy is central to survival",
+        "diet clues often reveal ecological role",
+        "breeding rituals are surprisingly specialized"
+      ]
+    },
+    {
+      "word": "Koala",
+      "hints": [
+        "vocalization or signaling method is distinctive",
+        "behavior shifts noticeably between seasons",
+        "predator-prey balance shapes local population"
+      ]
+    },
+    {
+      "word": "Gorilla",
+      "hints": [
+        "tracking signs are easier than direct sightings",
+        "behavior shifts noticeably between seasons",
+        "conservation status affects research priority"
+      ]
+    },
+    {
+      "word": "Cheetah",
+      "hints": [
+        "behavior shifts noticeably between seasons",
+        "social structure varies widely by environment",
+        "movement pattern helps identification in the wild"
+      ]
+    },
+    {
+      "word": "Jaguar",
+      "hints": [
+        "conservation status affects research priority",
+        "vocalization or signaling method is distinctive",
+        "movement pattern helps identification in the wild"
+      ]
+    },
+    {
+      "word": "Lynx",
+      "hints": [
+        "behavior shifts noticeably between seasons",
+        "breeding rituals are surprisingly specialized",
+        "diet clues often reveal ecological role"
+      ]
+    },
+    {
+      "word": "Flamingo",
+      "hints": [
+        "social structure varies widely by environment",
+        "field guides emphasize habitat adaptation details",
+        "diet clues often reveal ecological role"
+      ]
+    },
+    {
+      "word": "Osprey",
+      "hints": [
+        "diet clues often reveal ecological role",
+        "field guides emphasize habitat adaptation details",
+        "breeding rituals are surprisingly specialized"
+      ]
+    },
+    {
+      "word": "Hornbill",
+      "hints": [
+        "juvenile traits differ sharply from adults",
+        "breeding rituals are surprisingly specialized",
+        "conservation status affects research priority"
+      ]
+    },
+    {
+      "word": "Wombat",
+      "hints": [
+        "movement pattern helps identification in the wild",
+        "predator-prey balance shapes local population",
+        "camouflage strategy is central to survival"
+      ]
+    },
+    {
+      "word": "Mole",
+      "hints": [
+        "behavior shifts noticeably between seasons",
+        "movement pattern helps identification in the wild",
+        "field guides emphasize habitat adaptation details"
+      ]
+    },
+    {
+      "word": "Tarantula",
+      "hints": [
+        "predator-prey balance shapes local population",
+        "social structure varies widely by environment",
+        "camouflage strategy is central to survival"
+      ]
+    },
+    {
+      "word": "Chameleon",
+      "hints": [
+        "movement pattern helps identification in the wild",
+        "social structure varies widely by environment",
+        "vocalization or signaling method is distinctive"
+      ]
+    }
+  ]
+}

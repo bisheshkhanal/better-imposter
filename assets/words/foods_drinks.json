@@ -1,0 +1,246 @@
+{
+  "id": "foods_drinks",
+  "displayName": "Foods & Drinks",
+  "words": [
+    {
+      "word": "Espresso",
+      "hints": [
+        "preparation vocabulary reveals expertise quickly",
+        "pairing choices can transform the full experience",
+        "technique matters more than ingredient count"
+      ]
+    },
+    {
+      "word": "Sushi",
+      "hints": [
+        "texture is a bigger signal than appearance",
+        "small mistakes in sequence change the result",
+        "preparation vocabulary reveals expertise quickly"
+      ]
+    },
+    {
+      "word": "Paella",
+      "hints": [
+        "often linked to comfort and ritual",
+        "technique matters more than ingredient count",
+        "pairing choices can transform the full experience"
+      ]
+    },
+    {
+      "word": "Kimchi",
+      "hints": [
+        "best versions rely on subtle finishing touches",
+        "often linked to comfort and ritual",
+        "regional variations spark heated debates"
+      ]
+    },
+    {
+      "word": "Croissant",
+      "hints": [
+        "texture is a bigger signal than appearance",
+        "regional variations spark heated debates",
+        "technique matters more than ingredient count"
+      ]
+    },
+    {
+      "word": "Tiramisu",
+      "hints": [
+        "preparation vocabulary reveals expertise quickly",
+        "traditional service style carries cultural weight",
+        "pairing choices can transform the full experience"
+      ]
+    },
+    {
+      "word": "Miso Soup",
+      "hints": [
+        "often linked to comfort and ritual",
+        "preparation vocabulary reveals expertise quickly",
+        "specialty shops guard their method closely"
+      ]
+    },
+    {
+      "word": "Gnocchi",
+      "hints": [
+        "regional variations spark heated debates",
+        "technique matters more than ingredient count",
+        "quality depends on timing and temperature control"
+      ]
+    },
+    {
+      "word": "Falafel",
+      "hints": [
+        "quality depends on timing and temperature control",
+        "traditional service style carries cultural weight",
+        "specialty shops guard their method closely"
+      ]
+    },
+    {
+      "word": "Pho",
+      "hints": [
+        "specialty shops guard their method closely",
+        "quality depends on timing and temperature control",
+        "often linked to comfort and ritual"
+      ]
+    },
+    {
+      "word": "Ramen",
+      "hints": [
+        "regional variations spark heated debates",
+        "small mistakes in sequence change the result",
+        "often judged by balance rather than intensity"
+      ]
+    },
+    {
+      "word": "Churros",
+      "hints": [
+        "preparation vocabulary reveals expertise quickly",
+        "technique matters more than ingredient count",
+        "small mistakes in sequence change the result"
+      ]
+    },
+    {
+      "word": "Risotto",
+      "hints": [
+        "often linked to comfort and ritual",
+        "specialty shops guard their method closely",
+        "best versions rely on subtle finishing touches"
+      ]
+    },
+    {
+      "word": "Baklava",
+      "hints": [
+        "quality depends on timing and temperature control",
+        "technique matters more than ingredient count",
+        "best versions rely on subtle finishing touches"
+      ]
+    },
+    {
+      "word": "Ceviche",
+      "hints": [
+        "often linked to comfort and ritual",
+        "texture is a bigger signal than appearance",
+        "pairing choices can transform the full experience"
+      ]
+    },
+    {
+      "word": "Sourdough",
+      "hints": [
+        "traditional service style carries cultural weight",
+        "often linked to comfort and ritual",
+        "preparation vocabulary reveals expertise quickly"
+      ]
+    },
+    {
+      "word": "Pesto",
+      "hints": [
+        "quality depends on timing and temperature control",
+        "traditional service style carries cultural weight",
+        "often linked to comfort and ritual"
+      ]
+    },
+    {
+      "word": "Gazpacho",
+      "hints": [
+        "traditional service style carries cultural weight",
+        "specialty shops guard their method closely",
+        "quality depends on timing and temperature control"
+      ]
+    },
+    {
+      "word": "Bruschetta",
+      "hints": [
+        "often judged by balance rather than intensity",
+        "often linked to comfort and ritual",
+        "texture is a bigger signal than appearance"
+      ]
+    },
+    {
+      "word": "Matcha Latte",
+      "hints": [
+        "regional variations spark heated debates",
+        "preparation vocabulary reveals expertise quickly",
+        "quality depends on timing and temperature control"
+      ]
+    },
+    {
+      "word": "Shakshuka",
+      "hints": [
+        "texture is a bigger signal than appearance",
+        "often judged by balance rather than intensity",
+        "best versions rely on subtle finishing touches"
+      ]
+    },
+    {
+      "word": "Dumplings",
+      "hints": [
+        "preparation vocabulary reveals expertise quickly",
+        "often judged by balance rather than intensity",
+        "pairing choices can transform the full experience"
+      ]
+    },
+    {
+      "word": "Biryani",
+      "hints": [
+        "quality depends on timing and temperature control",
+        "texture is a bigger signal than appearance",
+        "often linked to comfort and ritual"
+      ]
+    },
+    {
+      "word": "Bibimbap",
+      "hints": [
+        "specialty shops guard their method closely",
+        "regional variations spark heated debates",
+        "preparation vocabulary reveals expertise quickly"
+      ]
+    },
+    {
+      "word": "Focaccia",
+      "hints": [
+        "regional variations spark heated debates",
+        "preparation vocabulary reveals expertise quickly",
+        "often judged by balance rather than intensity"
+      ]
+    },
+    {
+      "word": "Gelato",
+      "hints": [
+        "often linked to comfort and ritual",
+        "technique matters more than ingredient count",
+        "texture is a bigger signal than appearance"
+      ]
+    },
+    {
+      "word": "Hummus",
+      "hints": [
+        "often linked to comfort and ritual",
+        "pairing choices can transform the full experience",
+        "specialty shops guard their method closely"
+      ]
+    },
+    {
+      "word": "Udon",
+      "hints": [
+        "specialty shops guard their method closely",
+        "regional variations spark heated debates",
+        "technique matters more than ingredient count"
+      ]
+    },
+    {
+      "word": "Tempura",
+      "hints": [
+        "traditional service style carries cultural weight",
+        "pairing choices can transform the full experience",
+        "small mistakes in sequence change the result"
+      ]
+    },
+    {
+      "word": "Lassi",
+      "hints": [
+        "often judged by balance rather than intensity",
+        "technique matters more than ingredient count",
+        "best versions rely on subtle finishing touches"
+      ]
+    }
+  ]
+}

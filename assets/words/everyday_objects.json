@@ -1,0 +1,246 @@
+{
+  "id": "everyday_objects",
+  "displayName": "Everyday Objects",
+  "words": [
+    {
+      "word": "Umbrella",
+      "hints": [
+        "frequent target of office-supply borrowing",
+        "easy to misplace when routines get hectic",
+        "small maintenance habits extend its lifespan"
+      ]
+    },
+    {
+      "word": "Stapler",
+      "hints": [
+        "usually replaced after gradual performance drop",
+        "often forgotten until an inconvenient moment",
+        "mentioned in decluttering checklists"
+      ]
+    },
+    {
+      "word": "Flashlight",
+      "hints": [
+        "becomes noticeable only when missing",
+        "often forgotten until an inconvenient moment",
+        "usually replaced after gradual performance drop"
+      ]
+    },
+    {
+      "word": "Toothbrush",
+      "hints": [
+        "associated with portability over luxury",
+        "mentioned in decluttering checklists",
+        "small maintenance habits extend its lifespan"
+      ]
+    },
+    {
+      "word": "Backpack",
+      "hints": [
+        "usually replaced after gradual performance drop",
+        "easy to misplace when routines get hectic",
+        "mentioned in decluttering checklists"
+      ]
+    },
+    {
+      "word": "Keychain",
+      "hints": [
+        "mentioned in decluttering checklists",
+        "shows up in drawer-organization debates",
+        "easy to misplace when routines get hectic"
+      ]
+    },
+    {
+      "word": "Notebook",
+      "hints": [
+        "common source of household wear and tear",
+        "linked to quick fixes rather than major repairs",
+        "small maintenance habits extend its lifespan"
+      ]
+    },
+    {
+      "word": "Scissors",
+      "hints": [
+        "frequently bundled in starter kits",
+        "frequent target of office-supply borrowing",
+        "easy to misplace when routines get hectic"
+      ]
+    },
+    {
+      "word": "Water Bottle",
+      "hints": [
+        "frequent target of office-supply borrowing",
+        "usually replaced after gradual performance drop",
+        "shows up in drawer-organization debates"
+      ]
+    },
+    {
+      "word": "Alarm Clock",
+      "hints": [
+        "frequently bundled in starter kits",
+        "shows up in drawer-organization debates",
+        "mentioned in decluttering checklists"
+      ]
+    },
+    {
+      "word": "Extension Cord",
+      "hints": [
+        "usually replaced after gradual performance drop",
+        "frequent target of office-supply borrowing",
+        "associated with portability over luxury"
+      ]
+    },
+    {
+      "word": "Tape Measure",
+      "hints": [
+        "becomes noticeable only when missing",
+        "often forgotten until an inconvenient moment",
+        "easy to misplace when routines get hectic"
+      ]
+    },
+    {
+      "word": "Sewing Needle",
+      "hints": [
+        "frequently bundled in starter kits",
+        "small maintenance habits extend its lifespan",
+        "becomes noticeable only when missing"
+      ]
+    },
+    {
+      "word": "Screwdriver",
+      "hints": [
+        "becomes noticeable only when missing",
+        "small maintenance habits extend its lifespan",
+        "linked to quick fixes rather than major repairs"
+      ]
+    },
+    {
+      "word": "Laundry Basket",
+      "hints": [
+        "small maintenance habits extend its lifespan",
+        "common source of household wear and tear",
+        "mentioned in decluttering checklists"
+      ]
+    },
+    {
+      "word": "Coffee Mug",
+      "hints": [
+        "shows up in drawer-organization debates",
+        "common source of household wear and tear",
+        "usually replaced after gradual performance drop"
+      ]
+    },
+    {
+      "word": "Door Hinge",
+      "hints": [
+        "shows up in drawer-organization debates",
+        "frequent target of office-supply borrowing",
+        "becomes noticeable only when missing"
+      ]
+    },
+    {
+      "word": "Clothes Hanger",
+      "hints": [
+        "mentioned in decluttering checklists",
+        "often forgotten until an inconvenient moment",
+        "frequent target of office-supply borrowing"
+      ]
+    },
+    {
+      "word": "Cutting Board",
+      "hints": [
+        "easy to misplace when routines get hectic",
+        "linked to quick fixes rather than major repairs",
+        "frequently bundled in starter kits"
+      ]
+    },
+    {
+      "word": "Pencil Sharpener",
+      "hints": [
+        "easy to misplace when routines get hectic",
+        "small maintenance habits extend its lifespan",
+        "often forgotten until an inconvenient moment"
+      ]
+    },
+    {
+      "word": "Earbuds",
+      "hints": [
+        "common source of household wear and tear",
+        "mentioned in decluttering checklists",
+        "frequent target of office-supply borrowing"
+      ]
+    },
+    {
+      "word": "Power Strip",
+      "hints": [
+        "common source of household wear and tear",
+        "small maintenance habits extend its lifespan",
+        "usually replaced after gradual performance drop"
+      ]
+    },
+    {
+      "word": "Reusable Tote",
+      "hints": [
+        "small maintenance habits extend its lifespan",
+        "becomes noticeable only when missing",
+        "frequent target of office-supply borrowing"
+      ]
+    },
+    {
+      "word": "Raincoat",
+      "hints": [
+        "often forgotten until an inconvenient moment",
+        "becomes noticeable only when missing",
+        "easy to misplace when routines get hectic"
+      ]
+    },
+    {
+      "word": "Thermos",
+      "hints": [
+        "shows up in drawer-organization debates",
+        "usually replaced after gradual performance drop",
+        "easy to misplace when routines get hectic"
+      ]
+    },
+    {
+      "word": "Broom",
+      "hints": [
+        "mentioned in decluttering checklists",
+        "associated with portability over luxury",
+        "common source of household wear and tear"
+      ]
+    },
+    {
+      "word": "Dustpan",
+      "hints": [
+        "small maintenance habits extend its lifespan",
+        "easy to misplace when routines get hectic",
+        "frequent target of office-supply borrowing"
+      ]
+    },
+    {
+      "word": "Phone Charger",
+      "hints": [
+        "easy to misplace when routines get hectic",
+        "frequent target of office-supply borrowing",
+        "frequently bundled in starter kits"
+      ]
+    },
+    {
+      "word": "Sticky Notes",
+      "hints": [
+        "mentioned in decluttering checklists",
+        "shows up in drawer-organization debates",
+        "usually replaced after gradual performance drop"
+      ]
+    },
+    {
+      "word": "Umbrella Stand",
+      "hints": [
+        "becomes noticeable only when missing",
+        "usually replaced after gradual performance drop",
+        "shows up in drawer-organization debates"
+      ]
+    }
+  ]
+}

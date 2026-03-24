@@ -1,0 +1,246 @@
+{
+  "id": "countries_cities",
+  "displayName": "Countries & Cities",
+  "words": [
+    {
+      "word": "Japan",
+      "hints": [
+        "history and modern infrastructure coexist visibly",
+        "regional planning affects how visitors navigate",
+        "coastal or inland geography drives economic habits"
+      ]
+    },
+    {
+      "word": "Brazil",
+      "hints": [
+        "language mix shapes neighborhood identity",
+        "festival calendars signal cultural priorities",
+        "public squares or stations become social anchors"
+      ]
+    },
+    {
+      "word": "Canada",
+      "hints": [
+        "regional planning affects how visitors navigate",
+        "urban growth leaves visible historical seams",
+        "food markets tell more than tourist brochures"
+      ]
+    },
+    {
+      "word": "Morocco",
+      "hints": [
+        "local transit patterns reveal daily life rhythm",
+        "seasonal weather strongly changes street activity",
+        "coastal or inland geography drives economic habits"
+      ]
+    },
+    {
+      "word": "Iceland",
+      "hints": [
+        "regional planning affects how visitors navigate",
+        "festival calendars signal cultural priorities",
+        "food markets tell more than tourist brochures"
+      ]
+    },
+    {
+      "word": "Kenya",
+      "hints": [
+        "public squares or stations become social anchors",
+        "food markets tell more than tourist brochures",
+        "architecture reflects layered cultural influence"
+      ]
+    },
+    {
+      "word": "Peru",
+      "hints": [
+        "coastal or inland geography drives economic habits",
+        "public squares or stations become social anchors",
+        "seasonal weather strongly changes street activity"
+      ]
+    },
+    {
+      "word": "Norway",
+      "hints": [
+        "local transit patterns reveal daily life rhythm",
+        "food markets tell more than tourist brochures",
+        "history and modern infrastructure coexist visibly"
+      ]
+    },
+    {
+      "word": "Thailand",
+      "hints": [
+        "language mix shapes neighborhood identity",
+        "seasonal weather strongly changes street activity",
+        "coastal or inland geography drives economic habits"
+      ]
+    },
+    {
+      "word": "Portugal",
+      "hints": [
+        "public squares or stations become social anchors",
+        "language mix shapes neighborhood identity",
+        "regional planning affects how visitors navigate"
+      ]
+    },
+    {
+      "word": "Tokyo",
+      "hints": [
+        "seasonal weather strongly changes street activity",
+        "festival calendars signal cultural priorities",
+        "language mix shapes neighborhood identity"
+      ]
+    },
+    {
+      "word": "Paris",
+      "hints": [
+        "regional planning affects how visitors navigate",
+        "local transit patterns reveal daily life rhythm",
+        "public squares or stations become social anchors"
+      ]
+    },
+    {
+      "word": "Nairobi",
+      "hints": [
+        "history and modern infrastructure coexist visibly",
+        "landmarks are often tied to national narratives",
+        "regional planning affects how visitors navigate"
+      ]
+    },
+    {
+      "word": "Lima",
+      "hints": [
+        "public squares or stations become social anchors",
+        "landmarks are often tied to national narratives",
+        "food markets tell more than tourist brochures"
+      ]
+    },
+    {
+      "word": "Oslo",
+      "hints": [
+        "urban growth leaves visible historical seams",
+        "architecture reflects layered cultural influence",
+        "food markets tell more than tourist brochures"
+      ]
+    },
+    {
+      "word": "Bangkok",
+      "hints": [
+        "language mix shapes neighborhood identity",
+        "coastal or inland geography drives economic habits",
+        "architecture reflects layered cultural influence"
+      ]
+    },
+    {
+      "word": "Lisbon",
+      "hints": [
+        "regional planning affects how visitors navigate",
+        "seasonal weather strongly changes street activity",
+        "architecture reflects layered cultural influence"
+      ]
+    },
+    {
+      "word": "Cairo",
+      "hints": [
+        "regional planning affects how visitors navigate",
+        "coastal or inland geography drives economic habits",
+        "landmarks are often tied to national narratives"
+      ]
+    },
+    {
+      "word": "Sydney",
+      "hints": [
+        "festival calendars signal cultural priorities",
+        "urban growth leaves visible historical seams",
+        "local transit patterns reveal daily life rhythm"
+      ]
+    },
+    {
+      "word": "Seoul",
+      "hints": [
+        "architecture reflects layered cultural influence",
+        "coastal or inland geography drives economic habits",
+        "seasonal weather strongly changes street activity"
+      ]
+    },
+    {
+      "word": "Mexico City",
+      "hints": [
+        "festival calendars signal cultural priorities",
+        "landmarks are often tied to national narratives",
+        "architecture reflects layered cultural influence"
+      ]
+    },
+    {
+      "word": "Berlin",
+      "hints": [
+        "local transit patterns reveal daily life rhythm",
+        "seasonal weather strongly changes street activity",
+        "regional planning affects how visitors navigate"
+      ]
+    },
+    {
+      "word": "Cape Town",
+      "hints": [
+        "architecture reflects layered cultural influence",
+        "festival calendars signal cultural priorities",
+        "local transit patterns reveal daily life rhythm"
+      ]
+    },
+    {
+      "word": "Reykjavik",
+      "hints": [
+        "local transit patterns reveal daily life rhythm",
+        "language mix shapes neighborhood identity",
+        "history and modern infrastructure coexist visibly"
+      ]
+    },
+    {
+      "word": "Hanoi",
+      "hints": [
+        "history and modern infrastructure coexist visibly",
+        "coastal or inland geography drives economic habits",
+        "food markets tell more than tourist brochures"
+      ]
+    },
+    {
+      "word": "Athens",
+      "hints": [
+        "regional planning affects how visitors navigate",
+        "food markets tell more than tourist brochures",
+        "seasonal weather strongly changes street activity"
+      ]
+    },
+    {
+      "word": "Toronto",
+      "hints": [
+        "language mix shapes neighborhood identity",
+        "urban growth leaves visible historical seams",
+        "architecture reflects layered cultural influence"
+      ]
+    },
+    {
+      "word": "Mumbai",
+      "hints": [
+        "landmarks are often tied to national narratives",
+        "seasonal weather strongly changes street activity",
+        "festival calendars signal cultural priorities"
+      ]
+    },
+    {
+      "word": "Istanbul",
+      "hints": [
+        "language mix shapes neighborhood identity",
+        "landmarks are often tied to national narratives",
+        "local transit patterns reveal daily life rhythm"
+      ]
+    },
+    {
+      "word": "Santiago",
+      "hints": [
+        "public squares or stations become social anchors",
+        "seasonal weather strongly changes street activity",
+        "landmarks are often tied to national narratives"
+      ]
+    }
+  ]
+}

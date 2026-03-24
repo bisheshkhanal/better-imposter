@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:better_imposter/core/router/app_routes.dart';
+
+/// Shows a confirmation dialog when the user attempts to quit a game.
+///
+/// Returns `true` if the user chose to quit, `false` or `null` otherwise.
+Future<bool?> showConfirmQuitDialog(BuildContext context) {
+  return showDialog<bool>(
+    context: context,
+    builder: (BuildContext dialogContext) => AlertDialog(
+      title: const Text('Quit Game?'),
+      content: const Text(
+        'Your current game progress will be lost.',
+      ),
+      actions: <Widget>[
+        TextButton(
+          key: const Key('confirmQuit.cancel'),
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: const Text('Cancel'),
+        ),
+        TextButton(
+          key: const Key('confirmQuit.quit'),
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: const Text('Quit'),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Wraps a child widget with back-navigation interception.
+///
+/// When the user attempts to navigate back (system back button, swipe, etc.),
+/// a confirmation dialog is shown. If confirmed, navigates to the setup screen.
+///
+/// Use this on all game screens (reveal, discussion, round-end) to prevent
+/// accidental exits during gameplay.
+class ConfirmQuitScope extends StatelessWidget {
+  /// The child widget to wrap.
+  final Widget child;
+
+  const ConfirmQuitScope({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? result) async {
+        if (didPop) return;
+        final bool? shouldQuit = await showConfirmQuitDialog(context);
+        if (shouldQuit == true && context.mounted) {
+          GoRouter.of(context).go(AppRoutes.setup);
+        }
+      },
+      child: child,
+    );
+  }
+}

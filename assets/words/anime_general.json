@@ -1,0 +1,246 @@
+{
+  "id": "anime_general",
+  "displayName": "Anime General",
+  "words": [
+    {
+      "word": "Tsundere",
+      "hints": [
+        "production quality spikes become talking points",
+        "fandom vocabulary carries specific nuance",
+        "genre tags only tell part of the story"
+      ]
+    },
+    {
+      "word": "Shonen",
+      "hints": [
+        "fandom vocabulary carries specific nuance",
+        "production quality spikes become talking points",
+        "community discourse tracks weekly developments"
+      ]
+    },
+    {
+      "word": "Isekai",
+      "hints": [
+        "season pacing influences audience reception",
+        "release strategy shapes global hype cycles",
+        "fandom vocabulary carries specific nuance"
+      ]
+    },
+    {
+      "word": "Mecha",
+      "hints": [
+        "studio style is recognizable in animation choices",
+        "character archetypes evolve across decades",
+        "adaptation choices can divide source readers"
+      ]
+    },
+    {
+      "word": "Slice of Life",
+      "hints": [
+        "studio style is recognizable in animation choices",
+        "music cues intensify signature moments",
+        "genre tags only tell part of the story"
+      ]
+    },
+    {
+      "word": "OVA",
+      "hints": [
+        "fandom vocabulary carries specific nuance",
+        "community discourse tracks weekly developments",
+        "broadcast format affects narrative rhythm"
+      ]
+    },
+    {
+      "word": "AMV",
+      "hints": [
+        "season pacing influences audience reception",
+        "adaptation choices can divide source readers",
+        "character archetypes evolve across decades"
+      ]
+    },
+    {
+      "word": "Chibi",
+      "hints": [
+        "character archetypes evolve across decades",
+        "release strategy shapes global hype cycles",
+        "season pacing influences audience reception"
+      ]
+    },
+    {
+      "word": "Senpai",
+      "hints": [
+        "adaptation choices can divide source readers",
+        "release strategy shapes global hype cycles",
+        "broadcast format affects narrative rhythm"
+      ]
+    },
+    {
+      "word": "Manga Panel",
+      "hints": [
+        "broadcast format affects narrative rhythm",
+        "fandom vocabulary carries specific nuance",
+        "genre tags only tell part of the story"
+      ]
+    },
+    {
+      "word": "Opening Theme",
+      "hints": [
+        "supplementary material fills continuity gaps",
+        "adaptation choices can divide source readers",
+        "broadcast format affects narrative rhythm"
+      ]
+    },
+    {
+      "word": "Ending Theme",
+      "hints": [
+        "studio style is recognizable in animation choices",
+        "broadcast format affects narrative rhythm",
+        "release strategy shapes global hype cycles"
+      ]
+    },
+    {
+      "word": "Filler Arc",
+      "hints": [
+        "release strategy shapes global hype cycles",
+        "broadcast format affects narrative rhythm",
+        "studio style is recognizable in animation choices"
+      ]
+    },
+    {
+      "word": "Beach Episode",
+      "hints": [
+        "genre tags only tell part of the story",
+        "studio style is recognizable in animation choices",
+        "adaptation choices can divide source readers"
+      ]
+    },
+    {
+      "word": "Power Scaling",
+      "hints": [
+        "genre tags only tell part of the story",
+        "season pacing influences audience reception",
+        "production quality spikes become talking points"
+      ]
+    },
+    {
+      "word": "Sakuga",
+      "hints": [
+        "production quality spikes become talking points",
+        "fandom vocabulary carries specific nuance",
+        "season pacing influences audience reception"
+      ]
+    },
+    {
+      "word": "Cour",
+      "hints": [
+        "broadcast format affects narrative rhythm",
+        "studio style is recognizable in animation choices",
+        "community discourse tracks weekly developments"
+      ]
+    },
+    {
+      "word": "Light Novel",
+      "hints": [
+        "broadcast format affects narrative rhythm",
+        "music cues intensify signature moments",
+        "fandom vocabulary carries specific nuance"
+      ]
+    },
+    {
+      "word": "Voice Acting",
+      "hints": [
+        "music cues intensify signature moments",
+        "season pacing influences audience reception",
+        "genre tags only tell part of the story"
+      ]
+    },
+    {
+      "word": "Anime Convention",
+      "hints": [
+        "fandom vocabulary carries specific nuance",
+        "season pacing influences audience reception",
+        "supplementary material fills continuity gaps"
+      ]
+    },
+    {
+      "word": "Character Arc",
+      "hints": [
+        "community discourse tracks weekly developments",
+        "fandom vocabulary carries specific nuance",
+        "broadcast format affects narrative rhythm"
+      ]
+    },
+    {
+      "word": "Tournament Arc",
+      "hints": [
+        "music cues intensify signature moments",
+        "release strategy shapes global hype cycles",
+        "studio style is recognizable in animation choices"
+      ]
+    },
+    {
+      "word": "Transformation Sequence",
+      "hints": [
+        "community discourse tracks weekly developments",
+        "broadcast format affects narrative rhythm",
+        "fandom vocabulary carries specific nuance"
+      ]
+    },
+    {
+      "word": "Merch Drop",
+      "hints": [
+        "character archetypes evolve across decades",
+        "studio style is recognizable in animation choices",
+        "production quality spikes become talking points"
+      ]
+    },
+    {
+      "word": "Fan Translation",
+      "hints": [
+        "production quality spikes become talking points",
+        "community discourse tracks weekly developments",
+        "adaptation choices can divide source readers"
+      ]
+    },
+    {
+      "word": "Studio Trigger",
+      "hints": [
+        "genre tags only tell part of the story",
+        "production quality spikes become talking points",
+        "character archetypes evolve across decades"
+      ]
+    },
+    {
+      "word": "Production Committee",
+      "hints": [
+        "music cues intensify signature moments",
+        "fandom vocabulary carries specific nuance",
+        "genre tags only tell part of the story"
+      ]
+    },
+    {
+      "word": "Blu-ray Bonus",
+      "hints": [
+        "season pacing influences audience reception",
+        "character archetypes evolve across decades",
+        "release strategy shapes global hype cycles"
+      ]
+    },
+    {
+      "word": "Seiyuu",
+      "hints": [
+        "supplementary material fills continuity gaps",
+        "broadcast format affects narrative rhythm",
+        "adaptation choices can divide source readers"
+      ]
+    },
+    {
+      "word": "Key Visual",
+      "hints": [
+        "release strategy shapes global hype cycles",
+        "supplementary material fills continuity gaps",
+        "production quality spikes become talking points"
+      ]
+    }
+  ]
+}

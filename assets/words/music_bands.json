@@ -1,0 +1,246 @@
+{
+  "id": "music_bands",
+  "displayName": "Music & Bands",
+  "words": [
+    {
+      "word": "The Beatles",
+      "hints": [
+        "mixing decisions affect emotional tone heavily",
+        "instrumentation choices define sonic identity",
+        "fandom communities track deep-cut favorites"
+      ]
+    },
+    {
+      "word": "Radiohead",
+      "hints": [
+        "catalog shifts reveal different creative eras",
+        "fandom communities track deep-cut favorites",
+        "lyrical themes evolved with personal milestones"
+      ]
+    },
+    {
+      "word": "Nirvana",
+      "hints": [
+        "mixing decisions affect emotional tone heavily",
+        "live arrangements differ from studio versions",
+        "catalog shifts reveal different creative eras"
+      ]
+    },
+    {
+      "word": "Queen",
+      "hints": [
+        "production signatures are recognizable to fans",
+        "live arrangements differ from studio versions",
+        "lyrical themes evolved with personal milestones"
+      ]
+    },
+    {
+      "word": "BTS",
+      "hints": [
+        "fandom communities track deep-cut favorites",
+        "setlist choices signal audience expectations",
+        "production signatures are recognizable to fans"
+      ]
+    },
+    {
+      "word": "Daft Punk",
+      "hints": [
+        "instrumentation choices define sonic identity",
+        "collaborations expanded reach into new scenes",
+        "fandom communities track deep-cut favorites"
+      ]
+    },
+    {
+      "word": "Metallica",
+      "hints": [
+        "catalog shifts reveal different creative eras",
+        "critical acclaim and chart success diverge sometimes",
+        "instrumentation choices define sonic identity"
+      ]
+    },
+    {
+      "word": "Pink Floyd",
+      "hints": [
+        "visual aesthetics support broader artistic direction",
+        "fandom communities track deep-cut favorites",
+        "catalog shifts reveal different creative eras"
+      ]
+    },
+    {
+      "word": "Coldplay",
+      "hints": [
+        "setlist choices signal audience expectations",
+        "live arrangements differ from studio versions",
+        "tour performances become benchmark moments"
+      ]
+    },
+    {
+      "word": "Arctic Monkeys",
+      "hints": [
+        "production signatures are recognizable to fans",
+        "catalog shifts reveal different creative eras",
+        "setlist choices signal audience expectations"
+      ]
+    },
+    {
+      "word": "Kendrick Lamar",
+      "hints": [
+        "mixing decisions affect emotional tone heavily",
+        "setlist choices signal audience expectations",
+        "visual aesthetics support broader artistic direction"
+      ]
+    },
+    {
+      "word": "Billie Eilish",
+      "hints": [
+        "instrumentation choices define sonic identity",
+        "setlist choices signal audience expectations",
+        "critical acclaim and chart success diverge sometimes"
+      ]
+    },
+    {
+      "word": "Adele",
+      "hints": [
+        "mixing decisions affect emotional tone heavily",
+        "instrumentation choices define sonic identity",
+        "fandom communities track deep-cut favorites"
+      ]
+    },
+    {
+      "word": "Taylor Swift",
+      "hints": [
+        "visual aesthetics support broader artistic direction",
+        "setlist choices signal audience expectations",
+        "lyrical themes evolved with personal milestones"
+      ]
+    },
+    {
+      "word": "The Weeknd",
+      "hints": [
+        "tour performances become benchmark moments",
+        "fandom communities track deep-cut favorites",
+        "critical acclaim and chart success diverge sometimes"
+      ]
+    },
+    {
+      "word": "Red Hot Chili Peppers",
+      "hints": [
+        "instrumentation choices define sonic identity",
+        "catalog shifts reveal different creative eras",
+        "collaborations expanded reach into new scenes"
+      ]
+    },
+    {
+      "word": "Linkin Park",
+      "hints": [
+        "fandom communities track deep-cut favorites",
+        "tour performances become benchmark moments",
+        "setlist choices signal audience expectations"
+      ]
+    },
+    {
+      "word": "Foo Fighters",
+      "hints": [
+        "fandom communities track deep-cut favorites",
+        "lyrical themes evolved with personal milestones",
+        "mixing decisions affect emotional tone heavily"
+      ]
+    },
+    {
+      "word": "Lana Del Rey",
+      "hints": [
+        "lyrical themes evolved with personal milestones",
+        "tour performances become benchmark moments",
+        "critical acclaim and chart success diverge sometimes"
+      ]
+    },
+    {
+      "word": "Bruno Mars",
+      "hints": [
+        "tour performances become benchmark moments",
+        "fandom communities track deep-cut favorites",
+        "production signatures are recognizable to fans"
+      ]
+    },
+    {
+      "word": "Fleetwood Mac",
+      "hints": [
+        "visual aesthetics support broader artistic direction",
+        "live arrangements differ from studio versions",
+        "fandom communities track deep-cut favorites"
+      ]
+    },
+    {
+      "word": "The Rolling Stones",
+      "hints": [
+        "collaborations expanded reach into new scenes",
+        "critical acclaim and chart success diverge sometimes",
+        "tour performances become benchmark moments"
+      ]
+    },
+    {
+      "word": "Pearl Jam",
+      "hints": [
+        "tour performances become benchmark moments",
+        "collaborations expanded reach into new scenes",
+        "mixing decisions affect emotional tone heavily"
+      ]
+    },
+    {
+      "word": "Tame Impala",
+      "hints": [
+        "instrumentation choices define sonic identity",
+        "mixing decisions affect emotional tone heavily",
+        "visual aesthetics support broader artistic direction"
+      ]
+    },
+    {
+      "word": "Muse",
+      "hints": [
+        "collaborations expanded reach into new scenes",
+        "setlist choices signal audience expectations",
+        "catalog shifts reveal different creative eras"
+      ]
+    },
+    {
+      "word": "Paramore",
+      "hints": [
+        "live arrangements differ from studio versions",
+        "mixing decisions affect emotional tone heavily",
+        "instrumentation choices define sonic identity"
+      ]
+    },
+    {
+      "word": "The Strokes",
+      "hints": [
+        "mixing decisions affect emotional tone heavily",
+        "catalog shifts reveal different creative eras",
+        "instrumentation choices define sonic identity"
+      ]
+    },
+    {
+      "word": "SZA",
+      "hints": [
+        "setlist choices signal audience expectations",
+        "catalog shifts reveal different creative eras",
+        "instrumentation choices define sonic identity"
+      ]
+    },
+    {
+      "word": "Anderson Paak",
+      "hints": [
+        "critical acclaim and chart success diverge sometimes",
+        "fandom communities track deep-cut favorites",
+        "instrumentation choices define sonic identity"
+      ]
+    },
+    {
+      "word": "Tyler The Creator",
+      "hints": [
+        "collaborations expanded reach into new scenes",
+        "mixing decisions affect emotional tone heavily",
+        "lyrical themes evolved with personal milestones"
+      ]
+    }
+  ]
+}

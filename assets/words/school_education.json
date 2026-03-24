@@ -1,0 +1,246 @@
+{
+  "id": "school_education",
+  "displayName": "School & Education",
+  "words": [
+    {
+      "word": "Syllabus",
+      "hints": [
+        "revision often matters more than first draft",
+        "institutional norms vary by level and region",
+        "support resources exist but are underused"
+      ]
+    },
+    {
+      "word": "Rubric",
+      "hints": [
+        "clarity in communication improves grading results",
+        "collaboration quality affects learning depth",
+        "support resources exist but are underused"
+      ]
+    },
+    {
+      "word": "Semester",
+      "hints": [
+        "study habits become visible under exam pressure",
+        "collaboration quality affects learning depth",
+        "assessment criteria influence preparation strategy"
+      ]
+    },
+    {
+      "word": "Homework",
+      "hints": [
+        "support resources exist but are underused",
+        "clarity in communication improves grading results",
+        "assessment criteria influence preparation strategy"
+      ]
+    },
+    {
+      "word": "Lecture",
+      "hints": [
+        "assessment criteria influence preparation strategy",
+        "support resources exist but are underused",
+        "revision often matters more than first draft"
+      ]
+    },
+    {
+      "word": "Seminar",
+      "hints": [
+        "clarity in communication improves grading results",
+        "study habits become visible under exam pressure",
+        "feedback loops matter more than single outcomes"
+      ]
+    },
+    {
+      "word": "Thesis",
+      "hints": [
+        "structures expectations before the work begins",
+        "support resources exist but are underused",
+        "collaboration quality affects learning depth"
+      ]
+    },
+    {
+      "word": "Citation",
+      "hints": [
+        "clarity in communication improves grading results",
+        "assessment criteria influence preparation strategy",
+        "support resources exist but are underused"
+      ]
+    },
+    {
+      "word": "Laboratory",
+      "hints": [
+        "formal requirements shape the final format",
+        "institutional norms vary by level and region",
+        "feedback loops matter more than single outcomes"
+      ]
+    },
+    {
+      "word": "Field Trip",
+      "hints": [
+        "formal requirements shape the final format",
+        "time management determines overall performance",
+        "assessment criteria influence preparation strategy"
+      ]
+    },
+    {
+      "word": "Blackboard",
+      "hints": [
+        "formal requirements shape the final format",
+        "structures expectations before the work begins",
+        "study habits become visible under exam pressure"
+      ]
+    },
+    {
+      "word": "Report Card",
+      "hints": [
+        "time management determines overall performance",
+        "structures expectations before the work begins",
+        "academic integrity is a recurring theme"
+      ]
+    },
+    {
+      "word": "Detention",
+      "hints": [
+        "institutional norms vary by level and region",
+        "study habits become visible under exam pressure",
+        "feedback loops matter more than single outcomes"
+      ]
+    },
+    {
+      "word": "Scholarship",
+      "hints": [
+        "clarity in communication improves grading results",
+        "study habits become visible under exam pressure",
+        "institutional norms vary by level and region"
+      ]
+    },
+    {
+      "word": "Midterm",
+      "hints": [
+        "study habits become visible under exam pressure",
+        "feedback loops matter more than single outcomes",
+        "institutional norms vary by level and region"
+      ]
+    },
+    {
+      "word": "Final Exam",
+      "hints": [
+        "revision often matters more than first draft",
+        "institutional norms vary by level and region",
+        "collaboration quality affects learning depth"
+      ]
+    },
+    {
+      "word": "Group Project",
+      "hints": [
+        "time management determines overall performance",
+        "revision often matters more than first draft",
+        "assessment criteria influence preparation strategy"
+      ]
+    },
+    {
+      "word": "Attendance",
+      "hints": [
+        "clarity in communication improves grading results",
+        "collaboration quality affects learning depth",
+        "revision often matters more than first draft"
+      ]
+    },
+    {
+      "word": "Curriculum",
+      "hints": [
+        "collaboration quality affects learning depth",
+        "clarity in communication improves grading results",
+        "academic integrity is a recurring theme"
+      ]
+    },
+    {
+      "word": "Tutoring",
+      "hints": [
+        "revision often matters more than first draft",
+        "feedback loops matter more than single outcomes",
+        "clarity in communication improves grading results"
+      ]
+    },
+    {
+      "word": "Flashcards",
+      "hints": [
+        "support resources exist but are underused",
+        "structures expectations before the work begins",
+        "clarity in communication improves grading results"
+      ]
+    },
+    {
+      "word": "Plagiarism",
+      "hints": [
+        "collaboration quality affects learning depth",
+        "institutional norms vary by level and region",
+        "revision often matters more than first draft"
+      ]
+    },
+    {
+      "word": "Peer Review",
+      "hints": [
+        "assessment criteria influence preparation strategy",
+        "feedback loops matter more than single outcomes",
+        "formal requirements shape the final format"
+      ]
+    },
+    {
+      "word": "Graduation",
+      "hints": [
+        "formal requirements shape the final format",
+        "study habits become visible under exam pressure",
+        "structures expectations before the work begins"
+      ]
+    },
+    {
+      "word": "Homeroom",
+      "hints": [
+        "study habits become visible under exam pressure",
+        "support resources exist but are underused",
+        "time management determines overall performance"
+      ]
+    },
+    {
+      "word": "Notebook Margin",
+      "hints": [
+        "time management determines overall performance",
+        "revision often matters more than first draft",
+        "assessment criteria influence preparation strategy"
+      ]
+    },
+    {
+      "word": "Office Hours",
+      "hints": [
+        "clarity in communication improves grading results",
+        "revision often matters more than first draft",
+        "academic integrity is a recurring theme"
+      ]
+    },
+    {
+      "word": "Lab Report",
+      "hints": [
+        "clarity in communication improves grading results",
+        "structures expectations before the work begins",
+        "assessment criteria influence preparation strategy"
+      ]
+    },
+    {
+      "word": "Whiteboard",
+      "hints": [
+        "institutional norms vary by level and region",
+        "formal requirements shape the final format",
+        "support resources exist but are underused"
+      ]
+    },
+    {
+      "word": "Debate Team",
+      "hints": [
+        "institutional norms vary by level and region",
+        "study habits become visible under exam pressure",
+        "feedback loops matter more than single outcomes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "id": "internet_culture",
+  "displayName": "Internet Culture",
+  "words": [
+    {
+      "word": "Meme",
+      "hints": [
+        "inside jokes spread through repetition loops",
+        "timing and format strongly influence reach",
+        "archived posts become part of ongoing lore"
+      ]
+    },
+    {
+      "word": "Copypasta",
+      "hints": [
+        "short-lived trends still leave lasting references",
+        "community moderation rules affect expression",
+        "timing and format strongly influence reach"
+      ]
+    },
+    {
+      "word": "Reaction GIF",
+      "hints": [
+        "short-lived trends still leave lasting references",
+        "irony and sincerity are frequently blended",
+        "inside jokes spread through repetition loops"
+      ]
+    },
+    {
+      "word": "Ratio",
+      "hints": [
+        "timing and format strongly influence reach",
+        "creator-audience boundaries are often blurry",
+        "inside jokes spread through repetition loops"
+      ]
+    },
+    {
+      "word": "Subtweet",
+      "hints": [
+        "irony and sincerity are frequently blended",
+        "algorithmic incentives reward certain behaviors",
+        "engagement mechanics shape visibility quickly"
+      ]
+    },
+    {
+      "word": "Livestream",
+      "hints": [
+        "community moderation rules affect expression",
+        "archived posts become part of ongoing lore",
+        "short-lived trends still leave lasting references"
+      ]
+    },
+    {
+      "word": "Thumbnail",
+      "hints": [
+        "inside jokes spread through repetition loops",
+        "short-lived trends still leave lasting references",
+        "creator-audience boundaries are often blurry"
+      ]
+    },
+    {
+      "word": "Algorithm",
+      "hints": [
+        "community moderation rules affect expression",
+        "algorithmic incentives reward certain behaviors",
+        "irony and sincerity are frequently blended"
+      ]
+    },
+    {
+      "word": "Clickbait",
+      "hints": [
+        "context from platform norms is essential",
+        "algorithmic incentives reward certain behaviors",
+        "archived posts become part of ongoing lore"
+      ]
+    },
+    {
+      "word": "Thread",
+      "hints": [
+        "tone often changes when reposted elsewhere",
+        "archived posts become part of ongoing lore",
+        "timing and format strongly influence reach"
+      ]
+    },
+    {
+      "word": "Viral Challenge",
+      "hints": [
+        "algorithmic incentives reward certain behaviors",
+        "archived posts become part of ongoing lore",
+        "creator-audience boundaries are often blurry"
+      ]
+    },
+    {
+      "word": "Hashtag",
+      "hints": [
+        "timing and format strongly influence reach",
+        "algorithmic incentives reward certain behaviors",
+        "community moderation rules affect expression"
+      ]
+    },
+    {
+      "word": "Fandom Wiki",
+      "hints": [
+        "algorithmic incentives reward certain behaviors",
+        "inside jokes spread through repetition loops",
+        "timing and format strongly influence reach"
+      ]
+    },
+    {
+      "word": "Emote",
+      "hints": [
+        "inside jokes spread through repetition loops",
+        "community moderation rules affect expression",
+        "short-lived trends still leave lasting references"
+      ]
+    },
+    {
+      "word": "Stan",
+      "hints": [
+        "timing and format strongly influence reach",
+        "creator-audience boundaries are often blurry",
+        "irony and sincerity are frequently blended"
+      ]
+    },
+    {
+      "word": "DM Slide",
+      "hints": [
+        "engagement mechanics shape visibility quickly",
+        "tone often changes when reposted elsewhere",
+        "algorithmic incentives reward certain behaviors"
+      ]
+    },
+    {
+      "word": "Screenshot Receipt",
+      "hints": [
+        "creator-audience boundaries are often blurry",
+        "community moderation rules affect expression",
+        "archived posts become part of ongoing lore"
+      ]
+    },
+    {
+      "word": "Hot Take",
+      "hints": [
+        "irony and sincerity are frequently blended",
+        "timing and format strongly influence reach",
+        "caption style can flip audience interpretation"
+      ]
+    },
+    {
+      "word": "Shitpost",
+      "hints": [
+        "context from platform norms is essential",
+        "irony and sincerity are frequently blended",
+        "caption style can flip audience interpretation"
+      ]
+    },
+    {
+      "word": "Duet",
+      "hints": [
+        "tone often changes when reposted elsewhere",
+        "creator-audience boundaries are often blurry",
+        "irony and sincerity are frequently blended"
+      ]
+    },
+    {
+      "word": "Remix",
+      "hints": [
+        "timing and format strongly influence reach",
+        "creator-audience boundaries are often blurry",
+        "short-lived trends still leave lasting references"
+      ]
+    },
+    {
+      "word": "Speedrun Clip",
+      "hints": [
+        "tone often changes when reposted elsewhere",
+        "community moderation rules affect expression",
+        "irony and sincerity are frequently blended"
+      ]
+    },
+    {
+      "word": "Lore Drop",
+      "hints": [
+        "tone often changes when reposted elsewhere",
+        "inside jokes spread through repetition loops",
+        "archived posts become part of ongoing lore"
+      ]
+    },
+    {
+      "word": "Comment Section",
+      "hints": [
+        "inside jokes spread through repetition loops",
+        "engagement mechanics shape visibility quickly",
+        "creator-audience boundaries are often blurry"
+      ]
+    },
+    {
+      "word": "Discord Server",
+      "hints": [
+        "community moderation rules affect expression",
+        "archived posts become part of ongoing lore",
+        "algorithmic incentives reward certain behaviors"
+      ]
+    },
+    {
+      "word": "Emoji Spam",
+      "hints": [
+        "engagement mechanics shape visibility quickly",
+        "timing and format strongly influence reach",
+        "caption style can flip audience interpretation"
+      ]
+    },
+    {
+      "word": "Muted Word",
+      "hints": [
+        "short-lived trends still leave lasting references",
+        "community moderation rules affect expression",
+        "timing and format strongly influence reach"
+      ]
+    },
+    {
+      "word": "Flame War",
+      "hints": [
+        "timing and format strongly influence reach",
+        "short-lived trends still leave lasting references",
+        "community moderation rules affect expression"
+      ]
+    },
+    {
+      "word": "Digital Footprint",
+      "hints": [
+        "timing and format strongly influence reach",
+        "archived posts become part of ongoing lore",
+        "caption style can flip audience interpretation"
+      ]
+    },
+    {
+      "word": "Parasocial",
+      "hints": [
+        "archived posts become part of ongoing lore",
+        "inside jokes spread through repetition loops",
+        "caption style can flip audience interpretation"
+      ]
+    }
+  ]
+}

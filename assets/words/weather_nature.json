@@ -1,0 +1,246 @@
+{
+  "id": "weather_nature",
+  "displayName": "Weather & Nature",
+  "words": [
+    {
+      "word": "Monsoon",
+      "hints": [
+        "remote sensing helps where direct access is hard",
+        "ecosystem response can lag behind initial trigger",
+        "seasonal cycles alter intensity and frequency"
+      ]
+    },
+    {
+      "word": "Aurora",
+      "hints": [
+        "temperature and moisture interplay is central",
+        "observation timing changes what you notice",
+        "risk planning depends on historical patterns"
+      ]
+    },
+    {
+      "word": "Tornado",
+      "hints": [
+        "seasonal cycles alter intensity and frequency",
+        "temperature and moisture interplay is central",
+        "field indicators can appear before the main event"
+      ]
+    },
+    {
+      "word": "Glacier",
+      "hints": [
+        "ecosystem response can lag behind initial trigger",
+        "local geography amplifies specific effects",
+        "field indicators can appear before the main event"
+      ]
+    },
+    {
+      "word": "Rainforest",
+      "hints": [
+        "local geography amplifies specific effects",
+        "human activity can magnify natural outcomes",
+        "temperature and moisture interplay is central"
+      ]
+    },
+    {
+      "word": "Savanna",
+      "hints": [
+        "seasonal cycles alter intensity and frequency",
+        "risk planning depends on historical patterns",
+        "local geography amplifies specific effects"
+      ]
+    },
+    {
+      "word": "Coral Reef",
+      "hints": [
+        "human activity can magnify natural outcomes",
+        "ecosystem response can lag behind initial trigger",
+        "short-lived events can leave long-lived impacts"
+      ]
+    },
+    {
+      "word": "Drought",
+      "hints": [
+        "field indicators can appear before the main event",
+        "temperature and moisture interplay is central",
+        "short-lived events can leave long-lived impacts"
+      ]
+    },
+    {
+      "word": "Thunderstorm",
+      "hints": [
+        "observation timing changes what you notice",
+        "risk planning depends on historical patterns",
+        "field indicators can appear before the main event"
+      ]
+    },
+    {
+      "word": "Volcano",
+      "hints": [
+        "human activity can magnify natural outcomes",
+        "risk planning depends on historical patterns",
+        "observation timing changes what you notice"
+      ]
+    },
+    {
+      "word": "Eclipse",
+      "hints": [
+        "ecosystem response can lag behind initial trigger",
+        "microclimates create surprising local contrasts",
+        "field indicators can appear before the main event"
+      ]
+    },
+    {
+      "word": "Tide Pool",
+      "hints": [
+        "local geography amplifies specific effects",
+        "risk planning depends on historical patterns",
+        "short-lived events can leave long-lived impacts"
+      ]
+    },
+    {
+      "word": "Misty Valley",
+      "hints": [
+        "seasonal cycles alter intensity and frequency",
+        "temperature and moisture interplay is central",
+        "observation timing changes what you notice"
+      ]
+    },
+    {
+      "word": "Canyon",
+      "hints": [
+        "field indicators can appear before the main event",
+        "temperature and moisture interplay is central",
+        "local geography amplifies specific effects"
+      ]
+    },
+    {
+      "word": "Waterfall",
+      "hints": [
+        "remote sensing helps where direct access is hard",
+        "seasonal cycles alter intensity and frequency",
+        "observation timing changes what you notice"
+      ]
+    },
+    {
+      "word": "Wetland",
+      "hints": [
+        "local geography amplifies specific effects",
+        "observation timing changes what you notice",
+        "microclimates create surprising local contrasts"
+      ]
+    },
+    {
+      "word": "Heatwave",
+      "hints": [
+        "ecosystem response can lag behind initial trigger",
+        "microclimates create surprising local contrasts",
+        "short-lived events can leave long-lived impacts"
+      ]
+    },
+    {
+      "word": "Frost",
+      "hints": [
+        "short-lived events can leave long-lived impacts",
+        "remote sensing helps where direct access is hard",
+        "human activity can magnify natural outcomes"
+      ]
+    },
+    {
+      "word": "Hail",
+      "hints": [
+        "field indicators can appear before the main event",
+        "visual cues are useful but sometimes misleading",
+        "human activity can magnify natural outcomes"
+      ]
+    },
+    {
+      "word": "Rainbow",
+      "hints": [
+        "ecosystem response can lag behind initial trigger",
+        "microclimates create surprising local contrasts",
+        "seasonal cycles alter intensity and frequency"
+      ]
+    },
+    {
+      "word": "Earthquake",
+      "hints": [
+        "local geography amplifies specific effects",
+        "observation timing changes what you notice",
+        "seasonal cycles alter intensity and frequency"
+      ]
+    },
+    {
+      "word": "Landslide",
+      "hints": [
+        "human activity can magnify natural outcomes",
+        "local geography amplifies specific effects",
+        "ecosystem response can lag behind initial trigger"
+      ]
+    },
+    {
+      "word": "Fogbank",
+      "hints": [
+        "risk planning depends on historical patterns",
+        "local geography amplifies specific effects",
+        "temperature and moisture interplay is central"
+      ]
+    },
+    {
+      "word": "Jet Stream",
+      "hints": [
+        "seasonal cycles alter intensity and frequency",
+        "human activity can magnify natural outcomes",
+        "risk planning depends on historical patterns"
+      ]
+    },
+    {
+      "word": "Cyclone",
+      "hints": [
+        "microclimates create surprising local contrasts",
+        "remote sensing helps where direct access is hard",
+        "short-lived events can leave long-lived impacts"
+      ]
+    },
+    {
+      "word": "Mangrove",
+      "hints": [
+        "field indicators can appear before the main event",
+        "ecosystem response can lag behind initial trigger",
+        "risk planning depends on historical patterns"
+      ]
+    },
+    {
+      "word": "Geyser",
+      "hints": [
+        "visual cues are useful but sometimes misleading",
+        "temperature and moisture interplay is central",
+        "risk planning depends on historical patterns"
+      ]
+    },
+    {
+      "word": "Wildfire",
+      "hints": [
+        "remote sensing helps where direct access is hard",
+        "risk planning depends on historical patterns",
+        "seasonal cycles alter intensity and frequency"
+      ]
+    },
+    {
+      "word": "Permafrost",
+      "hints": [
+        "field indicators can appear before the main event",
+        "local geography amplifies specific effects",
+        "risk planning depends on historical patterns"
+      ]
+    },
+    {
+      "word": "Moonrise",
+      "hints": [
+        "temperature and moisture interplay is central",
+        "ecosystem response can lag behind initial trigger",
+        "seasonal cycles alter intensity and frequency"
+      ]
+    }
+  ]
+}

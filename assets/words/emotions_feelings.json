@@ -1,0 +1,246 @@
+{
+  "id": "emotions_feelings",
+  "displayName": "Emotions & Feelings",
+  "words": [
+    {
+      "word": "Joy",
+      "hints": [
+        "sometimes masked by humor or silence",
+        "common topic in reflective journaling practices",
+        "shows up differently in private versus public settings"
+      ]
+    },
+    {
+      "word": "Anxiety",
+      "hints": [
+        "common topic in reflective journaling practices",
+        "can be managed with reframing and pacing",
+        "triggered by expectations as much as events"
+      ]
+    },
+    {
+      "word": "Nostalgia",
+      "hints": [
+        "social context can amplify the experience",
+        "can be managed with reframing and pacing",
+        "often recognized through subtle body signals"
+      ]
+    },
+    {
+      "word": "Envy",
+      "hints": [
+        "often recognized through subtle body signals",
+        "can be managed with reframing and pacing",
+        "coping strategies vary by personality and habit"
+      ]
+    },
+    {
+      "word": "Relief",
+      "hints": [
+        "often recognized through subtle body signals",
+        "sometimes masked by humor or silence",
+        "self-awareness changes how long it lasts"
+      ]
+    },
+    {
+      "word": "Frustration",
+      "hints": [
+        "memory associations can reactivate it quickly",
+        "often recognized through subtle body signals",
+        "common topic in reflective journaling practices"
+      ]
+    },
+    {
+      "word": "Awe",
+      "hints": [
+        "triggered by expectations as much as events",
+        "self-awareness changes how long it lasts",
+        "breathing patterns may shift alongside it"
+      ]
+    },
+    {
+      "word": "Guilt",
+      "hints": [
+        "can be managed with reframing and pacing",
+        "breathing patterns may shift alongside it",
+        "shows up differently in private versus public settings"
+      ]
+    },
+    {
+      "word": "Contentment",
+      "hints": [
+        "triggered by expectations as much as events",
+        "sometimes masked by humor or silence",
+        "memory associations can reactivate it quickly"
+      ]
+    },
+    {
+      "word": "Loneliness",
+      "hints": [
+        "memory associations can reactivate it quickly",
+        "social context can amplify the experience",
+        "sometimes masked by humor or silence"
+      ]
+    },
+    {
+      "word": "Gratitude",
+      "hints": [
+        "self-awareness changes how long it lasts",
+        "shows up differently in private versus public settings",
+        "social context can amplify the experience"
+      ]
+    },
+    {
+      "word": "Embarrassment",
+      "hints": [
+        "common topic in reflective journaling practices",
+        "language choice can intensify or soften it",
+        "triggered by expectations as much as events"
+      ]
+    },
+    {
+      "word": "Determination",
+      "hints": [
+        "sometimes masked by humor or silence",
+        "social context can amplify the experience",
+        "breathing patterns may shift alongside it"
+      ]
+    },
+    {
+      "word": "Jealousy",
+      "hints": [
+        "language choice can intensify or soften it",
+        "triggered by expectations as much as events",
+        "memory associations can reactivate it quickly"
+      ]
+    },
+    {
+      "word": "Melancholy",
+      "hints": [
+        "often recognized through subtle body signals",
+        "breathing patterns may shift alongside it",
+        "language choice can intensify or soften it"
+      ]
+    },
+    {
+      "word": "Curiosity",
+      "hints": [
+        "social context can amplify the experience",
+        "language choice can intensify or soften it",
+        "self-awareness changes how long it lasts"
+      ]
+    },
+    {
+      "word": "Pride",
+      "hints": [
+        "coping strategies vary by personality and habit",
+        "social context can amplify the experience",
+        "can be managed with reframing and pacing"
+      ]
+    },
+    {
+      "word": "Regret",
+      "hints": [
+        "sometimes masked by humor or silence",
+        "often recognized through subtle body signals",
+        "language choice can intensify or soften it"
+      ]
+    },
+    {
+      "word": "Hope",
+      "hints": [
+        "social context can amplify the experience",
+        "triggered by expectations as much as events",
+        "coping strategies vary by personality and habit"
+      ]
+    },
+    {
+      "word": "Irritation",
+      "hints": [
+        "often recognized through subtle body signals",
+        "coping strategies vary by personality and habit",
+        "sometimes masked by humor or silence"
+      ]
+    },
+    {
+      "word": "Compassion",
+      "hints": [
+        "shows up differently in private versus public settings",
+        "common topic in reflective journaling practices",
+        "sometimes masked by humor or silence"
+      ]
+    },
+    {
+      "word": "Disappointment",
+      "hints": [
+        "triggered by expectations as much as events",
+        "coping strategies vary by personality and habit",
+        "often recognized through subtle body signals"
+      ]
+    },
+    {
+      "word": "Excitement",
+      "hints": [
+        "social context can amplify the experience",
+        "language choice can intensify or soften it",
+        "triggered by expectations as much as events"
+      ]
+    },
+    {
+      "word": "Serenity",
+      "hints": [
+        "can be managed with reframing and pacing",
+        "coping strategies vary by personality and habit",
+        "language choice can intensify or soften it"
+      ]
+    },
+    {
+      "word": "Fear",
+      "hints": [
+        "often recognized through subtle body signals",
+        "coping strategies vary by personality and habit",
+        "can be managed with reframing and pacing"
+      ]
+    },
+    {
+      "word": "Confusion",
+      "hints": [
+        "shows up differently in private versus public settings",
+        "language choice can intensify or soften it",
+        "triggered by expectations as much as events"
+      ]
+    },
+    {
+      "word": "Admiration",
+      "hints": [
+        "shows up differently in private versus public settings",
+        "memory associations can reactivate it quickly",
+        "common topic in reflective journaling practices"
+      ]
+    },
+    {
+      "word": "Shame",
+      "hints": [
+        "often recognized through subtle body signals",
+        "self-awareness changes how long it lasts",
+        "language choice can intensify or soften it"
+      ]
+    },
+    {
+      "word": "Trust",
+      "hints": [
+        "can be managed with reframing and pacing",
+        "language choice can intensify or soften it",
+        "shows up differently in private versus public settings"
+      ]
+    },
+    {
+      "word": "Anticipation",
+      "hints": [
+        "triggered by expectations as much as events",
+        "can be managed with reframing and pacing",
+        "shows up differently in private versus public settings"
+      ]
+    }
+  ]
+}
