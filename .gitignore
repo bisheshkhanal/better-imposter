@@ -64,3 +64,8 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+# Dev context (synced via dev-context repo)
+PRD.md
+SETUP.md
+.vscode/
