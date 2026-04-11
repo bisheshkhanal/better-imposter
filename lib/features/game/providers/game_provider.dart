@@ -13,7 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 ///
 /// Uses a factory pattern to inject [CategoriesRepository] for testability.
 /// In production, this will be created with the real repository.
-final gameProvider = StateNotifierProvider.autoDispose<GameProvider, GameState>(
+final gameProvider = StateNotifierProvider<GameProvider, GameState>(
   (ref) {
     // Default repository for production use.
     // Tests should override this provider with a test repository.
@@ -124,6 +124,179 @@ class GameProvider extends StateNotifier<GameState> {
   void endGame() {
     _stopTimer();
     state = state.copyWith(phase: GamePhase.ended);
+  }
+
+  void startVoting() {
+    if (state.phase != GamePhase.discussion) {
+      return;
+    }
+
+    _stopTimer();
+    state = state.copyWith(
+      phase: GamePhase.voting,
+      votes: const <String, String>{},
+      currentVoterIndex: 0,
+      voteRound: 1,
+    );
+  }
+
+  void submitVote(String targetPlayerId) {
+    if (state.phase != GamePhase.voting) {
+      return;
+    }
+
+    final String voterId = state.players[state.currentVoterIndex].id;
+    final Map<String, String> updatedVotes =
+        Map<String, String>.from(state.votes)..[voterId] = targetPlayerId;
+
+    final int nextVoterIndex = state.currentVoterIndex + 1;
+
+    if (nextVoterIndex < state.players.length) {
+      state = state.copyWith(
+        votes: updatedVotes,
+        currentVoterIndex: nextVoterIndex,
+      );
+      return;
+    }
+
+    _tallyVotes(updatedVotes);
+  }
+
+  void _tallyVotes(Map<String, String> votes) {
+    final Map<String, int> voteCounts = <String, int>{};
+    for (final String targetId in votes.values) {
+      voteCounts[targetId] = (voteCounts[targetId] ?? 0) + 1;
+    }
+
+    final int maxVotes = voteCounts.values.isEmpty
+        ? 0
+        : voteCounts.values.reduce((int a, int b) => a > b ? a : b);
+    final List<String> topCandidates = voteCounts.entries
+        .where((MapEntry<String, int> entry) => entry.value == maxVotes)
+        .map((MapEntry<String, int> entry) => entry.key)
+        .toList();
+
+    if (topCandidates.length == 1) {
+      // Majority winner - compute winner based on eliminated player's role
+      _computeWinner(topCandidates.first, votes);
+      return;
+    }
+
+    // Tie detected
+    if (state.voteRound >= 3) {
+      // Third consecutive tie - imposters win by default
+      state = state.copyWith(
+        phase: GamePhase.ended,
+        votes: votes,
+        winner: Winner.imposter,
+        winReason: 'Tie after 3 rounds - imposters win by default',
+      );
+      return;
+    }
+
+    // Reset for re-vote
+    state = state.copyWith(
+      votes: const <String, String>{},
+      currentVoterIndex: 0,
+      voteRound: state.voteRound + 1,
+    );
+  }
+
+  void _computeWinner(String eliminatedPlayerId, Map<String, String> votes) {
+    final eliminatedPlayer = state.players.firstWhere(
+      (player) => player.id == eliminatedPlayerId,
+    );
+
+    if (eliminatedPlayer.isImposter) {
+      state = state.copyWith(
+        phase: GamePhase.ended,
+        votes: votes,
+        winner: Winner.crew,
+        winReason: 'Crew identified the imposter!',
+      );
+    } else {
+      state = state.copyWith(
+        phase: GamePhase.ended,
+        votes: votes,
+        winner: Winner.imposter,
+        winReason: 'Imposter escaped detection!',
+      );
+    }
+  }
+
+  /// Allows the imposter to guess the secret word after crew wins.
+  /// Only valid in single-imposter games when the crew has already won.
+  /// If the guess matches (case-insensitive, trimmed), the imposter steals the win.
+  void imposterGuess(String guess) {
+    // Guard: only allow when crew has won
+    if (state.winner != Winner.crew) {
+      return;
+    }
+
+    // Guard: only allow in single-imposter games
+    if (state.config.imposterCount != 1) {
+      return;
+    }
+
+    // Guard: ignore empty or whitespace-only guesses
+    final String trimmedGuess = guess.trim();
+    if (trimmedGuess.isEmpty) {
+      return;
+    }
+
+    // Store the guess attempt
+    state = state.copyWith(imposterGuess: trimmedGuess);
+
+    // Check if guess matches the secret word (case-insensitive)
+    final String normalizedGuess = trimmedGuess.toLowerCase();
+    final String normalizedWord = state.secretWord.word.trim().toLowerCase();
+
+    if (normalizedGuess == normalizedWord) {
+      // Imposter guessed correctly - steal the win
+      state = state.copyWith(
+        winner: Winner.imposter,
+        winReason: 'Imposter guessed the word!',
+      );
+    }
+    // If incorrect, crew win remains intact (no state change beyond storing guess)
+  }
+
+  /// Restarts the game with the same configuration.
+  /// Preserves the seen-words set for session-aware word selection.
+  Future<void> restartSameConfig() async {
+    _stopTimer();
+    final GameConfig config = state.config;
+    if (config.playerNames.isEmpty) {
+      return;
+    }
+    await startGame(config);
+  }
+
+  /// Restarts with the same player names but resets all other options.
+  /// Creates a setup-prefill config with default options.
+  void restartSamePlayers() {
+    _stopTimer();
+    final List<String> playerNames =
+        List<String>.from(state.config.playerNames);
+    state = GameState.initial().copyWith(
+      config: GameConfig(
+        playerNames: playerNames,
+        selectedCategoryIds: const <String>[],
+        customWords: const <String>[],
+        imposterCount: 1,
+        hintEnabled: true,
+        timerEnabled: false,
+        timerSeconds: 120,
+      ),
+    );
+  }
+
+  /// Full restart - clears all state back to initial.
+  /// Clears seen-words set and all game state.
+  void restartFull() {
+    _stopTimer();
+    _seenWords.clear();
+    state = GameState.initial();
   }
 
   @override

@@ -84,6 +84,85 @@ Future<void> _reachDiscussion(GameProvider provider) async {
 }
 
 void main() {
+  group('GameProvider player id contract', () {
+    test('startGame assigns unique stable ids for each player', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta', 'Gamma'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(7),
+      );
+
+      await provider.startGame(
+        _config(
+          playerNames: <String>['Alice', 'Bob', 'Charlie', 'Diana', 'Eve'],
+          imposterCount: 2,
+        ),
+      );
+
+      final players = provider.state.players;
+      expect(players, hasLength(5));
+
+      // Verify all players have non-empty id fields
+      for (final player in players) {
+        expect(player.id, isNotEmpty);
+        expect(player.id, isA<String>());
+      }
+
+      // Verify ids are unique (no duplicates)
+      final idSet = players.map((p) => p.id).toSet();
+      expect(idSet.length, players.length,
+          reason: 'All player ids must be unique');
+
+      // Verify ids follow expected pattern and are stable
+      expect(players[0].id, 'player_0');
+      expect(players[1].id, 'player_1');
+      expect(players[2].id, 'player_2');
+      expect(players[3].id, 'player_3');
+      expect(players[4].id, 'player_4');
+
+      // Verify ids are stable across state transitions
+      provider.advanceReveal();
+      provider.advanceReveal();
+      expect(provider.state.players[0].id, 'player_0');
+      expect(provider.state.players[4].id, 'player_4');
+    });
+
+    test('startGame regenerates unique ids on subsequent rounds', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta', 'Gamma'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(7),
+      );
+      final config = _config(
+        playerNames: <String>['Alice', 'Bob', 'Charlie'],
+        imposterCount: 1,
+      );
+
+      // First round
+      await provider.startGame(config);
+      final firstRoundIds = provider.state.players.map((p) => p.id).toList();
+      expect(firstRoundIds, ['player_0', 'player_1', 'player_2']);
+
+      // Second round - ids should be regenerated (same pattern, new instances)
+      await provider.startGame(config);
+      final secondRoundIds = provider.state.players.map((p) => p.id).toList();
+      expect(secondRoundIds, ['player_0', 'player_1', 'player_2']);
+
+      // Ids are stable per-round but regenerated each startGame
+      expect(secondRoundIds.length, firstRoundIds.length);
+      expect(secondRoundIds.toSet().length, secondRoundIds.length,
+          reason: 'Ids must remain unique in each round');
+    });
+  });
+
   group('GameProvider role assignment', () {
     test('startGame assigns exactly K imposters for N players', () async {
       final CategoriesRepository repository = _buildRepository(
@@ -492,6 +571,368 @@ void main() {
     });
   });
 
+  group('GameProvider startVoting', () {
+    test('transitions discussion -> voting and resets vote state', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+
+      expect(provider.state.phase, GamePhase.discussion);
+
+      provider.startVoting();
+
+      expect(provider.state.phase, GamePhase.voting);
+      expect(provider.state.votes, isEmpty);
+      expect(provider.state.currentVoterIndex, 0);
+      expect(provider.state.voteRound, 1);
+    });
+
+    test('is no-op when not in discussion phase', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+
+      // In reveal phase - should be no-op
+      expect(provider.state.phase, GamePhase.reveal);
+      provider.startVoting();
+      expect(provider.state.phase, GamePhase.reveal);
+
+      // Advance to discussion
+      await _reachDiscussion(provider);
+      expect(provider.state.phase, GamePhase.discussion);
+
+      // Transition to voting
+      provider.startVoting();
+      expect(provider.state.phase, GamePhase.voting);
+
+      // In voting phase - should be no-op
+      provider.startVoting();
+      expect(provider.state.phase, GamePhase.voting);
+
+      // End game
+      provider.endGame();
+      expect(provider.state.phase, GamePhase.ended);
+
+      // In ended phase - should be no-op
+      provider.startVoting();
+      expect(provider.state.phase, GamePhase.ended);
+    });
+
+    test('stops running timer when starting voting', () {
+      fakeAsync((FakeAsync async) {
+        final CategoriesRepository repository = _buildRepository(
+          wordsByCategory: <String, List<String>>{
+            'alpha': <String>['Alpha'],
+          },
+        );
+        final GameProvider provider = GameProvider(
+          categoriesRepository: repository,
+          random: Random(9),
+        );
+
+        provider.startGame(
+          _config(
+            playerNames: <String>['A', 'B'],
+            timerEnabled: true,
+            timerSeconds: 10,
+          ),
+        );
+        async.flushMicrotasks();
+
+        provider.advanceReveal();
+        provider.advanceReveal();
+        expect(provider.state.phase, GamePhase.discussion);
+        expect(provider.state.remainingSeconds, 10);
+
+        // Let timer tick down
+        async.elapse(const Duration(seconds: 2));
+        expect(provider.state.remainingSeconds, 8);
+
+        // Start voting - timer should stop
+        provider.startVoting();
+        expect(provider.state.phase, GamePhase.voting);
+
+        // Elapse more time - timer should not change
+        async.elapse(const Duration(seconds: 5));
+        expect(provider.state.remainingSeconds, 8,
+            reason: 'Timer should stop when voting starts');
+      });
+    });
+  });
+
+  group('GameProvider submitVote', () {
+    test('records vote and advances voter index', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      expect(provider.state.phase, GamePhase.voting);
+      expect(provider.state.currentVoterIndex, 0);
+      expect(provider.state.votes, isEmpty);
+
+      final String targetId = provider.state.players[1].id;
+      provider.submitVote(targetId);
+
+      expect(provider.state.currentVoterIndex, 1);
+      expect(provider.state.votes.length, 1);
+      expect(provider.state.votes['player_0'], targetId);
+      expect(provider.state.phase, GamePhase.voting);
+    });
+
+    test('is no-op when not in voting phase', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+
+      // In reveal phase - should be no-op
+      expect(provider.state.phase, GamePhase.reveal);
+      provider.submitVote('player_1');
+      expect(provider.state.votes, isEmpty);
+
+      // Advance to discussion
+      await _reachDiscussion(provider);
+      expect(provider.state.phase, GamePhase.discussion);
+      provider.submitVote('player_1');
+      expect(provider.state.votes, isEmpty);
+
+      // Transition to voting and then end game
+      provider.startVoting();
+      provider.endGame();
+      expect(provider.state.phase, GamePhase.ended);
+      provider.submitVote('player_1');
+      expect(provider.state.votes, isEmpty);
+    });
+
+    test('majority vote eliminates imposter -> crew wins', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      // Find the imposter
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      final imposterId = imposter.id;
+
+      // 3 players: A, B, C
+      // A and B vote for imposter -> majority eliminates imposter
+      provider.submitVote(imposterId); // A votes for imposter
+      provider.submitVote(imposterId); // B votes for imposter
+      // C votes for A (doesn't matter)
+      final String playerAId = provider.state.players[0].id;
+      provider.submitVote(playerAId);
+
+      expect(provider.state.phase, GamePhase.ended);
+      expect(provider.state.votes.length, 3);
+      expect(provider.state.winner, Winner.crew);
+      expect(provider.state.winReason, 'Crew identified the imposter!');
+    });
+
+    test('majority vote eliminates crewmate -> imposter wins', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      // Find a crewmate (non-imposter)
+      final crewmate = provider.state.players.firstWhere((p) => !p.isImposter);
+      final crewmateId = crewmate.id;
+
+      // 3 players: A, B, C
+      // A and B vote for crewmate -> majority eliminates crewmate
+      provider.submitVote(crewmateId); // A votes for crewmate
+      provider.submitVote(crewmateId); // B votes for crewmate
+      // C votes for A (doesn't matter)
+      final String playerAId = provider.state.players[0].id;
+      provider.submitVote(playerAId);
+
+      expect(provider.state.phase, GamePhase.ended);
+      expect(provider.state.votes.length, 3);
+      expect(provider.state.winner, Winner.imposter);
+      expect(provider.state.winReason, 'Imposter escaped detection!');
+    });
+
+    test('tie triggers re-vote with reset state', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C', 'D']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      expect(provider.state.voteRound, 1);
+
+      // 4 players: A, B, C, D
+      // A and B vote for C; C and D vote for A -> 2-2 tie
+      final String playerAId = provider.state.players[0].id;
+      final String playerCId = provider.state.players[2].id;
+
+      provider.submitVote(playerCId); // A votes for C
+      provider.submitVote(playerCId); // B votes for C
+      provider.submitVote(playerAId); // C votes for A
+      provider.submitVote(playerAId); // D votes for A
+
+      // Should reset for re-vote
+      expect(provider.state.phase, GamePhase.voting);
+      expect(provider.state.voteRound, 2);
+      expect(provider.state.currentVoterIndex, 0);
+      expect(provider.state.votes, isEmpty);
+    });
+
+    test('three consecutive ties result in imposter win', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C', 'D']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      final String playerAId = provider.state.players[0].id;
+      final String playerCId = provider.state.players[2].id;
+
+      // Round 1: 2-2 tie
+      provider.submitVote(playerCId);
+      provider.submitVote(playerCId);
+      provider.submitVote(playerAId);
+      provider.submitVote(playerAId);
+      expect(provider.state.voteRound, 2);
+
+      // Round 2: 2-2 tie again
+      provider.submitVote(playerCId);
+      provider.submitVote(playerCId);
+      provider.submitVote(playerAId);
+      provider.submitVote(playerAId);
+      expect(provider.state.voteRound, 3);
+
+      // Round 3: 2-2 tie -> imposters win by default
+      provider.submitVote(playerCId);
+      provider.submitVote(playerCId);
+      provider.submitVote(playerAId);
+      provider.submitVote(playerAId);
+
+      expect(provider.state.phase, GamePhase.ended);
+      expect(provider.state.winner, Winner.imposter);
+      expect(provider.state.winReason,
+          'Tie after 3 rounds - imposters win by default');
+    });
+
+    test('three-way tie also triggers re-vote', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      // 3 players: A, B, C
+      // Each votes for a different person -> 1-1-1 three-way tie
+      final String playerAId = provider.state.players[0].id;
+      final String playerBId = provider.state.players[1].id;
+      final String playerCId = provider.state.players[2].id;
+
+      provider.submitVote(playerBId); // A votes for B
+      provider.submitVote(playerCId); // B votes for C
+      provider.submitVote(playerAId); // C votes for A
+
+      // Should reset for re-vote
+      expect(provider.state.phase, GamePhase.voting);
+      expect(provider.state.voteRound, 2);
+      expect(provider.state.currentVoterIndex, 0);
+      expect(provider.state.votes, isEmpty);
+    });
+  });
+
   group('GameState immutability', () {
     test('copyWith returns a new immutable state', () async {
       final CategoriesRepository repository = _buildRepository(
@@ -515,6 +956,636 @@ void main() {
         () => updated.players.add(updated.players.first),
         throwsUnsupportedError,
       );
+    });
+  });
+
+  group('GameProvider imposterGuess', () {
+    test('correct guess flips winner from crew to imposter', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['SecretWord'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      // Find the imposter and eliminate them (crew wins)
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      final crewmate = provider.state.players.firstWhere((p) => !p.isImposter);
+
+      // Vote to eliminate the imposter -> crew wins
+      provider.submitVote(imposter.id);
+      provider.submitVote(imposter.id);
+      provider.submitVote(crewmate.id);
+
+      expect(provider.state.winner, Winner.crew);
+      expect(provider.state.winReason, 'Crew identified the imposter!');
+
+      // Imposter guesses correctly
+      provider.imposterGuess('SecretWord');
+
+      expect(provider.state.winner, Winner.imposter);
+      expect(provider.state.winReason, 'Imposter guessed the word!');
+      expect(provider.state.imposterGuess, 'SecretWord');
+    });
+
+    test('incorrect guess preserves crew win', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['SecretWord'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      // Find the imposter and eliminate them (crew wins)
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      final crewmate = provider.state.players.firstWhere((p) => !p.isImposter);
+
+      // Vote to eliminate the imposter -> crew wins
+      provider.submitVote(imposter.id);
+      provider.submitVote(imposter.id);
+      provider.submitVote(crewmate.id);
+
+      expect(provider.state.winner, Winner.crew);
+
+      // Imposter guesses incorrectly
+      provider.imposterGuess('WrongWord');
+
+      expect(provider.state.winner, Winner.crew);
+      expect(provider.state.winReason, 'Crew identified the imposter!');
+      expect(provider.state.imposterGuess, 'WrongWord');
+    });
+
+    test('trimmed and case-insensitive match works', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['SecretWord'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      // Find the imposter and eliminate them (crew wins)
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      final crewmate = provider.state.players.firstWhere((p) => !p.isImposter);
+
+      // Vote to eliminate the imposter -> crew wins
+      provider.submitVote(imposter.id);
+      provider.submitVote(imposter.id);
+      provider.submitVote(crewmate.id);
+
+      expect(provider.state.winner, Winner.crew);
+
+      // Imposter guesses with extra whitespace and different case
+      provider.imposterGuess('  secretWORD  ');
+
+      expect(provider.state.winner, Winner.imposter);
+      expect(provider.state.winReason, 'Imposter guessed the word!');
+      expect(provider.state.imposterGuess, 'secretWORD');
+    });
+
+    test('is no-op when winner is not crew', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['SecretWord'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      // Find a crewmate and eliminate them (imposter wins)
+      final crewmate = provider.state.players.firstWhere((p) => !p.isImposter);
+
+      // Vote to eliminate a crewmate -> imposter wins
+      provider.submitVote(crewmate.id);
+      provider.submitVote(crewmate.id);
+      provider.submitVote(crewmate.id);
+
+      expect(provider.state.winner, Winner.imposter);
+
+      // Try to guess - should be no-op since imposter already won
+      provider.imposterGuess('SecretWord');
+
+      // Winner should remain imposter
+      expect(provider.state.winner, Winner.imposter);
+      expect(provider.state.winReason, 'Imposter escaped detection!');
+      expect(provider.state.imposterGuess, isNull);
+    });
+
+    test('is no-op in multi-imposter games', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['SecretWord'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(
+          playerNames: <String>['A', 'B', 'C', 'D'],
+          imposterCount: 2,
+        ),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      // Find an imposter and eliminate them (crew wins in multi-imposter)
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      final nonImposterPlayers =
+          provider.state.players.where((p) => !p.isImposter).toList();
+
+      // Vote to eliminate one imposter -> crew wins
+      provider.submitVote(imposter.id);
+      provider.submitVote(imposter.id);
+      provider.submitVote(nonImposterPlayers[0].id);
+      provider.submitVote(nonImposterPlayers[1].id);
+
+      expect(provider.state.winner, Winner.crew);
+
+      // Try to guess - should be no-op since it's multi-imposter
+      provider.imposterGuess('SecretWord');
+
+      // Winner should remain crew
+      expect(provider.state.winner, Winner.crew);
+      expect(provider.state.winReason, 'Crew identified the imposter!');
+      expect(provider.state.imposterGuess, isNull);
+    });
+
+    test('empty or whitespace-only guess is ignored', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['SecretWord'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+
+      // Find the imposter and eliminate them (crew wins)
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      final crewmate = provider.state.players.firstWhere((p) => !p.isImposter);
+
+      // Vote to eliminate the imposter -> crew wins
+      provider.submitVote(imposter.id);
+      provider.submitVote(imposter.id);
+      provider.submitVote(crewmate.id);
+
+      expect(provider.state.winner, Winner.crew);
+
+      // Try empty guess
+      provider.imposterGuess('');
+      expect(provider.state.winner, Winner.crew);
+      expect(provider.state.imposterGuess, isNull);
+
+      // Try whitespace-only guess
+      provider.imposterGuess('   ');
+      expect(provider.state.winner, Winner.crew);
+      expect(provider.state.imposterGuess, isNull);
+    });
+  });
+
+  group('GameProvider restart methods', () {
+    test('restartSameConfig starts fresh round with same config', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta', 'Gamma'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(7),
+      );
+      final GameConfig config = _config(
+        playerNames: <String>['Alice', 'Bob', 'Charlie'],
+        imposterCount: 1,
+        timerEnabled: true,
+        timerSeconds: 60,
+      );
+
+      await provider.startGame(config);
+      final GamePhase firstPhase = provider.state.phase;
+      expect(firstPhase, GamePhase.reveal);
+
+      // Advance to discussion and let timer run
+      await _reachDiscussion(provider);
+      expect(provider.state.phase, GamePhase.discussion);
+
+      // Restart with same config
+      await provider.restartSameConfig();
+
+      // Should be in reveal phase with fresh state
+      expect(provider.state.phase, GamePhase.reveal);
+      expect(provider.state.currentPlayerIndex, 0);
+      expect(provider.state.config.playerNames,
+          <String>['Alice', 'Bob', 'Charlie']);
+      expect(provider.state.config.imposterCount, 1);
+      expect(provider.state.config.timerEnabled, true);
+      expect(provider.state.config.timerSeconds, 60);
+      // Word may be different due to seen-word tracking
+      expect(provider.state.players, hasLength(3));
+    });
+
+    test('restartSameConfig preserves seen-words for session-aware selection',
+        () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: _FixedSequenceRandom(<int>[0]),
+      );
+      final GameConfig config = _config(
+        playerNames: <String>['A', 'B', 'C'],
+        selectedCategoryIds: const <String>['alpha'],
+      );
+
+      // First round - should get Alpha
+      await provider.startGame(config);
+      expect(provider.state.secretWord.word, 'Alpha');
+
+      // Restart with same config - should get Beta (Alpha is seen)
+      await provider.restartSameConfig();
+      expect(provider.state.secretWord.word, 'Beta');
+
+      // Third restart - should get Alpha again (pool exhausted, seen cleared)
+      await provider.restartSameConfig();
+      expect(provider.state.secretWord.word, 'Alpha');
+    });
+
+    test('restartSameConfig stops timer immediately before async work', () {
+      fakeAsync((FakeAsync async) {
+        final CategoriesRepository repository = _buildRepository(
+          wordsByCategory: <String, List<String>>{
+            'alpha': <String>['Alpha'],
+          },
+        );
+        final GameProvider provider = GameProvider(
+          categoriesRepository: repository,
+          random: Random(7),
+        );
+
+        provider.startGame(
+          _config(
+            playerNames: <String>['A', 'B'],
+            timerEnabled: true,
+            timerSeconds: 10,
+          ),
+        );
+        async.flushMicrotasks();
+
+        provider.advanceReveal();
+        provider.advanceReveal();
+        expect(provider.state.phase, GamePhase.discussion);
+        expect(provider.state.remainingSeconds, 10);
+
+        // Let timer tick down to 7
+        async.elapse(const Duration(seconds: 3));
+        expect(provider.state.remainingSeconds, 7);
+
+        // Start restart but don't flush microtasks yet
+        provider.restartSameConfig();
+
+        // The timer should have been stopped immediately by _stopTimer()
+        // Even though startGame hasn't completed (async gap), no timer ticks should occur
+        async.elapse(const Duration(seconds: 5));
+
+        // Complete the async work
+        async.flushMicrotasks();
+
+        // After restart completes, we should be in reveal with fresh timer
+        expect(provider.state.phase, GamePhase.reveal);
+        expect(provider.state.remainingSeconds, 10);
+
+        // The key verification: during the 5 second elapse before flushMicrotasks,
+        // if the timer wasn't stopped immediately, it would have ticked.
+        // Since we called _stopTimer() at the start of restartSameConfig,
+        // no timer callbacks should have fired during the async gap.
+      });
+    });
+
+    test('restartSameConfig stops timer before starting new round', () {
+      fakeAsync((FakeAsync async) {
+        final CategoriesRepository repository = _buildRepository(
+          wordsByCategory: <String, List<String>>{
+            'alpha': <String>['Alpha'],
+          },
+        );
+        final GameProvider provider = GameProvider(
+          categoriesRepository: repository,
+          random: Random(7),
+        );
+
+        provider.startGame(
+          _config(
+            playerNames: <String>['A', 'B'],
+            timerEnabled: true,
+            timerSeconds: 10,
+          ),
+        );
+        async.flushMicrotasks();
+
+        provider.advanceReveal();
+        provider.advanceReveal();
+        expect(provider.state.phase, GamePhase.discussion);
+        expect(provider.state.remainingSeconds, 10);
+
+        // Let timer tick
+        async.elapse(const Duration(seconds: 2));
+        expect(provider.state.remainingSeconds, 8);
+
+        // Restart - timer should be reset for new round
+        provider.restartSameConfig();
+        async.flushMicrotasks();
+
+        expect(provider.state.phase, GamePhase.reveal);
+        expect(provider.state.remainingSeconds, 10);
+
+        // Timer should not be running during reveal
+        async.elapse(const Duration(seconds: 5));
+        expect(provider.state.remainingSeconds, 10);
+      });
+    });
+
+    test('restartSameConfig is no-op when no players in config', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(7),
+      );
+
+      // Start with valid config
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      expect(provider.state.players, hasLength(3));
+
+      // Manually clear config players (edge case)
+      final GameConfig emptyConfig = provider.state.config.copyWith(
+        playerNames: const <String>[],
+      );
+      provider.state = provider.state.copyWith(config: emptyConfig);
+
+      // Restart should be no-op
+      await provider.restartSameConfig();
+      expect(provider.state.config.playerNames, isEmpty);
+      expect(provider.state.players, hasLength(3)); // Unchanged
+    });
+
+    test('restartSamePlayers preserves only player names with default options',
+        () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(7),
+      );
+
+      await provider.startGame(
+        _config(
+          playerNames: <String>['Alice', 'Bob', 'Charlie'],
+          imposterCount: 2,
+          timerEnabled: true,
+          timerSeconds: 300,
+          selectedCategoryIds: const <String>['alpha'],
+          customWords: const <String>['Custom'],
+        ),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+      provider.submitVote(provider.state.players[0].id);
+      provider.submitVote(provider.state.players[0].id);
+      provider.submitVote(provider.state.players[1].id);
+
+      expect(provider.state.phase, GamePhase.ended);
+      expect(provider.state.winner, isNotNull);
+
+      // Restart with same players
+      provider.restartSamePlayers();
+
+      // Should be in ended/setup-ready state
+      expect(provider.state.phase, GamePhase.ended);
+      // Player names preserved
+      expect(provider.state.config.playerNames,
+          <String>['Alice', 'Bob', 'Charlie']);
+      // All other options reset to defaults
+      expect(provider.state.config.imposterCount, 1);
+      expect(provider.state.config.hintEnabled, true);
+      expect(provider.state.config.timerEnabled, false);
+      expect(provider.state.config.timerSeconds, 120);
+      expect(provider.state.config.selectedCategoryIds, isEmpty);
+      expect(provider.state.config.customWords, isEmpty);
+      // Gameplay state cleared
+      expect(provider.state.players, isEmpty);
+      expect(provider.state.winner, isNull);
+      expect(provider.state.winReason, isNull);
+      expect(provider.state.votes, isEmpty);
+    });
+
+    test('restartSamePlayers stops running timer', () {
+      fakeAsync((FakeAsync async) {
+        final CategoriesRepository repository = _buildRepository(
+          wordsByCategory: <String, List<String>>{
+            'alpha': <String>['Alpha'],
+          },
+        );
+        final GameProvider provider = GameProvider(
+          categoriesRepository: repository,
+          random: Random(7),
+        );
+
+        provider.startGame(
+          _config(
+            playerNames: <String>['A', 'B'],
+            timerEnabled: true,
+            timerSeconds: 10,
+          ),
+        );
+        async.flushMicrotasks();
+
+        provider.advanceReveal();
+        provider.advanceReveal();
+        expect(provider.state.phase, GamePhase.discussion);
+
+        // Let timer tick
+        async.elapse(const Duration(seconds: 3));
+        expect(provider.state.remainingSeconds, 7);
+
+        // Restart same players
+        provider.restartSamePlayers();
+
+        // Timer should be stopped (state reset)
+        async.elapse(const Duration(seconds: 5));
+        // remainingSeconds should be 0 (initial state default)
+        expect(provider.state.remainingSeconds, 0);
+      });
+    });
+
+    test('restartFull clears all state to initial', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(7),
+      );
+
+      await provider.startGame(
+        _config(
+          playerNames: <String>['Alice', 'Bob', 'Charlie'],
+          imposterCount: 1,
+          timerEnabled: true,
+          timerSeconds: 60,
+          selectedCategoryIds: const <String>['alpha'],
+          customWords: const <String>['Custom'],
+        ),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+      provider.submitVote(provider.state.players[0].id);
+      provider.submitVote(provider.state.players[0].id);
+      provider.submitVote(provider.state.players[1].id);
+
+      expect(provider.state.phase, GamePhase.ended);
+      expect(provider.state.winner, isNotNull);
+      expect(provider.state.players, hasLength(3));
+
+      // Full restart
+      provider.restartFull();
+
+      // All state should be initial
+      expect(provider.state.phase, GamePhase.ended);
+      expect(provider.state.config.playerNames, isEmpty);
+      expect(provider.state.config.selectedCategoryIds, isEmpty);
+      expect(provider.state.config.customWords, isEmpty);
+      expect(provider.state.config.imposterCount, 0);
+      expect(provider.state.config.hintEnabled, false);
+      expect(provider.state.config.timerEnabled, false);
+      expect(provider.state.config.timerSeconds, 0);
+      expect(provider.state.players, isEmpty);
+      expect(provider.state.winner, isNull);
+      expect(provider.state.winReason, isNull);
+      expect(provider.state.votes, isEmpty);
+      expect(provider.state.currentPlayerIndex, 0);
+      expect(provider.state.currentTurnIndex, 0);
+    });
+
+    test('restartFull clears seen-words set', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: _FixedSequenceRandom(<int>[0]),
+      );
+      final GameConfig config = _config(
+        playerNames: <String>['A', 'B', 'C'],
+        selectedCategoryIds: const <String>['alpha'],
+      );
+
+      // First round - should get Alpha
+      await provider.startGame(config);
+      expect(provider.state.secretWord.word, 'Alpha');
+
+      // Full restart - clears seen words
+      provider.restartFull();
+
+      // Start new game with same config - should get Alpha again (seen cleared)
+      await provider.startGame(config);
+      expect(provider.state.secretWord.word, 'Alpha');
+    });
+
+    test('restartFull stops running timer', () {
+      fakeAsync((FakeAsync async) {
+        final CategoriesRepository repository = _buildRepository(
+          wordsByCategory: <String, List<String>>{
+            'alpha': <String>['Alpha'],
+          },
+        );
+        final GameProvider provider = GameProvider(
+          categoriesRepository: repository,
+          random: Random(7),
+        );
+
+        provider.startGame(
+          _config(
+            playerNames: <String>['A', 'B'],
+            timerEnabled: true,
+            timerSeconds: 10,
+          ),
+        );
+        async.flushMicrotasks();
+
+        provider.advanceReveal();
+        provider.advanceReveal();
+        expect(provider.state.phase, GamePhase.discussion);
+
+        // Let timer tick
+        async.elapse(const Duration(seconds: 3));
+        expect(provider.state.remainingSeconds, 7);
+
+        // Full restart
+        provider.restartFull();
+
+        // Timer should be stopped
+        async.elapse(const Duration(seconds: 5));
+        expect(provider.state.remainingSeconds, 0);
+      });
     });
   });
 }
