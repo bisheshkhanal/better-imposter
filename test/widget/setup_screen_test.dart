@@ -1122,6 +1122,41 @@ void main() {
         );
         expect(incrementBtn.onPressed, isNull);
       });
+
+      group('accessibility', () {
+        testWidgets('imposter count buttons expose tooltips',
+            (WidgetTester tester) async {
+          await tester.pumpWidget(_buildTestApp());
+          await tester.pumpAndSettle();
+
+          await tester.scrollUntilVisible(
+            find.byKey(const Key('options.imposterCount')),
+            200,
+            scrollable: find.byType(Scrollable).first,
+          );
+
+          final decrementBtn = tester.widget<IconButton>(
+            find.byKey(const Key('options.imposterCount.decrement')),
+          );
+          expect(decrementBtn.tooltip, 'Fewer imposters');
+
+          final incrementBtn = tester.widget<IconButton>(
+            find.byKey(const Key('options.imposterCount.increment')),
+          );
+          expect(incrementBtn.tooltip, 'More imposters');
+        });
+
+        testWidgets('remove player buttons expose tooltip',
+            (WidgetTester tester) async {
+          await tester.pumpWidget(_buildTestApp());
+          await tester.pumpAndSettle();
+
+          final removeBtn = tester.widget<IconButton>(
+            find.byKey(const Key('setup.removePlayer.0')),
+          );
+          expect(removeBtn.tooltip, 'Remove player');
+        });
+      });
     });
 
     group('hint toggle', () {
@@ -1253,6 +1288,8 @@ void main() {
           200,
           scrollable: find.byType(Scrollable).first,
         );
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('options.timerDuration')));
         await tester.pumpAndSettle();
 
@@ -1446,6 +1483,121 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(container.read(setupProvider.notifier).canStartGame(), isTrue);
+    });
+  });
+
+  // ── Start Game button UI state ────────────────────────────────────
+  group('SetupScreen — start game button state', () {
+    testWidgets('Start Game button onPressed is null with empty fields',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(_buildTestApp());
+      await tester.pumpAndSettle();
+
+      // Scroll to Start Game button
+      final startBtn = find.byKey(const Key('setup.startGame'));
+      await tester.scrollUntilVisible(
+        startBtn,
+        500,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(startBtn);
+      await tester.pumpAndSettle();
+
+      // With default empty fields, no categories, no custom words → disabled
+      final button = tester.widget<ElevatedButton>(startBtn);
+      expect(button.onPressed, isNull);
+    });
+
+    testWidgets(
+        'Start Game button disabled with valid names but no categories or custom words',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(_buildTestApp());
+      await tester.pumpAndSettle();
+
+      // Enter valid player names
+      await tester.enterText(
+        find.byKey(const Key('setup.playerNameField.0')),
+        'Alice',
+      );
+      await tester.enterText(
+        find.byKey(const Key('setup.playerNameField.1')),
+        'Bob',
+      );
+      await tester.enterText(
+        find.byKey(const Key('setup.playerNameField.2')),
+        'Charlie',
+      );
+      await tester.pumpAndSettle();
+
+      // Scroll to Start Game button
+      final startBtn = find.byKey(const Key('setup.startGame'));
+      await tester.scrollUntilVisible(
+        startBtn,
+        500,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(startBtn);
+      await tester.pumpAndSettle();
+
+      // Valid names but no categories/custom words → still disabled
+      final button = tester.widget<ElevatedButton>(startBtn);
+      expect(button.onPressed, isNull);
+    });
+
+    testWidgets(
+        'Start Game button enabled with valid names and a category selected',
+        (WidgetTester tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: AppTheme.dark,
+            home: const SetupScreen(enablePulseAnimation: false),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Enter valid player names
+      await tester.enterText(
+        find.byKey(const Key('setup.playerNameField.0')),
+        'Alice',
+      );
+      await tester.enterText(
+        find.byKey(const Key('setup.playerNameField.1')),
+        'Bob',
+      );
+      await tester.enterText(
+        find.byKey(const Key('setup.playerNameField.2')),
+        'Charlie',
+      );
+      await tester.pumpAndSettle();
+
+      // Select a category
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('categories.card.animals')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.byKey(const Key('categories.card.animals')));
+      await tester.pumpAndSettle();
+
+      // Scroll to Start Game button
+      final startBtn = find.byKey(const Key('setup.startGame'));
+      await tester.scrollUntilVisible(
+        startBtn,
+        500,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(startBtn);
+      await tester.pumpAndSettle();
+
+      // Valid names + category selected → enabled
+      final button = tester.widget<ElevatedButton>(startBtn);
+      expect(button.onPressed, isNotNull);
     });
   });
 }
