@@ -2,7 +2,9 @@ import 'package:better_imposter/features/categories/models/word_entry.dart';
 import 'package:better_imposter/features/game/models/player.dart';
 import 'package:better_imposter/features/setup/models/game_config.dart';
 
-enum GamePhase { reveal, discussion, ended }
+enum GamePhase { reveal, discussion, voting, ended }
+
+enum Winner { crew, imposter }
 
 class GameState {
   GameState({
@@ -14,6 +16,12 @@ class GameState {
     required this.currentTurnIndex,
     required this.remainingSeconds,
     this.isTimerPaused = false,
+    this.votes = const <String, String>{},
+    this.currentVoterIndex = 0,
+    this.voteRound = 1,
+    this.winner,
+    this.winReason,
+    this.imposterGuess,
   }) : players = List<Player>.unmodifiable(players);
 
   factory GameState.initial() {
@@ -26,6 +34,12 @@ class GameState {
       currentTurnIndex: 0,
       remainingSeconds: 0,
       isTimerPaused: false,
+      votes: const <String, String>{},
+      currentVoterIndex: 0,
+      voteRound: 1,
+      winner: null,
+      winReason: null,
+      imposterGuess: null,
     );
   }
 
@@ -37,6 +51,12 @@ class GameState {
   final int currentTurnIndex;
   final int remainingSeconds;
   final bool isTimerPaused;
+  final Map<String, String> votes;
+  final int currentVoterIndex;
+  final int voteRound;
+  final Winner? winner;
+  final String? winReason;
+  final String? imposterGuess;
 
   GameState copyWith({
     GameConfig? config,
@@ -47,6 +67,15 @@ class GameState {
     int? currentTurnIndex,
     int? remainingSeconds,
     bool? isTimerPaused,
+    Map<String, String>? votes,
+    int? currentVoterIndex,
+    int? voteRound,
+    Winner? winner,
+    String? winReason,
+    String? imposterGuess,
+    bool clearWinner = false,
+    bool clearWinReason = false,
+    bool clearImposterGuess = false,
   }) {
     return GameState(
       config: config ?? this.config,
@@ -57,6 +86,13 @@ class GameState {
       currentTurnIndex: currentTurnIndex ?? this.currentTurnIndex,
       remainingSeconds: remainingSeconds ?? this.remainingSeconds,
       isTimerPaused: isTimerPaused ?? this.isTimerPaused,
+      votes: votes ?? this.votes,
+      currentVoterIndex: currentVoterIndex ?? this.currentVoterIndex,
+      voteRound: voteRound ?? this.voteRound,
+      winner: clearWinner ? null : winner ?? this.winner,
+      winReason: clearWinReason ? null : winReason ?? this.winReason,
+      imposterGuess:
+          clearImposterGuess ? null : imposterGuess ?? this.imposterGuess,
     );
   }
 }
