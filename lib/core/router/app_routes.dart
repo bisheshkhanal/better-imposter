@@ -14,6 +14,9 @@ class AppRoutes {
   /// Discussion / turn-taking phase.
   static const String discussion = '/discussion';
 
+  /// Voting phase to identify the imposter.
+  static const String voting = '/voting';
+
   /// Round results / end screen.
   static const String roundEnd = '/round-end';
 

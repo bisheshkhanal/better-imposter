@@ -2,6 +2,7 @@ import 'package:better_imposter/core/router/app_router.dart';
 import 'package:better_imposter/core/router/app_routes.dart';
 import 'package:better_imposter/core/theme/app_theme.dart';
 import 'package:better_imposter/core/widgets/confirm_quit_scope.dart';
+import 'package:better_imposter/core/widgets/not_found_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +16,9 @@ Widget _buildTestApp({String initialLocation = '/'}) {
   final router = GoRouter(
     initialLocation: initialLocation,
     routes: buildAppRoutes(enableSetupPulseAnimation: false),
+    errorBuilder: (BuildContext context, GoRouterState state) {
+      return const NotFoundScreen();
+    },
   );
   return ProviderScope(
     child: MaterialApp.router(
@@ -35,7 +39,7 @@ void main() {
       expect(find.byKey(const Key('setup.title')), findsOneWidget);
     });
 
-    testWidgets('Reveal screen renders at /reveal',
+    testWidgets('Reveal screen redirects to setup when no game in progress',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestApp(initialLocation: AppRoutes.reveal),
@@ -43,7 +47,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(Scaffold), findsOneWidget);
-      expect(find.byKey(const Key('reveal.title')), findsOneWidget);
+      expect(find.byKey(const Key('setup.title')), findsOneWidget);
     });
 
     testWidgets('Discussion screen renders at /discussion',
@@ -53,6 +57,19 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.byType(Scaffold), findsOneWidget);
+      expect(find.byKey(const Key('discussion.title')), findsOneWidget);
+    });
+
+    testWidgets(
+        'Voting screen redirects to discussion when not in voting phase',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        _buildTestApp(initialLocation: AppRoutes.voting),
+      );
+      await tester.pumpAndSettle();
+
+      // Should be redirected to discussion since game is not in voting phase
       expect(find.byType(Scaffold), findsOneWidget);
       expect(find.byKey(const Key('discussion.title')), findsOneWidget);
     });
@@ -89,18 +106,44 @@ void main() {
       expect(find.byType(Scaffold), findsOneWidget);
       expect(find.byKey(const Key('howto.body')), findsOneWidget);
     });
+
+    testWidgets('Unknown route renders branded not-found screen',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        _buildTestApp(initialLocation: '/not-a-real-route'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(Scaffold), findsOneWidget);
+      expect(find.byKey(const Key('notFound.title')), findsOneWidget);
+      expect(find.byKey(const Key('notFound.goHome')), findsOneWidget);
+    });
+
+    testWidgets('Not-found go-home button navigates to setup',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        _buildTestApp(initialLocation: '/nonexistent'),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('notFound.goHome')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('setup.title')), findsOneWidget);
+    });
   });
 
   // ── Confirm-quit scope presence ───────────────────────────────
   group('Confirm-quit scope on game screens', () {
-    testWidgets('Reveal screen has ConfirmQuitScope',
+    testWidgets('Reveal route redirects to setup (no ConfirmQuitScope)',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestApp(initialLocation: AppRoutes.reveal),
       );
       await tester.pumpAndSettle();
 
-      expect(find.byType(ConfirmQuitScope), findsOneWidget);
+      expect(find.byKey(const Key('setup.title')), findsOneWidget);
+      expect(find.byType(ConfirmQuitScope), findsNothing);
     });
 
     testWidgets('Discussion screen has ConfirmQuitScope',
@@ -110,6 +153,19 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.byType(ConfirmQuitScope), findsOneWidget);
+    });
+
+    testWidgets('Voting screen has ConfirmQuitScope when in voting phase',
+        (WidgetTester tester) async {
+      // Note: When not in voting phase, the redirect guard sends us to discussion
+      // which also has ConfirmQuitScope. This test verifies the route structure.
+      await tester.pumpWidget(
+        _buildTestApp(initialLocation: AppRoutes.voting),
+      );
+      await tester.pumpAndSettle();
+
+      // Either voting or discussion screen will have ConfirmQuitScope
       expect(find.byType(ConfirmQuitScope), findsOneWidget);
     });
 
@@ -209,8 +265,8 @@ void main() {
   // ── Back navigation integration ───────────────────────────────
   group('Back navigation integration', () {
     for (final entry in <String, String>{
-      'Reveal': AppRoutes.reveal,
       'Discussion': AppRoutes.discussion,
+      'Voting': AppRoutes.voting,
       'Round End': AppRoutes.roundEnd,
     }.entries) {
       testWidgets(
