@@ -1,0 +1,24 @@
+# SETUP FEATURE NOTES
+
+Scope: local delta from the repo root `AGENTS.md`.
+
+## OVERVIEW
+`lib/features/setup/` owns pre-game input: players, categories, options, and `GameConfig` creation.
+
+## WHERE TO LOOK
+- `providers/setup_provider.dart` — source of truth for limits, category metadata, validation, and `buildGameConfig()`.
+- `presentation/setup_screen.dart` — UI wiring, stable widget keys, and the handoff into `gameProvider.startGame(...)`.
+- `models/game_config.dart` — setup output contract consumed by the game layer.
+
+## CONVENTIONS
+- Keep validation rules in `SetupNotifier`; widgets should render errors, not invent new validation logic.
+- `kAllCategories` is the synchronous display manifest for all 25 bundled categories; keep its ids aligned with `assets/words/*.json` and `CategoriesRepository`.
+- `canStartGame()` is the quick gate; `buildGameConfig()` is the final contract.
+- Long names are stored in full but truncated for display with `truncateDisplayName(...)`.
+- Test wrappers usually pump `SetupScreen(enablePulseAnimation: false)` to avoid animation noise.
+
+## ANTI-PATTERNS
+- Do not drop `kMinPlayers`, `kMinCustomWords`, or timer clamp rules.
+- Do not duplicate category ids or add a new category only in UI metadata.
+- Do not move setup-to-game logic out of `buildGameConfig()` / `gameProvider.startGame(...)` into ad hoc widget code.
+- Do not remove stable keys like `setup.playerNameField.*`, `setup.addPlayer`, or `setup.startGame`; tests depend on them.
