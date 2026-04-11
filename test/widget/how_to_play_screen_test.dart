@@ -91,6 +91,11 @@ void main() {
 
         // Must mention voting or discussion.
         expect(find.textContaining('vote'), findsAtLeast(1));
+        // Must mention sequential private voting.
+        expect(find.textContaining('one at a time'), findsOneWidget);
+        // Must mention re-voting on ties.
+        expect(find.textContaining('re-vote'), findsOneWidget);
+        expect(find.textContaining('majority'), findsOneWidget);
       });
 
       testWidgets('explains hints', (WidgetTester tester) async {
@@ -99,6 +104,19 @@ void main() {
 
         // Must mention hints.
         expect(find.textContaining('hint'), findsAtLeast(1));
+      });
+
+      testWidgets('explains winning conditions', (WidgetTester tester) async {
+        await tester.pumpWidget(_buildTestApp());
+        await tester.pumpAndSettle();
+
+        // Must mention winning.
+        expect(find.textContaining('win'), findsAtLeast(1));
+        // Must mention single-imposter word-guess mechanic.
+        expect(find.textContaining('one chance to guess'), findsOneWidget);
+        expect(find.textContaining('steal the win'), findsOneWidget);
+        // Must mention three-tie imposter fallback.
+        expect(find.textContaining('three tied'), findsOneWidget);
       });
     });
 

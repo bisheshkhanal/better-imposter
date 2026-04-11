@@ -84,7 +84,8 @@ class HowToPlayScreen extends StatelessWidget {
               'describing it with a single clue — be subtle enough '
               'that the imposter can\'t guess the word, but clear '
               'enough that other players know you aren\'t faking it. '
-              'After discussion, vote on who you think the imposter is.',
+              'When ready, players vote one at a time in private. '
+              'If votes are tied, re-vote until a majority is reached.',
               style: theme.textTheme.bodyLarge,
             ),
             const SizedBox(height: 24),
@@ -115,9 +116,10 @@ class HowToPlayScreen extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               'The crew wins if they correctly identify the imposter '
-              'by vote. The imposter wins if they survive the vote '
-              'undetected — or correctly guess the secret word when '
-              'caught.',
+              'by vote. If there is only one imposter and they are '
+              'caught, they get one chance to guess the secret word '
+              'and steal the win. The imposters win if a crewmate is '
+              'voted out, or by default after three tied voting rounds.',
               style: theme.textTheme.bodyLarge,
             ),
             const SizedBox(height: 32),
