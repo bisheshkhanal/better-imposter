@@ -680,6 +680,93 @@ void main() {
     });
   });
 
+  group('DiscussionScreen — start voting', () {
+    testWidgets(
+        'start voting button exists and triggers phase transition and navigation',
+        (WidgetTester tester) async {
+      final gameState = _createDiscussionState(
+        players: const [
+          Player(
+            id: 'p0',
+            name: 'Alex',
+            isImposter: false,
+            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+          ),
+          Player(
+            id: 'p1',
+            name: 'Bob',
+            isImposter: true,
+            assignedWord: null,
+          ),
+        ],
+        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+      );
+
+      final repository = _buildRepository(
+        wordsByCategory: <String, List<WordEntry>>{
+          'test': <WordEntry>[gameState.secretWord],
+        },
+      );
+
+      final container = ProviderContainer(
+        overrides: [
+          gameProvider.overrideWith(
+            (ref) => GameProvider(
+              categoriesRepository: repository,
+            )..state = gameState,
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      // Keep provider alive during navigation to prevent autoDispose
+      final subscription = container.listen(gameProvider, (_, __) {});
+      addTearDown(subscription.close);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp.router(
+            theme: AppTheme.dark,
+            routerConfig: GoRouter(
+              initialLocation: AppRoutes.discussion,
+              routes: [
+                GoRoute(
+                  path: AppRoutes.discussion,
+                  builder: (context, state) => const DiscussionScreen(),
+                ),
+                GoRoute(
+                  path: AppRoutes.voting,
+                  builder: (context, state) => const Scaffold(
+                    body: Center(
+                      child: Text('Voting Screen'),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Start voting button should exist
+      expect(find.byKey(const Key('discussion.startVoting')), findsOneWidget);
+      expect(find.text('Start Voting'), findsOneWidget);
+
+      // Tap start voting button
+      await tester.tap(find.byKey(const Key('discussion.startVoting')));
+      await tester.pumpAndSettle();
+
+      // Provider state should transition to voting phase
+      final newState = container.read(gameProvider);
+      expect(newState.phase, GamePhase.voting);
+
+      // Should navigate to voting screen
+      expect(find.text('Voting Screen'), findsOneWidget);
+    });
+  });
+
   group('DiscussionScreen — confirm quit behavior', () {
     testWidgets('back button shows confirm quit dialog',
         (WidgetTester tester) async {

@@ -126,21 +126,9 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     // Always wrap in ConfirmQuitScope for consistent back-gesture protection
     return ConfirmQuitScope(
       child: Scaffold(
-        body: Container(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment.center,
-              radius: 1.5,
-              colors: [
-                Theme.of(context).colorScheme.surface,
-                Theme.of(context).scaffoldBackgroundColor,
-              ],
-            ),
-          ),
-          child: currentPlayer == null
-              ? _buildNoGameState(context)
-              : _buildGameContent(context, gameState, currentPlayer),
-        ),
+        body: currentPlayer == null
+            ? _buildNoGameState(context)
+            : _buildGameContent(context, gameState, currentPlayer),
       ),
     );
   }
@@ -150,10 +138,10 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(
+          Text(
             'Reveal',
-            key: Key('reveal.title'),
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            key: const Key('reveal.title'),
+            style: Theme.of(context).textTheme.headlineMedium,
           ),
           const SizedBox(height: 16),
           Text(
@@ -224,19 +212,14 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     final isImposter = currentPlayer.isImposter;
 
     Color borderColor = Theme.of(context).colorScheme.primary;
-    Color glowColor =
-        Theme.of(context).colorScheme.primary.withValues(alpha: 0.3);
     Color bgColor = Theme.of(context).colorScheme.primaryContainer;
 
     if (isRevealed) {
       if (isImposter) {
         borderColor = Theme.of(context).colorScheme.error;
-        glowColor = Theme.of(context).colorScheme.error.withValues(alpha: 0.5);
         bgColor = Theme.of(context).colorScheme.errorContainer;
       } else {
         borderColor = Theme.of(context).colorScheme.primary;
-        glowColor =
-            Theme.of(context).colorScheme.primary.withValues(alpha: 0.5);
         bgColor = Theme.of(context).colorScheme.primaryContainer;
       }
     }
@@ -245,24 +228,41 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
       key: const Key('reveal.tapCard'),
       onTap: _handleTapCard,
       child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 300),
+        duration: const Duration(milliseconds: 250),
+        transitionBuilder: (Widget child, Animation<double> animation) {
+          return FadeTransition(
+            opacity: animation,
+            child: ScaleTransition(
+              scale: Tween<double>(begin: 0.92, end: 1.0).animate(
+                CurvedAnimation(parent: animation, curve: Curves.easeOut),
+              ),
+              child: child,
+            ),
+          );
+        },
         child: Container(
           key: ValueKey(isRevealed),
           width: double.infinity,
           padding: const EdgeInsets.all(32),
           decoration: BoxDecoration(
             color: bgColor,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: borderColor,
               width: 2,
             ),
             boxShadow: [
               BoxShadow(
-                color: glowColor,
+                color: Colors.black.withValues(alpha: 0.06),
                 blurRadius: 16,
-                spreadRadius: 2,
+                offset: const Offset(0, 4),
               ),
+              if (isRevealed)
+                BoxShadow(
+                  color: borderColor.withValues(alpha: 0.12),
+                  blurRadius: 24,
+                  offset: const Offset(0, 8),
+                ),
             ],
           ),
           child: isRevealed
