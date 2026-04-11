@@ -22,6 +22,9 @@ Future<bool?> showConfirmQuitDialog(BuildContext context) {
         ),
         TextButton(
           key: const Key('confirmQuit.quit'),
+          style: TextButton.styleFrom(
+            foregroundColor: Theme.of(dialogContext).colorScheme.error,
+          ),
           onPressed: () => Navigator.of(dialogContext).pop(true),
           child: const Text('Quit'),
         ),
