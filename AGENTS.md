@@ -1,0 +1,104 @@
+# PROJECT KNOWLEDGE BASE
+
+**Generated:** 2026-04-11
+**Commit:** 1965b09
+**Branch:** main
+
+## OVERVIEW
+BetterImposter is a single-package Flutter app for iOS, Android, and web. Riverpod owns setup/game state, GoRouter owns navigation, and the shipped word corpus lives in `assets/words/*.json`.
+
+## STRUCTURE
+```text
+.
+├── lib/                 # app code: app shell, core helpers, feature modules
+├── assets/words/        # shipped category JSON dataset
+├── test/                # widget + unit tests
+├── integration_test/    # end-to-end app flow tests
+├── test_driver/         # flutter drive entrypoint
+├── android/ ios/ web/   # platform shells and web host assets
+├── PRD.md               # strongest product + constraint source
+├── SETUP.md             # local run/build/deploy guide
+└── vercel.json          # web deploy + SPA rewrite config
+```
+
+## WHERE TO LOOK
+| Task | Location | Notes |
+|------|----------|-------|
+| App boot | `lib/main.dart`, `lib/app.dart` | `ProviderScope` → `BetterImposterApp` → `MaterialApp.router` |
+| Route wiring | `lib/core/router/` | `AppRoutes` constants + `buildAppRoutes(...)` |
+| Setup flow | `lib/features/setup/` | player validation, category selection, `GameConfig` building |
+| Game flow | `lib/features/game/` | reveal/discussion state machine, timer, seen-word tracking |
+| Category/data layer | `lib/features/categories/` | JSON parsing, schema enforcement, random word selection |
+| How to Play | `lib/features/how_to_play/presentation/` | static rules screen, no network deps |
+| Settings | `lib/features/settings/presentation/` | legal links, support, donation; uses `url_launcher` |
+| Dataset edits | `assets/words/` | filename/id contract, hint quality, global uniqueness |
+| Widget + unit tests | `test/` | heavy `Key(...)` usage; some files mix widget and plain tests |
+| Integration flow | `integration_test/` | router reset + Riverpod keep-alive pattern |
+
+## LOCAL AGENTS HIERARCHY
+Read the nearest child file when working in these areas:
+
+| Path | Local focus |
+|------|-------------|
+| `lib/features/setup/` | setup state, validation, start-game contract |
+| `lib/features/game/` | game phase logic, timer behavior, reveal/discussion rules |
+| `lib/features/categories/` | repository/data-model contract |
+| `assets/words/` | JSON schema + content quality rules |
+| `test/` | widget/unit test placement and style |
+| `integration_test/` | end-to-end helper patterns and state reset |
+
+## CODE MAP
+
+| Symbol | Type | Location | Role |
+|--------|------|----------|------|
+| `gameProvider` | `StateNotifierProvider` | `lib/features/game/providers/game_provider.dart` | Phase machine, timer, seen-word tracking, imposter assignment |
+| `setupProvider` | `StateNotifierProvider` | `lib/features/setup/providers/setup_provider.dart` | Player/category validation, `GameConfig` building |
+| `CategoriesRepository` | class | `lib/features/categories/data/categories_repository.dart` | JSON asset loading, schema validation, random word selection |
+| `GameState` | immutable class | `lib/features/game/models/game_state.dart` | `copyWith`-only mutations; phases: reveal→discussion→voting→ended |
+| `GameConfig` | immutable class | `lib/features/setup/models/game_config.dart` | Setup output contract consumed by game layer |
+| `Category` / `WordEntry` | immutable classes | `lib/features/categories/models/` | JSON schema contracts (exactly 3 hints per word) |
+| `Player` | immutable class | `lib/features/game/models/player.dart` | Per-player state: id, name, imposter flag, assigned word |
+| `AppRoutes` | static constants | `lib/core/router/app_routes.dart` | Canonical route paths (`/`, `/reveal`, `/discussion`, `/voting`, `/round-end`, `/settings`, `/how-to-play`) |
+| `appRouter` | `GoRouter` singleton | `lib/core/router/app_router.dart` | Global router; initial location `/`; voting route has Riverpod redirect guard |
+| `buildAppRoutes(...)` | function | `lib/core/router/app_router.dart` | Route graph factory; `enableSetupPulseAnimation` flag for tests |
+| `AppTheme.dark` | `ThemeData` | `lib/core/theme/app_theme.dart` | Dark neon/cyberpunk theme (only theme) |
+| `ConfirmQuitScope` | widget | `lib/core/widgets/confirm_quit_scope.dart` | Centralized back-nav handler for all gameplay screens |
+| `kAllCategories` | `List<CategoryMeta>` | `lib/features/setup/providers/setup_provider.dart` | Synchronous display manifest for all 25 bundled categories |
+
+## CONVENTIONS
+- `lib/core/` is shared shell code; business behavior lives in feature modules.
+- `SetupNotifier` builds `GameConfig`; `GameProvider` owns phase transitions, timer behavior, imposter assignment, and seen-word reuse.
+- Route strings live in `AppRoutes`; route construction lives in `buildAppRoutes(...)`.
+- Tests prefer stable `Key(...)` selectors over text-only assertions.
+- Data rules are enforced by tests: 25 category files, `>=30` words each, exactly 3 hints per word, no duplicate words across the full dataset.
+- `PRD.md` carries many non-obvious product rules; it is more specific than the generic `README.md`.
+
+## ANTI-PATTERNS (THIS PROJECT)
+- Do not hardcode route strings; use `AppRoutes`.
+- Do not mutate `GameState`; update via provider actions and `copyWith`.
+- Do not auto-end the game when the timer reaches 0.
+- Do not change the asset schema shape (`id`, `displayName`, `words[]`, exactly 3 hints).
+- Do not add child `AGENTS.md` files that merely repeat root content; child files should be delta-only.
+
+## UNIQUE STYLES
+- Current UI implementation is dark neon/cyberpunk via `AppTheme.dark`; older PRD theme text still mentions a lighter aesthetic, so confirm intent before restyling.
+- `buildAppRoutes(enableSetupPulseAnimation: ...)` exists so tests can disable setup animation without forking the route tree.
+- Gameplay back navigation is centralized through `ConfirmQuitScope`, not screen-specific back handlers.
+- Integration tests keep `gameProvider` alive and reset the singleton router before each run.
+
+## COMMANDS
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter test test/widget/
+flutter test test/unit/
+flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_flow_test.dart -d chrome
+flutter build web --release
+```
+
+## NOTES
+- No CI workflow files are committed; `SETUP.md` only contains an example GitHub Actions workflow.
+- `vercel.json` is the real deploy config: web build output is `build/web` and all routes rewrite to `index.html`.
+- `analysis_options.yaml` only includes `flutter_lints`; local suppressions currently exist in `lib/core/theme/app_theme.dart` and `test/widget/navigation_smoke_test.dart`.
+- `SETUP.md` documents the current Chrome-based `flutter drive` flow and requires ChromeDriver on port 4444; `PRD.md` is stale on this point when it says web integration_test is unsupported.
