@@ -41,6 +41,14 @@ List<RouteBase> buildAppRoutes({
     ),
     GoRoute(
       path: AppRoutes.discussion,
+      redirect: (BuildContext context, GoRouterState state) {
+        final container = ProviderScope.containerOf(context);
+        final gameState = container.read(gameProvider);
+        if (gameState.players.isEmpty) {
+          return AppRoutes.setup;
+        }
+        return null;
+      },
       builder: (BuildContext context, GoRouterState state) {
         return const DiscussionScreen();
       },
@@ -61,6 +69,14 @@ List<RouteBase> buildAppRoutes({
     ),
     GoRoute(
       path: AppRoutes.roundEnd,
+      redirect: (BuildContext context, GoRouterState state) {
+        final container = ProviderScope.containerOf(context);
+        final gameState = container.read(gameProvider);
+        if (gameState.players.isEmpty) {
+          return AppRoutes.setup;
+        }
+        return null;
+      },
       builder: (BuildContext context, GoRouterState state) {
         return const RoundEndScreen();
       },

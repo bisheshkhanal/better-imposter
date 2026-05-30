@@ -398,6 +398,20 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
                 ),
               ),
             ),
+
+            if (state.selectedCategoryIds.isEmpty &&
+                state.customWords.length < kMinCustomWords)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text(
+                  'Please select a category to start',
+                  key: const Key('setup.optionsError'),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
           ],
         ),
       ),

@@ -10,9 +10,17 @@ Future<bool?> showConfirmQuitDialog(BuildContext context) {
   return showDialog<bool>(
     context: context,
     builder: (BuildContext dialogContext) => AlertDialog(
-      title: const Text('Quit Game?'),
-      content: const Text(
+      backgroundColor: Theme.of(dialogContext).colorScheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      title: Text(
+        'Quit Game?',
+        style: Theme.of(dialogContext).textTheme.headlineSmall,
+      ),
+      content: Text(
         'Your current game progress will be lost.',
+        style: Theme.of(dialogContext).textTheme.bodyMedium,
       ),
       actions: <Widget>[
         TextButton(

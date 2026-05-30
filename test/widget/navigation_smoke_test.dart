@@ -1,8 +1,14 @@
+import 'package:better_imposter/features/categories/models/word_entry.dart';
 import 'package:better_imposter/core/router/app_router.dart';
 import 'package:better_imposter/core/router/app_routes.dart';
 import 'package:better_imposter/core/theme/app_theme.dart';
 import 'package:better_imposter/core/widgets/confirm_quit_scope.dart';
 import 'package:better_imposter/core/widgets/not_found_screen.dart';
+import 'package:better_imposter/features/categories/data/categories_repository.dart';
+import 'package:better_imposter/features/game/models/game_state.dart';
+import 'package:better_imposter/features/game/models/player.dart';
+import 'package:better_imposter/features/game/providers/game_provider.dart';
+import 'package:better_imposter/features/setup/models/game_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,7 +18,56 @@ import 'package:go_router/go_router.dart';
 ///
 /// Uses the same routes as production but allows overriding the
 /// starting location for per-route smoke tests.
-Widget _buildTestApp({String initialLocation = '/'}) {
+GameState _buildActiveGameState({required GamePhase phase}) {
+  const WordEntry secretWord = WordEntry(
+    word: 'Elephant',
+    hints: <String>['trunk', 'gray', 'tusk'],
+  );
+
+  return GameState(
+    config: GameConfig(
+      playerNames: <String>['Alice', 'Bob', 'Carol'],
+      selectedCategoryIds: <String>['test'],
+      customWords: <String>[],
+      imposterCount: 1,
+      hintEnabled: true,
+      timerEnabled: false,
+      timerSeconds: 0,
+    ),
+    players: <Player>[
+      const Player(
+        id: 'player_0',
+        name: 'Alice',
+        isImposter: false,
+        assignedWord: secretWord,
+      ),
+      const Player(
+        id: 'player_1',
+        name: 'Bob',
+        isImposter: true,
+        assignedWord: null,
+      ),
+      const Player(
+        id: 'player_2',
+        name: 'Carol',
+        isImposter: false,
+        assignedWord: secretWord,
+      ),
+    ],
+    secretWord: secretWord,
+    currentPlayerIndex: 0,
+    phase: phase,
+    currentTurnIndex: 0,
+    remainingSeconds: 0,
+    winner: phase == GamePhase.ended ? Winner.imposter : null,
+    winReason: phase == GamePhase.ended ? 'The imposter escaped!' : null,
+  );
+}
+
+Widget _buildTestApp({
+  String initialLocation = '/',
+  GameState? gameState,
+}) {
   final router = GoRouter(
     initialLocation: initialLocation,
     routes: buildAppRoutes(enableSetupPulseAnimation: false),
@@ -20,12 +75,48 @@ Widget _buildTestApp({String initialLocation = '/'}) {
       return const NotFoundScreen();
     },
   );
-  return ProviderScope(
-    child: MaterialApp.router(
-      routerConfig: router,
-      theme: AppTheme.dark,
-    ),
+  final GameState? effectiveGameState =
+      gameState ??
+      (initialLocation == AppRoutes.voting
+          ? _buildActiveGameState(phase: GamePhase.discussion)
+          : null);
+
+  final Widget app = MaterialApp.router(
+    routerConfig: router,
+    theme: AppTheme.dark,
   );
+
+  if (effectiveGameState == null) {
+    return ProviderScope(child: app);
+  }
+
+  return ProviderScope(
+    overrides: <Override>[
+      gameProvider.overrideWith(
+        (ref) => GameProvider(categoriesRepository: CategoriesRepository())
+          ..state = effectiveGameState,
+      ),
+    ],
+    child: app,
+  );
+}
+
+Widget _buildTestAppWithGameState({
+  required String initialLocation,
+  required GameState gameState,
+}) {
+  return _buildTestApp(
+    initialLocation: initialLocation,
+    gameState: gameState,
+  );
+}
+
+GameState _buildDiscussionGameState() {
+  return _buildActiveGameState(phase: GamePhase.discussion);
+}
+
+GameState _buildRoundEndGameState() {
+  return _buildActiveGameState(phase: GamePhase.ended);
 }
 
 void main() {
@@ -50,7 +141,7 @@ void main() {
       expect(find.byKey(const Key('setup.title')), findsOneWidget);
     });
 
-    testWidgets('Discussion screen renders at /discussion',
+    testWidgets('Discussion screen redirects to setup when no game in progress',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestApp(initialLocation: AppRoutes.discussion),
@@ -58,7 +149,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(Scaffold), findsOneWidget);
-      expect(find.byKey(const Key('discussion.title')), findsOneWidget);
+      expect(find.byKey(const Key('setup.title')), findsOneWidget);
+      expect(find.byKey(const Key('discussion.title')), findsNothing);
     });
 
     testWidgets(
@@ -74,7 +166,7 @@ void main() {
       expect(find.byKey(const Key('discussion.title')), findsOneWidget);
     });
 
-    testWidgets('Round end screen renders at /round-end',
+    testWidgets('Round end screen redirects to setup when no game in progress',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestApp(initialLocation: AppRoutes.roundEnd),
@@ -82,7 +174,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(Scaffold), findsOneWidget);
-      expect(find.byKey(const Key('roundEnd.title')), findsOneWidget);
+      expect(find.byKey(const Key('setup.title')), findsOneWidget);
+      expect(find.byKey(const Key('roundEnd.title')), findsNothing);
     });
 
     testWidgets('Settings screen renders at /settings',
@@ -146,14 +239,15 @@ void main() {
       expect(find.byType(ConfirmQuitScope), findsNothing);
     });
 
-    testWidgets('Discussion screen has ConfirmQuitScope',
+    testWidgets('Discussion screen redirects to setup (no ConfirmQuitScope) when no game',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestApp(initialLocation: AppRoutes.discussion),
       );
       await tester.pumpAndSettle();
 
-      expect(find.byType(ConfirmQuitScope), findsOneWidget);
+      expect(find.byKey(const Key('setup.title')), findsOneWidget);
+      expect(find.byType(ConfirmQuitScope), findsNothing);
     });
 
     testWidgets('Voting screen has ConfirmQuitScope when in voting phase',
@@ -169,14 +263,15 @@ void main() {
       expect(find.byType(ConfirmQuitScope), findsOneWidget);
     });
 
-    testWidgets('Round end screen has ConfirmQuitScope',
+    testWidgets('Round end screen redirects to setup (no ConfirmQuitScope) when no game',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestApp(initialLocation: AppRoutes.roundEnd),
       );
       await tester.pumpAndSettle();
 
-      expect(find.byType(ConfirmQuitScope), findsOneWidget);
+      expect(find.byKey(const Key('setup.title')), findsOneWidget);
+      expect(find.byType(ConfirmQuitScope), findsNothing);
     });
 
     testWidgets('Setup screen does NOT have ConfirmQuitScope',
@@ -265,9 +360,7 @@ void main() {
   // ── Back navigation integration ───────────────────────────────
   group('Back navigation integration', () {
     for (final entry in <String, String>{
-      'Discussion': AppRoutes.discussion,
       'Voting': AppRoutes.voting,
-      'Round End': AppRoutes.roundEnd,
     }.entries) {
       testWidgets(
         '${entry.key} screen shows confirm-quit dialog on system back',
@@ -337,5 +430,143 @@ void main() {
         },
       );
     }
+
+    testWidgets(
+      'Discussion screen shows confirm-quit dialog on system back with game state',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          _buildTestAppWithGameState(
+            initialLocation: AppRoutes.discussion,
+            gameState: _buildDiscussionGameState(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final dynamic widgetsBinding = tester.binding;
+        // ignore: avoid_dynamic_calls
+        await widgetsBinding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        expect(find.text('Quit Game?'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Discussion screen stays when cancel pressed on confirm-quit with game state',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          _buildTestAppWithGameState(
+            initialLocation: AppRoutes.discussion,
+            gameState: _buildDiscussionGameState(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final dynamic widgetsBinding = tester.binding;
+        // ignore: avoid_dynamic_calls
+        await widgetsBinding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const Key('confirmQuit.cancel')));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Quit Game?'), findsNothing);
+        expect(find.byType(ConfirmQuitScope), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Discussion screen navigates to setup when quit confirmed with game state',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          _buildTestAppWithGameState(
+            initialLocation: AppRoutes.discussion,
+            gameState: _buildDiscussionGameState(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final dynamic widgetsBinding = tester.binding;
+        // ignore: avoid_dynamic_calls
+        await widgetsBinding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const Key('confirmQuit.quit')));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Quit Game?'), findsNothing);
+        expect(find.byKey(const Key('setup.title')), findsOneWidget);
+        expect(find.byType(ConfirmQuitScope), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'Round end screen shows confirm-quit dialog on system back with game state',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          _buildTestAppWithGameState(
+            initialLocation: AppRoutes.roundEnd,
+            gameState: _buildRoundEndGameState(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final dynamic widgetsBinding = tester.binding;
+        // ignore: avoid_dynamic_calls
+        await widgetsBinding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        expect(find.text('Quit Game?'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Round end screen stays when cancel pressed on confirm-quit with game state',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          _buildTestAppWithGameState(
+            initialLocation: AppRoutes.roundEnd,
+            gameState: _buildRoundEndGameState(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final dynamic widgetsBinding = tester.binding;
+        // ignore: avoid_dynamic_calls
+        await widgetsBinding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const Key('confirmQuit.cancel')));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Quit Game?'), findsNothing);
+        expect(find.byType(ConfirmQuitScope), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Round end screen navigates to setup when quit confirmed with game state',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          _buildTestAppWithGameState(
+            initialLocation: AppRoutes.roundEnd,
+            gameState: _buildRoundEndGameState(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final dynamic widgetsBinding = tester.binding;
+        // ignore: avoid_dynamic_calls
+        await widgetsBinding.handlePopRoute();
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const Key('confirmQuit.quit')));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Quit Game?'), findsNothing);
+        expect(find.byKey(const Key('setup.title')), findsOneWidget);
+        expect(find.byType(ConfirmQuitScope), findsNothing);
+      },
+    );
   });
 }

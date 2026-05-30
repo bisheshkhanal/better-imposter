@@ -92,8 +92,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
         case _RevealState.revealed:
           _revealState = _RevealState.hiddenEligibleForNext;
         case _RevealState.hiddenEligibleForNext:
-          // Allow re-revealing after hiding
-          _revealState = _RevealState.revealed;
+          break; // Locked — no re-reveal allowed
       }
     });
   }
@@ -267,30 +266,48 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
           ),
           child: isRevealed
               ? _buildRevealedContent(context, gameState, currentPlayer)
-              : _buildHiddenContent(context),
+              : _buildHiddenContent(context, isLocked: _revealState == _RevealState.hiddenEligibleForNext),
         ),
       ),
     );
   }
 
-  Widget _buildHiddenContent(BuildContext context) {
+  Widget _buildHiddenContent(BuildContext context, {bool isLocked = false}) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          Icons.touch_app,
-          size: 64,
-          color: Theme.of(context).colorScheme.primary,
-        ),
-        const SizedBox(height: 16),
-        Text(
-          'Tap to Reveal',
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                color: Theme.of(context).colorScheme.primary,
-                fontWeight: FontWeight.bold,
-              ),
-          textAlign: TextAlign.center,
-        ),
+        if (isLocked) ...[
+          Icon(
+            Icons.lock_outline,
+            key: const Key('reveal.lockIcon'),
+            size: 64,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Hidden',
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontWeight: FontWeight.bold,
+                ),
+            textAlign: TextAlign.center,
+          ),
+        ] else ...[
+          Icon(
+            Icons.touch_app,
+            size: 64,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Tap to Reveal',
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+            textAlign: TextAlign.center,
+          ),
+        ],
       ],
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Signature for a function that launches a [Uri].
@@ -39,11 +40,8 @@ class SettingsScreen extends StatelessWidget {
   /// Donation / tip jar URL.
   static const String donateUrl = 'https://ko-fi.com/betterimposter';
 
-  /// Application version string (matches pubspec.yaml).
-  static const String appVersion = '1.0.0';
-
   static Future<bool> _defaultUrlLauncher(Uri url) =>
-      launchUrl(url, mode: LaunchMode.externalApplication);
+      launchUrl(url, mode: LaunchMode.platformDefault); // platformDefault works on both web and mobile
 
   Future<void> _launchUri(BuildContext context, Uri uri) async {
     try {
@@ -99,10 +97,6 @@ class SettingsScreen extends StatelessWidget {
             leading: const Icon(Icons.language),
             title: const Text('Language'),
             subtitle: const Text('English'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              // English-only for now; architecture supports future intl.
-            },
           ),
           const Divider(),
 
@@ -153,13 +147,20 @@ class SettingsScreen extends StatelessWidget {
           // ── Version ────────────────────────────────────────────
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-            child: Text(
-              'Version $appVersion',
-              key: const Key('settings.version'),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-              textAlign: TextAlign.center,
+            child: FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (context, snapshot) {
+                final version =
+                    snapshot.hasData ? snapshot.data!.version : '...';
+                return Text(
+                  'Version $version',
+                  key: const Key('settings.version'),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  textAlign: TextAlign.center,
+                );
+              },
             ),
           ),
         ],

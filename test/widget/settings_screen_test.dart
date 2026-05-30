@@ -2,6 +2,7 @@ import 'package:better_imposter/core/theme/app_theme.dart';
 import 'package:better_imposter/features/settings/presentation/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 /// Wraps [SettingsScreen] in a [MaterialApp] with the production theme.
 Widget _buildTestApp({UrlLauncherFn? urlLauncher}) {
@@ -12,6 +13,17 @@ Widget _buildTestApp({UrlLauncherFn? urlLauncher}) {
 }
 
 void main() {
+  setUp(() {
+    PackageInfo.setMockInitialValues(
+      appName: 'BetterImposter',
+      packageName: 'com.betterimposter.app',
+      version: '1.0.0',
+      buildNumber: '1',
+      buildSignature: '',
+      installerStore: '',
+    );
+  });
+
   group('SettingsScreen', () {
     // ── Row presence ──────────────────────────────────────────────
     group('row presence', () {
@@ -99,6 +111,7 @@ void main() {
     group('version', () {
       testWidgets('version text is non-empty', (WidgetTester tester) async {
         await tester.pumpWidget(_buildTestApp());
+        await tester.pump(); // Let FutureBuilder resolve.
 
         final versionFinder = find.byKey(const Key('settings.version'));
         expect(versionFinder, findsOneWidget);

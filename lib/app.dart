@@ -12,6 +12,7 @@ class BetterImposterApp extends StatelessWidget {
       title: 'BetterImposter',
       routerConfig: appRouter,
       theme: AppTheme.dark,
+      debugShowCheckedModeBanner: false,
     );
   }
 }

@@ -486,7 +486,7 @@ void main() {
       expect(find.byKey(const Key('reveal.nextPlayer')), findsOneWidget);
     });
 
-    testWidgets('card can be revealed again after hiding',
+    testWidgets('card cannot be revealed again after hiding (locked)',
         (WidgetTester tester) async {
       final gameState = _createGameState(
         players: const [
@@ -523,10 +523,11 @@ void main() {
           .pump(const Duration(milliseconds: 400)); // complete animation
       expect(find.byKey(const Key('reveal.wordText')), findsNothing);
 
-      // Tap to reveal again
+      // Card is now locked - lock icon visible, tapping does NOT reveal
+      expect(find.byKey(const Key('reveal.lockIcon')), findsOneWidget);
       await tester.tap(find.byKey(const Key('reveal.tapCard')));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('reveal.wordText')), findsOneWidget);
+      expect(find.byKey(const Key('reveal.wordText')), findsNothing);
     });
   });
 

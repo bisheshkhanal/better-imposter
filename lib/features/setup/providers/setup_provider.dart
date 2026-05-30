@@ -217,6 +217,7 @@ class SetupNotifier extends StateNotifier<SetupState> {
     state = state.copyWith(
       selectedCategoryIds: updated,
       categoryError: () => null,
+      optionsError: () => null,
     );
   }
 

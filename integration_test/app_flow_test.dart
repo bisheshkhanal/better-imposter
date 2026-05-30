@@ -8,24 +8,6 @@ import 'package:better_imposter/core/router/app_router.dart';
 import 'package:better_imposter/core/router/app_routes.dart';
 import 'package:better_imposter/features/game/providers/game_provider.dart';
 
-/// Keeps [gameProvider] alive (i.e. prevents autoDispose from firing) while
-/// its parent is in the widget tree. This is needed because the setup screen
-/// only `ref.read`s gameProvider when calling startGame — it does not
-/// subscribe — so gameProvider has 0 listeners during the async
-/// `_buildWordPool` call, and Riverpod would otherwise dispose it before
-/// `state = GameState(...)` runs.
-class _GameProviderKeepAlive extends ConsumerWidget {
-  const _GameProviderKeepAlive({required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    // Watching gameProvider here ensures it always has at least 1 listener.
-    ref.watch(gameProvider);
-    return child;
-  }
-}
-
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -38,9 +20,7 @@ void main() {
     appRouter.go(AppRoutes.setup);
 
     await tester.pumpWidget(
-      ProviderScope(
-        child: _GameProviderKeepAlive(child: const BetterImposterApp()),
-      ),
+      const ProviderScope(child: BetterImposterApp()),
     );
     await tester.pumpAndSettle();
   }
@@ -717,7 +697,8 @@ void main() {
       // 7. Need to find the imposter and have everyone vote for them
       // Get the game state to find who the imposter is
       final container = ProviderScope.containerOf(
-          tester.element(find.byType(_GameProviderKeepAlive)));
+        tester.element(find.byType(BetterImposterApp)),
+      );
       final gameState = container.read(gameProvider);
 
       // Find the imposter's id
@@ -826,7 +807,8 @@ void main() {
 
       // 8. Get player IDs from game state to deliberately split votes
       final container = ProviderScope.containerOf(
-          tester.element(find.byType(_GameProviderKeepAlive)));
+        tester.element(find.byType(BetterImposterApp)),
+      );
       final gameState = container.read(gameProvider);
       final player0Id = gameState.players[0].id;
       final player1Id = gameState.players[1].id;
@@ -915,7 +897,8 @@ void main() {
 
       // 7. Get the game state to find the imposter
       final container = ProviderScope.containerOf(
-          tester.element(find.byType(_GameProviderKeepAlive)));
+        tester.element(find.byType(BetterImposterApp)),
+      );
       final gameState = container.read(gameProvider);
       final imposter = gameState.players.firstWhere((p) => p.isImposter);
       final imposterId = imposter.id;
