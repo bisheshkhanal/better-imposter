@@ -122,6 +122,17 @@ void main() {
         expect(text.data, isNotEmpty);
         expect(text.data, contains('1.0.0'));
       });
+
+      testWidgets('shows fallback when PackageInfo fails to load',
+          (WidgetTester tester) async {
+        await tester.pumpWidget(_buildTestApp());
+
+        final versionFinder = find.byKey(const Key('settings.version'));
+        expect(versionFinder, findsOneWidget);
+
+        final text = tester.widget<Text>(versionFinder);
+        expect(text.data, 'Version ...');
+      });
     });
 
     // ── Email fallback ────────────────────────────────────────────
