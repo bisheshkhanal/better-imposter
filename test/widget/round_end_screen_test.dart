@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'dart:async';
 import 'dart:convert';
 
 /// Creates a test repository with configurable word data.
@@ -97,6 +98,96 @@ Widget _buildTestAppWithRouter({
       theme: AppTheme.dark,
       routerConfig: GoRouter(
         initialLocation: initialLocation,
+        routes: [
+          GoRoute(
+            path: AppRoutes.roundEnd,
+            builder: (context, state) => const RoundEndScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.reveal,
+            builder: (context, state) => const Scaffold(
+              body: Center(
+                child: Text('Reveal Screen'),
+              ),
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.setup,
+            builder: (context, state) => const Scaffold(
+              body: Center(
+                child: Text('Setup Screen'),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+// ── Spy classes for Pass 2 restart-method tests ─────────────────
+
+class _SpyGameProvider extends GameProvider {
+  _SpyGameProvider({
+    required super.categoriesRepository,
+    this.restartSameConfigCompleter,
+  });
+
+  int restartSameConfigCalls = 0;
+  int restartSamePlayersCalls = 0;
+  int restartFullCalls = 0;
+  final Completer<void>? restartSameConfigCompleter;
+
+  @override
+  Future<void> restartSameConfig() async {
+    restartSameConfigCalls++;
+    if (restartSameConfigCompleter != null) {
+      await restartSameConfigCompleter!.future;
+    }
+  }
+
+  @override
+  void restartSamePlayers() {
+    restartSamePlayersCalls++;
+  }
+
+  @override
+  void restartFull() {
+    restartFullCalls++;
+  }
+}
+
+class _SpySetupNotifier extends SetupNotifier {
+  int resetForNewGameCalls = 0;
+  List<String>? lastResetForSamePlayersArg;
+
+  @override
+  void resetForNewGame() {
+    resetForNewGameCalls++;
+    super.resetForNewGame();
+  }
+
+  @override
+  void resetForSamePlayers(List<String> playerNames) {
+    lastResetForSamePlayersArg = List<String>.from(playerNames);
+    super.resetForSamePlayers(playerNames);
+  }
+}
+
+/// Test app builder that injects spy notifier instances via overrides.
+Widget _buildSpyTestApp({
+  required _SpyGameProvider spyGame,
+  required _SpySetupNotifier spySetup,
+}) {
+  return ProviderScope(
+    overrides: <Override>[
+      gameProvider.overrideWith((ref) => spyGame),
+      setupProvider.overrideWith((ref) => spySetup),
+    ],
+    child: MaterialApp.router(
+      theme: AppTheme.dark,
+      routerConfig: GoRouter(
+        initialLocation: AppRoutes.roundEnd,
         routes: [
           GoRoute(
             path: AppRoutes.roundEnd,
@@ -689,6 +780,135 @@ void main() {
         container.read(setupProvider).playerNames,
         <String>['', '', ''],
       );
+    });
+  });
+
+  // ── Pass 2: restart method spies ────────────────────────────────
+  group('Pass 2: restart method spies', () {
+    GameState buildSpyGameState() {
+      return _createEndedState(
+        players: const <Player>[
+          Player(
+            id: 'p0',
+            name: 'Alice',
+            isImposter: false,
+            assignedWord:
+                WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+          ),
+          Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
+          Player(
+            id: 'p2',
+            name: 'Charlie',
+            isImposter: false,
+            assignedWord:
+                WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+          ),
+        ],
+        secretWord:
+            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        winner: Winner.imposter,
+      );
+    }
+
+    testWidgets('"Same Setup" spy: calls restartSameConfig exactly once',
+        (WidgetTester tester) async {
+      final spyGame = _SpyGameProvider(
+        categoriesRepository: CategoriesRepository(),
+      )..state = buildSpyGameState();
+      final spySetup = _SpySetupNotifier();
+
+      await tester.pumpWidget(_buildSpyTestApp(
+        spyGame: spyGame,
+        spySetup: spySetup,
+      ));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('roundEnd.playAgainSameSetup')));
+      await tester.pumpAndSettle();
+
+      expect(spyGame.restartSameConfigCalls, 1);
+      expect(spyGame.restartSamePlayersCalls, 0);
+      expect(spyGame.restartFullCalls, 0);
+      expect(find.text('Reveal Screen'), findsOneWidget);
+    });
+
+    testWidgets(
+        '"New Categories" spy: calls restartSamePlayers + resetForSamePlayers',
+        (WidgetTester tester) async {
+      final spyGame = _SpyGameProvider(
+        categoriesRepository: CategoriesRepository(),
+      )..state = buildSpyGameState();
+      final spySetup = _SpySetupNotifier();
+
+      await tester.pumpWidget(_buildSpyTestApp(
+        spyGame: spyGame,
+        spySetup: spySetup,
+      ));
+      await tester.pumpAndSettle();
+
+      await tester
+          .tap(find.byKey(const Key('roundEnd.playAgainNewCategories')));
+      await tester.pumpAndSettle();
+
+      expect(spyGame.restartSamePlayersCalls, 1);
+      expect(spySetup.lastResetForSamePlayersArg,
+          <String>['Alice', 'Bob', 'Charlie']);
+      expect(spyGame.restartFullCalls, 0);
+      expect(spyGame.restartSameConfigCalls, 0);
+    });
+
+    testWidgets('"New Game" spy: calls restartFull + resetForNewGame',
+        (WidgetTester tester) async {
+      final spyGame = _SpyGameProvider(
+        categoriesRepository: CategoriesRepository(),
+      )..state = buildSpyGameState();
+      final spySetup = _SpySetupNotifier();
+
+      await tester.pumpWidget(_buildSpyTestApp(
+        spyGame: spyGame,
+        spySetup: spySetup,
+      ));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('roundEnd.newGame')));
+      await tester.pumpAndSettle();
+
+      expect(spyGame.restartFullCalls, 1);
+      expect(spySetup.resetForNewGameCalls, 1);
+      expect(spyGame.restartSameConfigCalls, 0);
+      expect(spyGame.restartSamePlayersCalls, 0);
+    });
+
+    testWidgets(
+        'Async ordering: navigation waits for restartSameConfig to complete',
+        (WidgetTester tester) async {
+      final completer = Completer<void>();
+      final spyGame = _SpyGameProvider(
+        categoriesRepository: CategoriesRepository(),
+        restartSameConfigCompleter: completer,
+      )..state = buildSpyGameState();
+      final spySetup = _SpySetupNotifier();
+
+      await tester.pumpWidget(_buildSpyTestApp(
+        spyGame: spyGame,
+        spySetup: spySetup,
+      ));
+      await tester.pumpAndSettle();
+
+      // Tap the button but do NOT pumpAndSettle — the async method is blocked
+      await tester.tap(find.byKey(const Key('roundEnd.playAgainSameSetup')));
+      await tester.pump();
+
+      // While restartSameConfig is pending, still on RoundEndScreen
+      expect(find.byKey(const Key('roundEnd.title')), findsOneWidget);
+      expect(find.text('Reveal Screen'), findsNothing);
+
+      // Release the blocked future
+      completer.complete();
+      await tester.pumpAndSettle();
+
+      // Now navigation should have completed
+      expect(find.text('Reveal Screen'), findsOneWidget);
     });
   });
 }

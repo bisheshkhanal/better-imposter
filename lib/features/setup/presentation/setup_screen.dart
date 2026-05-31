@@ -28,6 +28,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
   /// One [TextEditingController] per player field, kept in sync with
   /// provider state.
   final List<TextEditingController> _controllers = <TextEditingController>[];
+  bool _isStarting = false;
   List<String>? _lastSyncedNames;
   late final AnimationController _pulseController;
   late final Animation<double> _scaleAnimation;
@@ -401,17 +402,24 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
                 scale: _scaleAnimation,
                 child: ElevatedButton(
                   key: const Key('setup.startGame'),
-                  onPressed: notifier.canStartGame()
-                      ? () async {
+                  onPressed: (_isStarting || !notifier.canStartGame())
+                      ? null
+                      : () async {
                           final config = notifier.buildGameConfig();
-                          await ref
-                              .read(gameProvider.notifier)
-                              .startGame(config);
-                          if (context.mounted) {
-                            context.go(AppRoutes.reveal);
+                          setState(() => _isStarting = true);
+                          try {
+                            await ref
+                                .read(gameProvider.notifier)
+                                .startGame(config);
+                            if (context.mounted) {
+                              context.go(AppRoutes.reveal);
+                            }
+                          } finally {
+                            if (mounted) {
+                              setState(() => _isStarting = false);
+                            }
                           }
-                        }
-                      : null,
+                        },
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 18),
                   ),

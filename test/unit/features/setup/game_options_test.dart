@@ -225,6 +225,34 @@ void main() {
             'apple, banana'); // only 2 words, but categories exist
         expect(notifier.canStartGame(), isTrue);
       });
+
+      test('returns false when 5 identical custom words collapse to 1 unique',
+          () {
+        notifier.updatePlayerName(0, 'Alice');
+        notifier.updatePlayerName(1, 'Bob');
+        notifier.updatePlayerName(2, 'Charlie');
+        notifier.setCustomWordsRaw('apple, apple, apple, apple, apple');
+        expect(notifier.canStartGame(), isFalse);
+      });
+
+      test(
+          'returns false when 5 case-variant custom words collapse to 1 unique',
+          () {
+        notifier.updatePlayerName(0, 'Alice');
+        notifier.updatePlayerName(1, 'Bob');
+        notifier.updatePlayerName(2, 'Charlie');
+        notifier.setCustomWordsRaw('apple, APPLE, Apple, aPpLe, APPLe');
+        expect(notifier.canStartGame(), isFalse);
+      });
+
+      test('returns true with 5 unique custom words and no categories', () {
+        notifier.updatePlayerName(0, 'Alice');
+        notifier.updatePlayerName(1, 'Bob');
+        notifier.updatePlayerName(2, 'Charlie');
+        notifier.setCustomWordsRaw(
+            'apple, banana, cherry, date, elderberry');
+        expect(notifier.canStartGame(), isTrue);
+      });
     });
 
     // ── Reset ──────────────────────────────────────────────────

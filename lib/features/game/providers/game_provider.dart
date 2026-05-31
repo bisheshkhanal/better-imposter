@@ -36,49 +36,56 @@ class GameProvider extends StateNotifier<GameState> {
   final Set<String> _seenWords = <String>{};
   Timer? _discussionTimer;
   bool _isDisposed = false;
+  bool _isStarting = false;
 
   Future<void> startGame(GameConfig config) async {
-    _validateConfig(config);
+    if (_isStarting || _isDisposed) return;
+    _isStarting = true;
+    try {
+      _validateConfig(config);
 
-    final List<WordEntry> wordPool = await _buildWordPool(config);
+      final List<WordEntry> wordPool = await _buildWordPool(config);
 
-    // Guard: provider may have been disposed while awaiting async work.
-    if (_isDisposed) return;
+      // Guard: provider may have been disposed while awaiting async work.
+      if (_isDisposed) return;
 
-    if (wordPool.isEmpty) {
-      throw StateError('No words available for the selected configuration.');
+      if (wordPool.isEmpty) {
+        throw StateError('No words available for the selected configuration.');
+      }
+
+      final WordEntry secretWord = _pickNextWord(wordPool);
+      final Set<int> imposterIndices = _pickImposterIndices(
+        playerCount: config.playerNames.length,
+        imposterCount: config.imposterCount,
+      );
+
+      final List<Player> players = List<Player>.generate(
+        config.playerNames.length,
+        (int index) {
+          final bool isImposter = imposterIndices.contains(index);
+          return Player(
+            id: 'player_$index',
+            name: config.playerNames[index],
+            isImposter: isImposter,
+            assignedWord: isImposter ? null : secretWord,
+          );
+        },
+        growable: false,
+      );
+
+      _stopTimer();
+      state = GameState(
+        config: config,
+        players: players,
+        secretWord: secretWord,
+        currentPlayerIndex: 0,
+        phase: GamePhase.reveal,
+        currentTurnIndex: 0,
+        remainingSeconds: config.timerEnabled ? config.timerSeconds : 0,
+      );
+    } finally {
+      _isStarting = false;
     }
-
-    final WordEntry secretWord = _pickNextWord(wordPool);
-    final Set<int> imposterIndices = _pickImposterIndices(
-      playerCount: config.playerNames.length,
-      imposterCount: config.imposterCount,
-    );
-
-    final List<Player> players = List<Player>.generate(
-      config.playerNames.length,
-      (int index) {
-        final bool isImposter = imposterIndices.contains(index);
-        return Player(
-          id: 'player_$index',
-          name: config.playerNames[index],
-          isImposter: isImposter,
-          assignedWord: isImposter ? null : secretWord,
-        );
-      },
-      growable: false,
-    );
-
-    _stopTimer();
-    state = GameState(
-      config: config,
-      players: players,
-      secretWord: secretWord,
-      currentPlayerIndex: 0,
-      phase: GamePhase.reveal,
-      currentTurnIndex: 0,
-      remainingSeconds: config.timerEnabled ? config.timerSeconds : 0,
-    );
   }
 
   void advanceReveal() {
@@ -264,6 +271,7 @@ class GameProvider extends StateNotifier<GameState> {
   /// Restarts the game with the same configuration.
   /// Preserves the seen-words set for session-aware word selection.
   Future<void> restartSameConfig() async {
+    if (_isStarting) return;
     _stopTimer();
     final GameConfig config = state.config;
     if (config.playerNames.isEmpty) {
@@ -329,12 +337,17 @@ class GameProvider extends StateNotifier<GameState> {
       pool.addAll(category.words);
     }
 
+    final Set<String> categoryWordKeys =
+        pool.map(_normalizeWord).toSet();
+    final Set<String> seenCustomKeys = <String>{};
+
     for (final String customWord in config.customWords) {
-      final String normalizedWord = customWord.trim();
-      if (normalizedWord.isEmpty) {
-        continue;
-      }
-      pool.add(WordEntry(word: normalizedWord, hints: const <String>[]));
+      final String trimmed = customWord.trim();
+      if (trimmed.isEmpty) continue;
+      final String key = trimmed.toLowerCase();
+      if (categoryWordKeys.contains(key)) continue;
+      if (!seenCustomKeys.add(key)) continue;
+      pool.add(WordEntry(word: trimmed, hints: const <String>[]));
     }
 
     return pool;

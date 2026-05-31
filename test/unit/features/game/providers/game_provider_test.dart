@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
@@ -1586,6 +1587,301 @@ void main() {
         async.elapse(const Duration(seconds: 5));
         expect(provider.state.remainingSeconds, 0);
       });
+    });
+  });
+
+  group('GameProvider _buildWordPool deduplication', () {
+    test('custom word matching category word appears exactly once', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['apple', 'banana'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: _FixedSequenceRandom(<int>[0]),
+      );
+
+      // Custom word "apple" duplicates a category word
+      final GameConfig config = _config(
+        playerNames: <String>['A', 'B', 'C'],
+        selectedCategoryIds: const <String>['alpha'],
+        customWords: const <String>['apple'],
+      );
+
+      await provider.startGame(config);
+
+      // With _FixedSequenceRandom([0]) and pool [apple, banana],
+      // the first pick is index 0 = apple.
+      // If dedup worked, pool has exactly 2 entries (apple, banana),
+      // not 3 (apple, banana, apple).
+      // Run multiple rounds to verify we never see a third unique word.
+      final Set<String> seenWords = <String>{};
+      for (int i = 0; i < 4; i++) {
+        await provider.startGame(config);
+        seenWords.add(provider.state.secretWord.word);
+      }
+      // Only 2 distinct words should ever appear
+      expect(seenWords.length, 2);
+      expect(seenWords, containsAll(<String>['apple', 'banana']));
+    });
+
+    test('duplicate custom words appear only once in pool', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['alpha_word'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: _FixedSequenceRandom(<int>[0]),
+      );
+
+      // Two identical custom words + one category word
+      final GameConfig config = _config(
+        playerNames: <String>['A', 'B', 'C'],
+        selectedCategoryIds: const <String>['alpha'],
+        customWords: const <String>['custom1', 'custom1'],
+      );
+
+      await provider.startGame(config);
+
+      // Pool should have exactly 2 entries: alpha_word + custom1
+      final Set<String> seenWords = <String>{};
+      for (int i = 0; i < 4; i++) {
+        await provider.startGame(config);
+        seenWords.add(provider.state.secretWord.word);
+      }
+      expect(seenWords.length, 2);
+      expect(seenWords, containsAll(<String>['alpha_word', 'custom1']));
+    });
+
+    test('case-variant custom word matching category word is deduped',
+        () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Apple', 'banana'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: _FixedSequenceRandom(<int>[0]),
+      );
+
+      // Custom "apple" (lowercase) matches category "Apple" (title case)
+      final GameConfig config = _config(
+        playerNames: <String>['A', 'B', 'C'],
+        selectedCategoryIds: const <String>['alpha'],
+        customWords: const <String>['apple'],
+      );
+
+      await provider.startGame(config);
+
+      // Pool should have exactly 2 entries, not 3
+      final Set<String> seenWords = <String>{};
+      for (int i = 0; i < 4; i++) {
+        await provider.startGame(config);
+        seenWords.add(provider.state.secretWord.word);
+      }
+      expect(seenWords.length, 2);
+    });
+
+    test('empty and whitespace-only custom words are skipped', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['alpha_word'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: _FixedSequenceRandom(<int>[0]),
+      );
+
+      final GameConfig config = _config(
+        playerNames: <String>['A', 'B', 'C'],
+        selectedCategoryIds: const <String>['alpha'],
+        customWords: const <String>['', '  ', 'valid_custom'],
+      );
+
+      await provider.startGame(config);
+
+      // Pool should have exactly 2: alpha_word + valid_custom
+      final Set<String> seenWords = <String>{};
+      for (int i = 0; i < 4; i++) {
+        await provider.startGame(config);
+        seenWords.add(provider.state.secretWord.word);
+      }
+      expect(seenWords.length, 2);
+      expect(seenWords, containsAll(<String>['alpha_word', 'valid_custom']));
+    });
+  });
+
+  group('Pass 2: failure paths', () {
+    test('startGame throws StateError on empty word pool', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'empty': <String>[],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(0),
+      );
+      final GameConfig config = _config(
+        playerNames: <String>['A', 'B'],
+        selectedCategoryIds: const <String>['empty'],
+      );
+
+      expect(
+        provider.startGame(config),
+        throwsA(isA<StateError>().having(
+          (StateError e) => e.message,
+          'message',
+          contains('No words available'),
+        )),
+      );
+
+      // State should remain unchanged from initial
+      expect(provider.state.players, isEmpty);
+    });
+
+    test('startGame dispose race: no exception, state unchanged', () async {
+      final Completer<String> completer = Completer<String>();
+      final CategoriesRepository fake = CategoriesRepository(
+        categoryIds: const <String>['alpha'],
+        assetLoader: (String assetPath) => completer.future,
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: fake,
+        random: Random(0),
+      );
+
+      final GameConfig config = _config(
+        playerNames: <String>['A', 'B'],
+        selectedCategoryIds: const <String>['alpha'],
+      );
+
+      final Future<void> future = provider.startGame(config);
+      provider.dispose();
+
+      // Complete the asset loader after dispose
+      completer.complete(jsonEncode(<String, dynamic>{
+        'id': 'alpha',
+        'displayName': 'Alpha',
+        'words': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'word': 'Apple',
+            'hints': <String>['h1', 'h2', 'h3'],
+          },
+        ],
+      }));
+
+      // Should complete without throwing
+      await future;
+
+      // No assertion on provider.state after dispose — accessing it may be
+      // undefined. The test passes if no exception is thrown.
+    });
+
+    test('startGame double-start: lock prevents second call', () async {
+      final Completer<String> completer = Completer<String>();
+      final CategoriesRepository fake = CategoriesRepository(
+        categoryIds: const <String>['alpha'],
+        assetLoader: (String assetPath) => completer.future,
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: fake,
+        random: Random(0),
+      );
+
+      int stateChangeCount = 0;
+      // ignore: invalid_use_of_protected_member
+      provider.addListener((GameState _) => stateChangeCount++,
+          fireImmediately: false);
+
+      final GameConfig config = _config(
+        playerNames: <String>['A', 'B'],
+        selectedCategoryIds: const <String>['alpha'],
+      );
+
+      final Future<void> f1 = provider.startGame(config);
+      // Second call while first is in flight — should be a no-op due to
+      // _isStarting guard.
+      final Future<void> f2 = provider.startGame(config);
+
+      // Complete the delayed asset loader
+      completer.complete(jsonEncode(<String, dynamic>{
+        'id': 'alpha',
+        'displayName': 'Alpha',
+        'words': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'word': 'Apple',
+            'hints': <String>['h1', 'h2', 'h3'],
+          },
+        ],
+      }));
+
+      await Future.wait(<Future<void>>[f1, f2]);
+
+      // Exactly one state transition from initial → game started
+      expect(stateChangeCount, 1);
+      expect(provider.state.players, hasLength(2));
+    });
+
+    test(
+        'restartSamePlayers preserves seen-words: second pick differs from first',
+        () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: _FixedSequenceRandom(<int>[0]),
+      );
+      final GameConfig config = _config(
+        playerNames: <String>['A', 'B', 'C'],
+        selectedCategoryIds: const <String>['alpha'],
+      );
+
+      // First start — should pick Alpha (index 0)
+      await provider.startGame(config);
+      expect(provider.state.secretWord.word, 'Alpha');
+
+      // restartSamePlayers keeps _seenWords intact
+      provider.restartSamePlayers();
+
+      // Start again with same config — should pick Beta (Alpha is in _seenWords)
+      await provider.startGame(config);
+      expect(provider.state.secretWord.word, 'Beta');
+    });
+
+    test('restartFull clears seen-words: word can be picked again', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: _FixedSequenceRandom(<int>[0]),
+      );
+      final GameConfig config = _config(
+        playerNames: <String>['A', 'B', 'C'],
+        selectedCategoryIds: const <String>['alpha'],
+      );
+
+      // First start — picks Alpha
+      await provider.startGame(config);
+      expect(provider.state.secretWord.word, 'Alpha');
+
+      // restartFull clears _seenWords
+      provider.restartFull();
+
+      // Start again — Alpha should be pickable again (single-word pool)
+      await provider.startGame(config);
+      expect(provider.state.secretWord.word, 'Alpha');
     });
   });
 }

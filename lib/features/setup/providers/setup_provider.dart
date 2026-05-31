@@ -332,13 +332,29 @@ class SetupNotifier extends StateNotifier<SetupState> {
 
     // Check word source: need either categories OR enough custom words
     final hasCategories = state.selectedCategoryIds.isNotEmpty;
-    final customWordCount = state.customWords.length;
+    final uniqueCustomWordCount =
+        _deduplicateCustomWords(state.customWords).length;
 
-    if (!hasCategories && customWordCount < kMinCustomWords) {
+    if (!hasCategories && uniqueCustomWordCount < kMinCustomWords) {
       return false;
     }
 
     return true;
+  }
+
+  /// Return a deduplicated list of custom words (case-insensitive, trimmed).
+  /// Preserves first-occurrence order.
+  static List<String> _deduplicateCustomWords(List<String> words) {
+    final seen = <String>{};
+    final result = <String>[];
+    for (final word in words) {
+      final key = word.trim().toLowerCase();
+      if (key.isEmpty) continue;
+      if (seen.add(key)) {
+        result.add(word.trim());
+      }
+    }
+    return result;
   }
 
   /// Reset game options to defaults (keeps players and categories).
