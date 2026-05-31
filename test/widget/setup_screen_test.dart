@@ -1600,4 +1600,61 @@ void main() {
       expect(button.onPressed, isNotNull);
     });
   });
+
+  // ── Pass 1: middle-removal test ──────────────────────────────────
+  group('Pass 1: middle-removal', () {
+    testWidgets('removing middle player shifts remaining names correctly',
+        (WidgetTester tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: AppTheme.dark,
+            home: const SetupScreen(enablePulseAnimation: false),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Grow to 4 players
+      container.read(setupProvider.notifier).addPlayer();
+      await tester.pumpAndSettle();
+
+      // Name them A, B, C, D
+      container.read(setupProvider.notifier).updatePlayerName(0, 'A');
+      container.read(setupProvider.notifier).updatePlayerName(1, 'B');
+      container.read(setupProvider.notifier).updatePlayerName(2, 'C');
+      container.read(setupProvider.notifier).updatePlayerName(3, 'D');
+      await tester.pumpAndSettle();
+
+      // Remove player at index 1 (B)
+      container.read(setupProvider.notifier).removePlayer(1);
+      await tester.pumpAndSettle();
+
+      // After removing B, remaining names should be A, C, D at indices 0, 1, 2
+      expect(
+        tester
+            .widget<TextField>(
+              find.byKey(const Key('setup.playerNameField.1')),
+            )
+            .controller!
+            .text,
+        'C',
+      );
+      expect(
+        tester
+            .widget<TextField>(
+              find.byKey(const Key('setup.playerNameField.2')),
+            )
+            .controller!
+            .text,
+        'D',
+      );
+      // Only 3 fields remain
+      expect(find.byKey(const Key('setup.playerNameField.3')), findsNothing);
+    });
+  });
 }

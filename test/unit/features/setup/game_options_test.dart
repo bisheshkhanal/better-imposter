@@ -265,6 +265,61 @@ void main() {
       });
     });
 
+    // ── Full resets ────────────────────────────────────────────
+    group('reset methods', () {
+      test('resetForNewGame restores the full initial setup state', () {
+        notifier.updatePlayerName(0, 'Alice');
+        notifier.updatePlayerName(1, 'Bob');
+        notifier.updatePlayerName(2, 'Charlie');
+        notifier.toggleCategory('animals');
+        notifier.setImposterCount(2);
+        notifier.setHintEnabled(false);
+        notifier.setTimerEnabled(true);
+        notifier.setTimerSeconds(300);
+        notifier.setCustomWordsRaw('apple, banana');
+
+        notifier.resetForNewGame();
+
+        expect(notifier.state.playerNames, ['', '', '']);
+        expect(notifier.state.validationError, isNull);
+        expect(notifier.state.selectedCategoryIds, isEmpty);
+        expect(notifier.state.categoryError, isNull);
+        expect(notifier.state.imposterCount, 1);
+        expect(notifier.state.hintEnabled, isTrue);
+        expect(notifier.state.timerEnabled, isFalse);
+        expect(notifier.state.timerSeconds, 120);
+        expect(notifier.state.customWordsRaw, '');
+        expect(notifier.state.optionsError, isNull);
+      });
+
+      test('resetForSamePlayers keeps player names and resets options', () {
+        final playerNames = ['Alice', 'Bob', 'Charlie'];
+
+        notifier.updatePlayerName(0, 'Old 1');
+        notifier.updatePlayerName(1, 'Old 2');
+        notifier.updatePlayerName(2, 'Old 3');
+        notifier.toggleCategory('animals');
+        notifier.setImposterCount(2);
+        notifier.setHintEnabled(false);
+        notifier.setTimerEnabled(true);
+        notifier.setTimerSeconds(300);
+        notifier.setCustomWordsRaw('apple, banana');
+
+        notifier.resetForSamePlayers(playerNames);
+
+        expect(notifier.state.playerNames, playerNames);
+        expect(identical(notifier.state.playerNames, playerNames), isFalse);
+        playerNames[0] = 'Changed';
+        expect(notifier.state.playerNames, ['Alice', 'Bob', 'Charlie']);
+        expect(notifier.state.selectedCategoryIds, isEmpty);
+        expect(notifier.state.imposterCount, 1);
+        expect(notifier.state.hintEnabled, isTrue);
+        expect(notifier.state.timerEnabled, isFalse);
+        expect(notifier.state.timerSeconds, 120);
+        expect(notifier.state.customWordsRaw, '');
+      });
+    });
+
     // ── Get config for game start ──────────────────────────────
     group('buildGameConfig', () {
       test('builds GameConfig from current state', () {

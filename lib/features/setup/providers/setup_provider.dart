@@ -353,6 +353,22 @@ class SetupNotifier extends StateNotifier<SetupState> {
     );
   }
 
+  /// Reset the setup state to a fresh new game.
+  ///
+  /// Clears all players, categories, custom words, and options back to the
+  /// initial defaults.
+  void resetForNewGame() {
+    state = const SetupState();
+  }
+
+  /// Reset setup state while keeping the provided player names.
+  ///
+  /// Used when starting a new round with the same players but fresh setup
+  /// options and no selected categories or custom words.
+  void resetForSamePlayers(List<String> playerNames) {
+    state = SetupState(playerNames: List<String>.from(playerNames));
+  }
+
   /// Build a GameConfig from the current state.
   /// Throws [StateError] if canStartGame() returns false.
   GameConfig buildGameConfig() {

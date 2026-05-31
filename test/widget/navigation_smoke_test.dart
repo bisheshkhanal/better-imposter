@@ -9,6 +9,7 @@ import 'package:better_imposter/features/game/models/game_state.dart';
 import 'package:better_imposter/features/game/models/player.dart';
 import 'package:better_imposter/features/game/providers/game_provider.dart';
 import 'package:better_imposter/features/setup/models/game_config.dart';
+import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -568,5 +569,87 @@ void main() {
         expect(find.byType(ConfirmQuitScope), findsNothing);
       },
     );
+  });
+
+  // ── Pass 1: phase-aware guards ────────────────────────────────
+  group('Pass 1: phase-aware guards', () {
+    testWidgets(
+        'phase=discussion redirects /reveal to discussion screen',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        _buildTestAppWithGameState(
+          initialLocation: AppRoutes.reveal,
+          gameState: _buildActiveGameState(phase: GamePhase.discussion),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('discussion.title')), findsOneWidget);
+    });
+
+    testWidgets(
+        'phase=ended redirects /discussion to round end screen',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        _buildTestAppWithGameState(
+          initialLocation: AppRoutes.discussion,
+          gameState: _buildActiveGameState(phase: GamePhase.ended),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('roundEnd.title')), findsOneWidget);
+    });
+
+    testWidgets(
+        'phase=reveal redirects /discussion to reveal screen',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        _buildTestAppWithGameState(
+          initialLocation: AppRoutes.discussion,
+          gameState: _buildActiveGameState(phase: GamePhase.reveal),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // reveal.title only appears in the no-game branch; when a game is
+      // active the tap card is always present.
+      expect(find.byKey(const Key('reveal.tapCard')), findsOneWidget);
+    });
+  });
+
+  // ── Pass 1: quit reset ────────────────────────────────────────
+  group('Pass 1: quit reset', () {
+    testWidgets(
+        'quitting from discussion resets setup and game providers',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        _buildTestAppWithGameState(
+          initialLocation: AppRoutes.discussion,
+          gameState: _buildDiscussionGameState(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final dynamic widgetsBinding = tester.binding;
+      // ignore: avoid_dynamic_calls
+      await widgetsBinding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('confirmQuit.quit')));
+      await tester.pumpAndSettle();
+
+      // Navigated to setup
+      expect(find.byKey(const Key('setup.title')), findsOneWidget);
+
+      // Verify provider state is fully reset
+      final element = tester.element(find.byKey(const Key('setup.title')));
+      final container = ProviderScope.containerOf(element);
+      expect(
+        container.read(setupProvider).playerNames,
+        <String>['', '', ''],
+      );
+      expect(container.read(gameProvider).players, isEmpty);
+    });
   });
 }

@@ -33,6 +33,9 @@ List<RouteBase> buildAppRoutes({
         if (gameState.players.isEmpty) {
           return AppRoutes.setup;
         }
+        if (gameState.phase != GamePhase.reveal) {
+          return _routeForPhase(gameState.phase);
+        }
         return null;
       },
       builder: (BuildContext context, GoRouterState state) {
@@ -46,6 +49,9 @@ List<RouteBase> buildAppRoutes({
         final gameState = container.read(gameProvider);
         if (gameState.players.isEmpty) {
           return AppRoutes.setup;
+        }
+        if (gameState.phase != GamePhase.discussion) {
+          return _routeForPhase(gameState.phase);
         }
         return null;
       },
@@ -74,6 +80,9 @@ List<RouteBase> buildAppRoutes({
         final gameState = container.read(gameProvider);
         if (gameState.players.isEmpty) {
           return AppRoutes.setup;
+        }
+        if (gameState.phase != GamePhase.ended) {
+          return _routeForPhase(gameState.phase);
         }
         return null;
       },
@@ -109,3 +118,16 @@ final GoRouter appRouter = GoRouter(
     return const NotFoundScreen();
   },
 );
+
+String? _routeForPhase(GamePhase phase) {
+  switch (phase) {
+    case GamePhase.reveal:
+      return AppRoutes.reveal;
+    case GamePhase.discussion:
+      return AppRoutes.discussion;
+    case GamePhase.voting:
+      return AppRoutes.voting;
+    case GamePhase.ended:
+      return AppRoutes.roundEnd;
+  }
+}

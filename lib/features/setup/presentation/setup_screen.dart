@@ -28,6 +28,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
   /// One [TextEditingController] per player field, kept in sync with
   /// provider state.
   final List<TextEditingController> _controllers = <TextEditingController>[];
+  List<String>? _lastSyncedNames;
   late final AnimationController _pulseController;
   late final Animation<double> _scaleAnimation;
 
@@ -57,7 +58,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
 
   /// Ensure we have one controller per player in state.
   void _syncControllers(List<String> playerNames) {
-    // Add missing controllers
+    // Step 1: match controller count by adding/removing from the end.
     while (_controllers.length < playerNames.length) {
       final index = _controllers.length;
       _controllers.add(
@@ -68,6 +69,26 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
     while (_controllers.length > playerNames.length) {
       _controllers.removeLast().dispose();
     }
+
+    // Step 2: only sync controller content when the incoming names changed.
+    final last = _lastSyncedNames;
+    final changed = last == null || !_listEquals(last, playerNames);
+    if (changed) {
+      for (int i = 0; i < playerNames.length; i++) {
+        if (_controllers[i].text != playerNames[i]) {
+          _controllers[i].text = playerNames[i];
+        }
+      }
+      _lastSyncedNames = List<String>.from(playerNames);
+    }
+  }
+
+  bool _listEquals(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (int i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
   }
 
   @override

@@ -7,6 +7,7 @@ import 'package:better_imposter/features/game/models/player.dart';
 import 'package:better_imposter/features/game/presentation/round_end_screen.dart';
 import 'package:better_imposter/features/game/providers/game_provider.dart';
 import 'package:better_imposter/features/setup/models/game_config.dart';
+import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -605,6 +606,89 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Setup Screen'), findsOneWidget);
+    });
+  });
+
+  // ── Pass 1: round-end restart-reset ───────────────────────────
+  group('Pass 1: round-end restart-reset', () {
+    testWidgets('"New Categories" resets setup with same players, empty categories',
+        (WidgetTester tester) async {
+      final gameState = _createEndedState(
+        players: const [
+          Player(
+              id: 'p0',
+              name: 'Alice',
+              isImposter: false,
+              assignedWord:
+                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+          Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
+          Player(
+              id: 'p2',
+              name: 'Charlie',
+              isImposter: false,
+              assignedWord:
+                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+        ],
+        secretWord:
+            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        winner: Winner.imposter,
+      );
+
+      await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
+      await tester.pumpAndSettle();
+
+      await tester
+          .tap(find.byKey(const Key('roundEnd.playAgainNewCategories')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Setup Screen'), findsOneWidget);
+
+      final element = tester.element(find.text('Setup Screen'));
+      final container = ProviderScope.containerOf(element);
+      expect(
+        container.read(setupProvider).playerNames,
+        <String>['Alice', 'Bob', 'Charlie'],
+      );
+      expect(container.read(setupProvider).selectedCategoryIds, isEmpty);
+    });
+
+    testWidgets('"New Game" resets setup to fresh defaults',
+        (WidgetTester tester) async {
+      final gameState = _createEndedState(
+        players: const [
+          Player(
+              id: 'p0',
+              name: 'Alice',
+              isImposter: false,
+              assignedWord:
+                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+          Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
+          Player(
+              id: 'p2',
+              name: 'Charlie',
+              isImposter: false,
+              assignedWord:
+                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+        ],
+        secretWord:
+            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        winner: Winner.imposter,
+      );
+
+      await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('roundEnd.newGame')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Setup Screen'), findsOneWidget);
+
+      final element = tester.element(find.text('Setup Screen'));
+      final container = ProviderScope.containerOf(element);
+      expect(
+        container.read(setupProvider).playerNames,
+        <String>['', '', ''],
+      );
     });
   });
 }

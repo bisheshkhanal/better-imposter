@@ -6,6 +6,7 @@ import 'package:better_imposter/core/router/app_routes.dart';
 import 'package:better_imposter/core/widgets/confirm_quit_scope.dart';
 import 'package:better_imposter/features/game/models/game_state.dart';
 import 'package:better_imposter/features/game/providers/game_provider.dart';
+import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 
 /// Round end screen — shows results after a round concludes.
 ///
@@ -264,7 +265,15 @@ class _RoundEndScreenState extends ConsumerState<RoundEndScreen> {
                   OutlinedButton(
                     key: const Key('roundEnd.playAgainNewCategories'),
                     onPressed: () {
+                      final playerNames = ref
+                          .read(gameProvider)
+                          .players
+                          .map((p) => p.name)
+                          .toList();
                       ref.read(gameProvider.notifier).restartSamePlayers();
+                      ref
+                          .read(setupProvider.notifier)
+                          .resetForSamePlayers(playerNames);
                       context.go(AppRoutes.setup);
                     },
                     child: const Padding(
@@ -277,6 +286,7 @@ class _RoundEndScreenState extends ConsumerState<RoundEndScreen> {
                     key: const Key('roundEnd.newGame'),
                     onPressed: () {
                       ref.read(gameProvider.notifier).restartFull();
+                      ref.read(setupProvider.notifier).resetForNewGame();
                       context.go(AppRoutes.setup);
                     },
                     child: const Padding(

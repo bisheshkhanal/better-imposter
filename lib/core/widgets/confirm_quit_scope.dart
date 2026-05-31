@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:better_imposter/core/router/app_routes.dart';
+import 'package:better_imposter/features/game/providers/game_provider.dart';
+import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 
 /// Shows a confirmation dialog when the user attempts to quit a game.
 ///
@@ -48,20 +51,22 @@ Future<bool?> showConfirmQuitDialog(BuildContext context) {
 ///
 /// Use this on all game screens (reveal, discussion, round-end) to prevent
 /// accidental exits during gameplay.
-class ConfirmQuitScope extends StatelessWidget {
+class ConfirmQuitScope extends ConsumerWidget {
   /// The child widget to wrap.
   final Widget child;
 
   const ConfirmQuitScope({super.key, required this.child});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (bool didPop, Object? result) async {
         if (didPop) return;
         final bool? shouldQuit = await showConfirmQuitDialog(context);
         if (shouldQuit == true && context.mounted) {
+          ref.read(gameProvider.notifier).restartFull();
+          ref.read(setupProvider.notifier).resetForNewGame();
           GoRouter.of(context).go(AppRoutes.setup);
         }
       },
