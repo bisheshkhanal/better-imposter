@@ -315,20 +315,42 @@ class SetupNotifier extends StateNotifier<SetupState> {
     );
   }
 
-  /// Check if the game can be started.
-  /// Returns true if all validation passes.
-  bool canStartGame() {
-    // Check player names
+  /// Returns true when player names are non-empty and unique.
+  bool hasValidPlayers() {
     for (final name in state.playerNames) {
       if (name.trim().isEmpty) return false;
     }
 
-    // Check for duplicate names
     final seen = <String>{};
     for (final name in state.playerNames) {
       final normalized = name.trim().toLowerCase();
       if (!seen.add(normalized)) return false;
     }
+
+    return true;
+  }
+
+  /// Validate the current options and store an error message if needed.
+  void validateAndSetOptionsError() {
+    final hasCategories = state.selectedCategoryIds.isNotEmpty;
+    final uniqueCustomWordCount =
+        _deduplicateCustomWords(state.customWords).length;
+
+    if (!hasCategories && uniqueCustomWordCount < kMinCustomWords) {
+      state = state.copyWith(
+        optionsError: () =>
+            'Select a category or enter at least $kMinCustomWords unique custom words to start',
+      );
+      return;
+    }
+
+    state = state.copyWith(optionsError: () => null);
+  }
+
+  /// Check if the game can be started.
+  /// Returns true if all validation passes.
+  bool canStartGame() {
+    if (!hasValidPlayers()) return false;
 
     // Check word source: need either categories OR enough custom words
     final hasCategories = state.selectedCategoryIds.isNotEmpty;

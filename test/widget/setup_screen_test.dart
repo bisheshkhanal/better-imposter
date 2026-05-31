@@ -1,9 +1,12 @@
+import 'package:better_imposter/core/router/app_router.dart';
+import 'package:better_imposter/core/router/app_routes.dart';
 import 'package:better_imposter/core/theme/app_theme.dart';
 import 'package:better_imposter/features/setup/presentation/setup_screen.dart';
 import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 /// Wraps [SetupScreen] in a [ProviderScope] + [MaterialApp] for testing.
 Widget _buildTestApp({List<Override>? overrides}) {
@@ -1509,7 +1512,7 @@ void main() {
     });
 
     testWidgets(
-        'Start Game button disabled with valid names but no categories or custom words',
+        'Start Game with valid names but no categories or custom words shows optionsError on tap',
         (WidgetTester tester) async {
       await tester.pumpWidget(_buildTestApp());
       await tester.pumpAndSettle();
@@ -1539,9 +1542,16 @@ void main() {
       await tester.ensureVisible(startBtn);
       await tester.pumpAndSettle();
 
-      // Valid names but no categories/custom words → still disabled
+      // Valid names but no categories/custom words → button is enabled so tap can show the error
       final button = tester.widget<ElevatedButton>(startBtn);
-      expect(button.onPressed, isNull);
+      expect(button.onPressed, isNotNull);
+
+      expect(find.byKey(const Key('setup.optionsError')), findsNothing);
+
+      await tester.tap(startBtn);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('setup.optionsError')), findsOneWidget);
     });
 
     testWidgets(
@@ -1655,6 +1665,294 @@ void main() {
       );
       // Only 3 fields remain
       expect(find.byKey(const Key('setup.playerNameField.3')), findsNothing);
+    });
+  });
+
+  // ── Pass 3: custom timer ──────────────────────────────────────────
+  group('Pass 3: custom timer', () {
+    /// Helper: scrolls to the timer dropdown, opens it, and taps
+    /// the item with [itemText] from the popup overlay.
+    Future<void> selectDropdownItem(
+      WidgetTester tester,
+      String itemText,
+    ) async {
+      final dropdown = find.byKey(const Key('options.timerDuration'));
+      // Scroll until visible, then drag more to bring it well into the viewport.
+      await tester.scrollUntilVisible(
+        dropdown,
+        500,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(dropdown);
+      await tester.pumpAndSettle();
+      // Open the dropdown popup.
+      await tester.tap(dropdown);
+      await tester.pumpAndSettle();
+      // Tap the desired item text in the popup overlay.
+      await tester.tap(find.text(itemText).last);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('selecting Custom... reveals the TextField',
+        (WidgetTester tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: AppTheme.dark,
+            home: const SetupScreen(enablePulseAnimation: false),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Enable timer
+      container.read(setupProvider.notifier).setTimerEnabled(true);
+      await tester.pumpAndSettle();
+
+      // Custom input should NOT be visible yet
+      expect(find.byKey(const Key('options.timerCustomInput')), findsNothing);
+
+      // Select Custom... from dropdown
+      await selectDropdownItem(tester, 'Custom...');
+
+      // Custom input should now be visible
+      expect(
+          find.byKey(const Key('options.timerCustomInput')), findsOneWidget);
+    });
+
+    testWidgets('entering 90 updates state.timerSeconds to 90',
+        (WidgetTester tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: AppTheme.dark,
+            home: const SetupScreen(enablePulseAnimation: false),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Enable timer and select Custom...
+      container.read(setupProvider.notifier).setTimerEnabled(true);
+      await tester.pumpAndSettle();
+
+      await selectDropdownItem(tester, 'Custom...');
+
+      // Enter a valid custom value
+      await tester.enterText(
+        find.byKey(const Key('options.timerCustomInput')),
+        '90',
+      );
+      await tester.pumpAndSettle();
+
+      expect(container.read(setupProvider).timerSeconds, 90);
+    });
+
+    testWidgets('entering 10 (below min) shows error, state unchanged',
+        (WidgetTester tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: AppTheme.dark,
+            home: const SetupScreen(enablePulseAnimation: false),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Enable timer and select Custom...
+      container.read(setupProvider.notifier).setTimerEnabled(true);
+      await tester.pumpAndSettle();
+
+      await selectDropdownItem(tester, 'Custom...');
+
+      final secondsBefore = container.read(setupProvider).timerSeconds;
+
+      // Enter below-min value
+      await tester.enterText(
+        find.byKey(const Key('options.timerCustomInput')),
+        '10',
+      );
+      await tester.pumpAndSettle();
+
+      // Error should be visible
+      expect(
+          find.byKey(const Key('options.timerCustomError')), findsOneWidget);
+
+      // State should NOT have changed
+      expect(container.read(setupProvider).timerSeconds, secondsBefore);
+    });
+
+    testWidgets('entering non-numeric text shows error',
+        (WidgetTester tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: AppTheme.dark,
+            home: const SetupScreen(enablePulseAnimation: false),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Enable timer and select Custom...
+      container.read(setupProvider.notifier).setTimerEnabled(true);
+      await tester.pumpAndSettle();
+
+      await selectDropdownItem(tester, 'Custom...');
+
+      // Enter non-numeric
+      await tester.enterText(
+        find.byKey(const Key('options.timerCustomInput')),
+        'abc',
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+          find.byKey(const Key('options.timerCustomError')), findsOneWidget);
+    });
+
+    testWidgets('re-selecting a preset hides the custom input',
+        (WidgetTester tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: AppTheme.dark,
+            home: const SetupScreen(enablePulseAnimation: false),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Enable timer and select Custom...
+      container.read(setupProvider.notifier).setTimerEnabled(true);
+      await tester.pumpAndSettle();
+
+      await selectDropdownItem(tester, 'Custom...');
+
+      // Custom input is visible
+      expect(
+          find.byKey(const Key('options.timerCustomInput')), findsOneWidget);
+
+      // Open dropdown and select a preset ("1 min" = 60)
+      await selectDropdownItem(tester, '1 min');
+
+      // Custom input should be hidden
+      expect(
+          find.byKey(const Key('options.timerCustomInput')), findsNothing);
+
+      // State should reflect the preset
+      expect(container.read(setupProvider).timerSeconds, 60);
+    });
+  });
+
+  // ── Pass 3: setup navigation ────────────────────────────────────
+  group('Pass 3: setup navigation', () {
+    /// Router-wrapped test app, matching the pattern from
+    /// navigation_smoke_test.dart, so push/back navigation works.
+    Widget buildRouterTestApp() {
+      final router = GoRouter(
+        initialLocation: AppRoutes.setup,
+        routes: buildAppRoutes(enableSetupPulseAnimation: false),
+      );
+      return ProviderScope(
+        child: MaterialApp.router(
+          routerConfig: router,
+          theme: AppTheme.dark,
+        ),
+      );
+    }
+
+    testWidgets('tapping settings button pushes SettingsScreen',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(buildRouterTestApp());
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('setup.title')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('setup.settingsButton')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('settings.title')), findsOneWidget);
+    });
+
+    testWidgets('tapping how-to-play button pushes HowToPlayScreen',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(buildRouterTestApp());
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('setup.title')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('setup.howToPlayButton')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('howto.body')), findsOneWidget);
+    });
+
+    testWidgets(
+        'navigating to settings and back preserves setup state',
+        (WidgetTester tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      final router = GoRouter(
+        initialLocation: AppRoutes.setup,
+        routes: buildAppRoutes(enableSetupPulseAnimation: false),
+      );
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp.router(
+            routerConfig: router,
+            theme: AppTheme.dark,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Enter player names and select a category
+      container.read(setupProvider.notifier).updatePlayerName(0, 'Alice');
+      container.read(setupProvider.notifier).updatePlayerName(1, 'Bob');
+      container.read(setupProvider.notifier).updatePlayerName(2, 'Carol');
+      container.read(setupProvider.notifier).toggleCategory('animals');
+      await tester.pumpAndSettle();
+
+      // Navigate to settings
+      await tester.tap(find.byKey(const Key('setup.settingsButton')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('settings.title')), findsOneWidget);
+
+      // Navigate back via AppBar back button
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('setup.title')), findsOneWidget);
+
+      // Verify state is unchanged
+      final state = container.read(setupProvider);
+      expect(state.playerNames, ['Alice', 'Bob', 'Carol']);
+      expect(state.selectedCategoryIds.contains('animals'), isTrue);
     });
   });
 }

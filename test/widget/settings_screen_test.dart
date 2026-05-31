@@ -1,6 +1,7 @@
 import 'package:better_imposter/core/theme/app_theme.dart';
 import 'package:better_imposter/features/settings/presentation/settings_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -171,6 +172,152 @@ void main() {
         await tester.pump();
 
         expect(find.text('Could not open link.'), findsOneWidget);
+      });
+    });
+
+    // ── URI target verification ───────────────────────────────────
+    group('URI targets', () {
+      testWidgets('terms row launches termsUrl', (WidgetTester tester) async {
+        Uri? capturedUri;
+        await tester.pumpWidget(_buildTestApp(
+          urlLauncher: (Uri url) async {
+            capturedUri = url;
+            return true;
+          },
+        ));
+        await tester.tap(find.byKey(const Key('settings.terms')));
+        await tester.pump();
+
+        expect(capturedUri, isNotNull);
+        expect(capturedUri.toString(), SettingsScreen.termsUrl);
+      });
+
+      testWidgets('privacy row launches privacyUrl',
+          (WidgetTester tester) async {
+        Uri? capturedUri;
+        await tester.pumpWidget(_buildTestApp(
+          urlLauncher: (Uri url) async {
+            capturedUri = url;
+            return true;
+          },
+        ));
+        await tester.tap(find.byKey(const Key('settings.privacy')));
+        await tester.pump();
+
+        expect(capturedUri, isNotNull);
+        expect(capturedUri.toString(), SettingsScreen.privacyUrl);
+      });
+
+      testWidgets('support row launches mailto URI',
+          (WidgetTester tester) async {
+        Uri? capturedUri;
+        await tester.pumpWidget(_buildTestApp(
+          urlLauncher: (Uri url) async {
+            capturedUri = url;
+            return true;
+          },
+        ));
+        await tester.tap(find.byKey(const Key('settings.support')));
+        await tester.pump();
+
+        expect(capturedUri, isNotNull);
+        expect(capturedUri!.scheme, 'mailto');
+        expect(capturedUri!.path, SettingsScreen.supportEmail);
+      });
+
+      testWidgets('donate row launches donateUrl', (WidgetTester tester) async {
+        Uri? capturedUri;
+        await tester.pumpWidget(_buildTestApp(
+          urlLauncher: (Uri url) async {
+            capturedUri = url;
+            return true;
+          },
+        ));
+        await tester.tap(find.byKey(const Key('settings.donate')));
+        await tester.pump();
+
+        expect(capturedUri, isNotNull);
+        expect(capturedUri.toString(), SettingsScreen.donateUrl);
+      });
+    });
+
+    // ── Clipboard fallback ────────────────────────────────────────
+    group('clipboard fallback', () {
+      testWidgets(
+          'copy action writes URL to clipboard for non-email fallback',
+          (WidgetTester tester) async {
+        final List<String> clipboardLog = <String>[];
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(
+          SystemChannels.platform,
+          (MethodCall call) async {
+            if (call.method == 'Clipboard.setData') {
+              clipboardLog
+                  .add((call.arguments as Map)['text'] as String);
+            }
+            return null;
+          },
+        );
+        addTearDown(() {
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+              .setMockMethodCallHandler(SystemChannels.platform, null);
+        });
+
+        await tester.pumpWidget(_buildTestApp(
+          urlLauncher: (_) async => false,
+        ));
+
+        // Tap terms row -> fallback snackbar appears
+        await tester.tap(find.byKey(const Key('settings.terms')));
+        await tester.pump();
+
+        // Invoke the SnackBar copy action directly (may be off-screen)
+        final action = tester.widget<SnackBarAction>(
+          find.byType(SnackBarAction),
+        );
+        action.onPressed();
+        await tester.pump();
+
+        expect(clipboardLog, isNotEmpty);
+        expect(clipboardLog.last, SettingsScreen.termsUrl);
+      });
+
+      testWidgets('copy action writes email to clipboard for support row',
+          (WidgetTester tester) async {
+        final List<String> clipboardLog = <String>[];
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(
+          SystemChannels.platform,
+          (MethodCall call) async {
+            if (call.method == 'Clipboard.setData') {
+              clipboardLog
+                  .add((call.arguments as Map)['text'] as String);
+            }
+            return null;
+          },
+        );
+        addTearDown(() {
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+              .setMockMethodCallHandler(SystemChannels.platform, null);
+        });
+
+        await tester.pumpWidget(_buildTestApp(
+          urlLauncher: (_) async => false,
+        ));
+
+        // Tap support row -> email fallback snackbar appears
+        await tester.tap(find.byKey(const Key('settings.support')));
+        await tester.pump();
+
+        // Invoke the SnackBar copy action directly (may be off-screen)
+        final action = tester.widget<SnackBarAction>(
+          find.byType(SnackBarAction),
+        );
+        action.onPressed();
+        await tester.pump();
+
+        expect(clipboardLog, isNotEmpty);
+        expect(clipboardLog.last, SettingsScreen.supportEmail);
       });
     });
   });

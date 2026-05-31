@@ -6,6 +6,9 @@ import 'package:better_imposter/core/router/app_routes.dart';
 import 'package:better_imposter/features/game/providers/game_provider.dart';
 import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 
+/// Timer duration presets shown in the dropdown.
+const Set<int> _kTimerPresets = <int>{60, 120, 180, 300, 600};
+
 /// Setup screen — the home screen of BetterImposter.
 ///
 /// Players configure the game here: enter names, choose categories,
@@ -32,10 +35,14 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
   List<String>? _lastSyncedNames;
   late final AnimationController _pulseController;
   late final Animation<double> _scaleAnimation;
+  bool _customTimerSelected = false;
+  String? _customTimerError;
+  late final TextEditingController _customTimerController;
 
   @override
   void initState() {
     super.initState();
+    _customTimerController = TextEditingController();
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
@@ -50,6 +57,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
 
   @override
   void dispose() {
+    _customTimerController.dispose();
     _pulseController.dispose();
     for (final c in _controllers) {
       c.dispose();
@@ -110,6 +118,20 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
           key: const Key('setup.title'),
           style: theme.textTheme.titleLarge,
         ),
+        actions: <Widget>[
+          IconButton(
+            key: const Key('setup.howToPlayButton'),
+            icon: const Icon(Icons.help_outline),
+            tooltip: 'How to play',
+            onPressed: () => context.push(AppRoutes.howToPlay),
+          ),
+          IconButton(
+            key: const Key('setup.settingsButton'),
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: 'Settings',
+            onPressed: () => context.push(AppRoutes.settings),
+          ),
+        ],
       ),
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
@@ -346,16 +368,33 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
                   ),
                   child: DropdownButton<int>(
                     key: const Key('options.timerDuration'),
-                    value: state.timerSeconds,
+                    value: (_customTimerSelected ||
+                            !_kTimerPresets.contains(state.timerSeconds))
+                        ? -1
+                        : state.timerSeconds,
                     items: const <DropdownMenuItem<int>>[
                       DropdownMenuItem(value: 60, child: Text('1 min')),
                       DropdownMenuItem(value: 120, child: Text('2 min')),
                       DropdownMenuItem(value: 180, child: Text('3 min')),
                       DropdownMenuItem(value: 300, child: Text('5 min')),
                       DropdownMenuItem(value: 600, child: Text('10 min')),
+                      DropdownMenuItem(value: -1, child: Text('Custom...')),
                     ],
                     onChanged: (int? value) {
-                      if (value != null) notifier.setTimerSeconds(value);
+                      if (value == null) return;
+                      if (value == -1) {
+                        setState(() {
+                          _customTimerSelected = true;
+                          _customTimerController.text =
+                              state.timerSeconds.toString();
+                        });
+                      } else {
+                        setState(() {
+                          _customTimerSelected = false;
+                          _customTimerError = null;
+                        });
+                        notifier.setTimerSeconds(value);
+                      }
                     },
                     dropdownColor: theme.colorScheme.surface,
                     style: theme.textTheme.bodyLarge,
@@ -363,6 +402,52 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
                   ),
                 ),
               ),
+              if (_customTimerSelected)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      TextField(
+                        key: const Key('options.timerCustomInput'),
+                        controller: _customTimerController,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: 'Custom timer (seconds)',
+                          border: const OutlineInputBorder(),
+                          helperText:
+                              'Between $kMinTimerSeconds and $kMaxTimerSeconds seconds',
+                        ),
+                        onChanged: (String value) {
+                          final parsed = int.tryParse(value);
+                          if (parsed == null ||
+                              parsed < kMinTimerSeconds ||
+                              parsed > kMaxTimerSeconds) {
+                            setState(() {
+                              _customTimerError =
+                                  'Enter a number between $kMinTimerSeconds and $kMaxTimerSeconds';
+                            });
+                          } else {
+                            setState(() {
+                              _customTimerError = null;
+                            });
+                            notifier.setTimerSeconds(parsed);
+                          }
+                        },
+                      ),
+                      if (_customTimerError != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            _customTimerError!,
+                            key: const Key('options.timerCustomError'),
+                            style: TextStyle(
+                                color: Theme.of(context).colorScheme.error),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
             ],
 
             const SizedBox(height: 24),
@@ -402,9 +487,11 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
                 scale: _scaleAnimation,
                 child: ElevatedButton(
                   key: const Key('setup.startGame'),
-                  onPressed: (_isStarting || !notifier.canStartGame())
+                  onPressed: (_isStarting || !notifier.hasValidPlayers())
                       ? null
                       : () async {
+                          notifier.validateAndSetOptionsError();
+                          if (!notifier.canStartGame()) return;
                           final config = notifier.buildGameConfig();
                           setState(() => _isStarting = true);
                           try {
@@ -428,12 +515,11 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
               ),
             ),
 
-            if (state.selectedCategoryIds.isEmpty &&
-                state.customWords.length < kMinCustomWords)
+            if (state.optionsError != null)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
                 child: Text(
-                  'Please select a category to start',
+                  state.optionsError!,
                   key: const Key('setup.optionsError'),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Theme.of(context).colorScheme.error,
