@@ -23,6 +23,9 @@ Scope: local delta from the repo root `AGENTS.md`.
 - Route guards are phase-aware: `/reveal`, `/discussion` and `/round-end` redirect to the route for the current `GamePhase` (`_routeForPhase`), or to setup when there are no players. `/voting` redirects to `/discussion` outside the voting phase.
 - Voting: players vote in order and cannot vote for themselves. A tie triggers a re-vote; the third tie means imposters win. The imposter word guess runs only when crew wins and `imposterCount == 1` (trimmed, case-insensitive), stored in `GameState.imposterGuess`.
 - With several imposters, catching one in the vote is a crew win. This is intentional for single-round play.
+- Discussion starts at a random player selected with injected `Random`, then cycles in entry order. Reveal order remains entry order.
+- `GameState` stores session scores by player name and `roundsPlayed`. A crew win gives each crew member 1 point. An imposter win gives each imposter 2 points. A correct single-imposter guess adjusts that imposter to 3 total points and removes the crew award.
+- Scoring occurs once when a round first ends. Scores survive same-config and same-player restarts; `restartFull()` clears the session.
 
 ## ANTI-PATTERNS
 - Do not auto-end the game at timer 0; discussion continues with `remainingSeconds == 0`.
