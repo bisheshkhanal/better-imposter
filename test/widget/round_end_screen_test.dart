@@ -131,16 +131,21 @@ class _SpyGameProvider extends GameProvider {
   _SpyGameProvider({
     required super.categoriesRepository,
     this.restartSameConfigCompleter,
+    this.restartSameConfigError,
   });
 
   int restartSameConfigCalls = 0;
   int restartSamePlayersCalls = 0;
   int restartFullCalls = 0;
   final Completer<void>? restartSameConfigCompleter;
+  final Object? restartSameConfigError;
 
   @override
   Future<void> restartSameConfig() async {
     restartSameConfigCalls++;
+    if (restartSameConfigError != null) {
+      throw restartSameConfigError!;
+    }
     if (restartSameConfigCompleter != null) {
       await restartSameConfigCompleter!.future;
     }
@@ -217,6 +222,43 @@ Widget _buildSpyTestApp({
 
 void main() {
   group('RoundEndScreen — UI rendering', () {
+    testWidgets('shows ranked scoreboard rows and round number',
+        (WidgetTester tester) async {
+      final state = _createEndedState(
+        players: const [
+          Player(
+              id: 'p0',
+              name: 'Alice',
+              isImposter: false,
+              assignedWord: WordEntry(word: 'Apple', hints: [])),
+          Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
+          Player(
+              id: 'p2',
+              name: 'Charlie',
+              isImposter: false,
+              assignedWord: WordEntry(word: 'Apple', hints: [])),
+        ],
+        secretWord: const WordEntry(word: 'Apple', hints: []),
+        winner: Winner.imposter,
+      ).copyWith(
+        roundsPlayed: 3,
+        sessionScores: <String, int>{'Alice': 1, 'Bob': 4, 'Charlie': 2},
+      );
+
+      await tester.pumpWidget(_buildTestAppWithRouter(gameState: state));
+
+      expect(find.byKey(const Key('roundEnd.scoreboard')), findsOneWidget);
+      expect(find.text('Scoreboard · Round 3'), findsOneWidget);
+      expect(find.byKey(const Key('roundEnd.score.0')), findsOneWidget);
+      expect(find.byKey(const Key('roundEnd.score.2')), findsOneWidget);
+      expect(
+          find.descendant(
+            of: find.byKey(const Key('roundEnd.score.0')),
+            matching: find.text('Bob'),
+          ),
+          findsOneWidget);
+    });
+
     testWidgets('shows crew win correctly', (WidgetTester tester) async {
       final gameState = _createEndedState(
         players: const [
@@ -656,6 +698,13 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('roundEnd.newGame')),
+        500,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.byKey(const Key('roundEnd.newGame')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('roundEnd.newGame')));
       await tester.pumpAndSettle();
 
@@ -704,7 +753,7 @@ void main() {
       expect(container.read(setupProvider).selectedCategoryIds, isEmpty);
     });
 
-    testWidgets('"New Game" resets setup to fresh defaults',
+    testWidgets('"New Game" retains remembered setup',
         (WidgetTester tester) async {
       final gameState = _createEndedState(
         players: const [
@@ -727,6 +776,13 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('roundEnd.newGame')),
+        500,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.byKey(const Key('roundEnd.newGame')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('roundEnd.newGame')));
       await tester.pumpAndSettle();
 
@@ -785,6 +841,29 @@ void main() {
       expect(spyGame.restartSamePlayersCalls, 0);
       expect(spyGame.restartFullCalls, 0);
       expect(find.text('Reveal Screen'), findsOneWidget);
+    });
+
+    testWidgets('"Same Setup" shows an error and stays on round end',
+        (WidgetTester tester) async {
+      final spyGame = _SpyGameProvider(
+        categoriesRepository: CategoriesRepository(),
+        restartSameConfigError: StateError('asset unavailable'),
+      )..state = buildSpyGameState();
+      final spySetup = _SpySetupNotifier();
+
+      await tester.pumpWidget(_buildSpyTestApp(
+        spyGame: spyGame,
+        spySetup: spySetup,
+      ));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('roundEnd.playAgainSameSetup')));
+      await tester.pumpAndSettle();
+
+      expect(spyGame.restartSameConfigCalls, 1);
+      expect(find.byType(SnackBar), findsOneWidget);
+      expect(find.byKey(const Key('roundEnd.title')), findsOneWidget);
+      expect(find.text('Reveal Screen'), findsNothing);
     });
 
     testWidgets(

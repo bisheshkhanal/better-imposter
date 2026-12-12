@@ -1,8 +1,12 @@
+import 'package:better_imposter/features/setup/data/setup_storage.dart';
 import 'package:better_imposter/features/setup/models/game_config.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Minimum number of players required to start a game.
 const int kMinPlayers = 3;
+
+/// Maximum number of players supported in a game.
+const int kMaxPlayers = 10;
 
 /// Minimum number of custom words required if using only custom words.
 const int kMinCustomWords = 5;
@@ -166,26 +170,62 @@ class SetupState {
 /// Lives in [ProviderScope] so state persists across navigation
 /// within the same app session.
 class SetupNotifier extends StateNotifier<SetupState> {
-  SetupNotifier() : super(const SetupState());
+  SetupNotifier({SetupStorage storage = const NoOpSetupStorage()})
+      : _storage = storage,
+        super(_loadInitialState(storage));
+
+  final SetupStorage _storage;
+
+  static SetupState _loadInitialState(SetupStorage storage) {
+    final SavedSetup? saved = storage.load();
+    if (saved == null) return const SetupState();
+    return SetupState(
+      playerNames: List<String>.from(saved.playerNames),
+      selectedCategoryIds: Set<String>.from(saved.selectedCategoryIds),
+      imposterCount: saved.imposterCount,
+      hintEnabled: saved.hintEnabled,
+      timerEnabled: saved.timerEnabled,
+      timerSeconds: saved.timerSeconds,
+      customWordsRaw: saved.customWordsRaw,
+    );
+  }
+
+  void _setAndSave(SetupState nextState) {
+    state = nextState;
+    _storage.save(_savedSetup()).catchError((Object _) {});
+  }
+
+  SavedSetup _savedSetup() {
+    return SavedSetup(
+      playerNames: List<String>.from(state.playerNames),
+      selectedCategoryIds: Set<String>.from(state.selectedCategoryIds),
+      imposterCount: state.imposterCount,
+      hintEnabled: state.hintEnabled,
+      timerEnabled: state.timerEnabled,
+      timerSeconds: state.timerSeconds,
+      customWordsRaw: state.customWordsRaw,
+    );
+  }
 
   /// Update the name at [index].
   void updatePlayerName(int index, String name) {
     if (index < 0 || index >= state.playerNames.length) return;
     final updated = List<String>.from(state.playerNames);
     updated[index] = name;
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       playerNames: updated,
       validationError: () => null,
-    );
+    ));
   }
 
-  /// Append a new empty player field.
+  /// Append a new empty player field, up to [kMaxPlayers].
   void addPlayer() {
+    if (state.playerNames.length >= kMaxPlayers) return;
     final updated = List<String>.from(state.playerNames)..add('');
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       playerNames: updated,
       validationError: () => null,
-    );
+    ));
   }
 
   /// Remove player at [index]. No-op if player count would drop below
@@ -199,11 +239,11 @@ class SetupNotifier extends StateNotifier<SetupState> {
     final newMax = updated.length - 1;
     final newImposterCount = state.imposterCount.clamp(1, newMax);
 
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       playerNames: updated,
       validationError: () => null,
       imposterCount: newImposterCount,
-    );
+    ));
   }
 
   // ── Category selection ──────────────────────────────────────
@@ -214,11 +254,11 @@ class SetupNotifier extends StateNotifier<SetupState> {
     if (!updated.remove(id)) {
       updated.add(id);
     }
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       selectedCategoryIds: updated,
       categoryError: () => null,
       optionsError: () => null,
-    );
+    ));
   }
 
   /// Toggle all categories on or off.
@@ -229,15 +269,17 @@ class SetupNotifier extends StateNotifier<SetupState> {
     final allIds = kAllCategories.map((CategoryMeta c) => c.id).toSet();
     if (state.selectedCategoryIds.length == allIds.length &&
         state.selectedCategoryIds.containsAll(allIds)) {
-      state = state.copyWith(
+      _setAndSave(state.copyWith(
         selectedCategoryIds: const <String>{},
         categoryError: () => null,
-      );
+        optionsError: () => null,
+      ));
     } else {
-      state = state.copyWith(
+      _setAndSave(state.copyWith(
         selectedCategoryIds: allIds,
         categoryError: () => null,
-      );
+        optionsError: () => null,
+      ));
     }
   }
 
@@ -260,59 +302,59 @@ class SetupNotifier extends StateNotifier<SetupState> {
   void setImposterCount(int count) {
     final maxImposters = state.playerNames.length - 1;
     final clamped = count.clamp(1, maxImposters);
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       imposterCount: clamped,
       optionsError: () => null,
-    );
+    ));
   }
 
   /// Toggle hints on/off.
   void toggleHints() {
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       hintEnabled: !state.hintEnabled,
       optionsError: () => null,
-    );
+    ));
   }
 
   /// Set hints enabled directly.
   void setHintEnabled(bool enabled) {
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       hintEnabled: enabled,
       optionsError: () => null,
-    );
+    ));
   }
 
   /// Toggle timer on/off.
   void toggleTimer() {
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       timerEnabled: !state.timerEnabled,
       optionsError: () => null,
-    );
+    ));
   }
 
   /// Set timer enabled directly.
   void setTimerEnabled(bool enabled) {
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       timerEnabled: enabled,
       optionsError: () => null,
-    );
+    ));
   }
 
   /// Set timer duration in seconds. Clamped to [kMinTimerSeconds, kMaxTimerSeconds].
   void setTimerSeconds(int seconds) {
     final clamped = seconds.clamp(kMinTimerSeconds, kMaxTimerSeconds);
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       timerSeconds: clamped,
       optionsError: () => null,
-    );
+    ));
   }
 
   /// Set raw custom words input. Parsing happens automatically via getter.
   void setCustomWordsRaw(String raw) {
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       customWordsRaw: raw,
       optionsError: () => null,
-    );
+    ));
   }
 
   /// Returns true when player names are non-empty and unique.
@@ -381,30 +423,32 @@ class SetupNotifier extends StateNotifier<SetupState> {
 
   /// Reset game options to defaults (keeps players and categories).
   void resetOptionsToDefaults() {
-    state = state.copyWith(
+    _setAndSave(state.copyWith(
       imposterCount: 1,
       hintEnabled: true,
       timerEnabled: false,
       timerSeconds: kDefaultTimerSeconds,
       customWordsRaw: '',
       optionsError: () => null,
-    );
+    ));
   }
 
-  /// Reset the setup state to a fresh new game.
-  ///
-  /// Clears all players, categories, custom words, and options back to the
-  /// initial defaults.
-  void resetForNewGame() {
-    state = const SetupState();
-  }
+  /// Keep the remembered setup when returning to setup for a new game.
+  void resetForNewGame() {}
 
-  /// Reset setup state while keeping the provided player names.
-  ///
-  /// Used when starting a new round with the same players but fresh setup
-  /// options and no selected categories or custom words.
+  /// Keep remembered setup while returning to the same party.
   void resetForSamePlayers(List<String> playerNames) {
-    state = SetupState(playerNames: List<String>.from(playerNames));
+    if (playerNames.length < kMinPlayers) return;
+    _setAndSave(state.copyWith(
+      playerNames: List<String>.from(playerNames),
+      validationError: () => null,
+    ));
+  }
+
+  /// Explicitly clear remembered setup and restore initial defaults.
+  void clearPlayers() {
+    state = const SetupState();
+    _storage.clear().catchError((Object _) {});
   }
 
   /// Build a GameConfig from the current state.
@@ -460,7 +504,12 @@ class SetupNotifier extends StateNotifier<SetupState> {
   }
 }
 
+/// Storage seam overridden at app startup with SharedPreferences.
+final setupStorageProvider = Provider<SetupStorage>((ref) {
+  return const NoOpSetupStorage();
+});
+
 /// Riverpod provider for setup screen state.
 final setupProvider = StateNotifierProvider<SetupNotifier, SetupState>((ref) {
-  return SetupNotifier();
+  return SetupNotifier(storage: ref.watch(setupStorageProvider));
 });

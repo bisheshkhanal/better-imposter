@@ -248,12 +248,28 @@ class _RoundEndScreenState extends ConsumerState<RoundEndScreen> {
                     ),
                   ],
                   const SizedBox(height: 16),
+                  _buildScoreboard(context, gameState),
+                  const SizedBox(height: 16),
                   ElevatedButton(
                     key: const Key('roundEnd.playAgainSameSetup'),
                     onPressed: () async {
-                      await ref.read(gameProvider.notifier).restartSameConfig();
-                      if (context.mounted) {
-                        context.go(AppRoutes.reveal);
+                      try {
+                        await ref
+                            .read(gameProvider.notifier)
+                            .restartSameConfig();
+                        if (context.mounted) {
+                          context.go(AppRoutes.reveal);
+                        }
+                      } catch (error) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Could not start the next round. Check your word sources and try again.',
+                              ),
+                            ),
+                          );
+                        }
                       }
                     },
                     child: const Padding(
@@ -299,6 +315,46 @@ class _RoundEndScreenState extends ConsumerState<RoundEndScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildScoreboard(BuildContext context, GameState gameState) {
+    final entries = gameState.sessionScores.entries.toList()
+      ..sort((MapEntry<String, int> a, MapEntry<String, int> b) {
+        final int scoreComparison = b.value.compareTo(a.value);
+        return scoreComparison != 0
+            ? scoreComparison
+            : a.key.toLowerCase().compareTo(b.key.toLowerCase());
+      });
+    return Card(
+      key: const Key('roundEnd.scoreboard'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Scoreboard · Round ${gameState.roundsPlayed}',
+              style: Theme.of(context).textTheme.titleLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            for (int index = 0; index < entries.length; index++)
+              Padding(
+                key: Key('roundEnd.score.$index'),
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    Text('${index + 1}.'),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(entries[index].key)),
+                    Text('${entries[index].value}'),
+                  ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

@@ -18,7 +18,9 @@ Scope: local delta from the repo root `AGENTS.md`.
 - Test wrappers usually pump `SetupScreen(enablePulseAnimation: false)` to avoid animation noise.
 - `SetupState.copyWith` takes callbacks for the nullable error strings (`validationError`, `categoryError`, `optionsError`). Omitting the argument means "unchanged"; clear with `() => null`, set with `() => 'msg'`.
 - `hasValidPlayers()` and `canStartGame()` are separate on purpose. Start is disabled only for invalid players; tapping Start with no categories and too few custom words sets `optionsError` via `validateAndSetOptionsError()`.
-- Reset contracts: `resetForNewGame()` restores `const SetupState()`; `resetForSamePlayers(names)` keeps only names. Quit and the round-end buttons call the matching game and setup resets together.
+- `kMaxPlayers` caps setup at 10 players. Both the UI action and provider enforce the cap.
+- `SetupStorage` loads synchronously and saves asynchronously after setup mutations. Production overrides `setupStorageProvider` with `SharedPreferencesSetupStorage`; the default no-op storage keeps tests isolated.
+- `resetForNewGame()` and `resetForSamePlayers(names)` retain the remembered party setup. Quit keeps saved names and settings. `clearPlayers()` is the explicit action that clears players, settings, and stored preferences.
 - Custom words are deduped (trimmed, case-insensitive) twice: the unique count gates `kMinCustomWords`, and `GameProvider._buildWordPool` drops custom words that duplicate category words.
 
 ## ANTI-PATTERNS

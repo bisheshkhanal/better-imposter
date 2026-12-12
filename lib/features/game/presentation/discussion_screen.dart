@@ -21,6 +21,7 @@ class DiscussionScreen extends ConsumerStatefulWidget {
 
 class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
   bool _isWordRevealed = false;
+  bool _hasAdvancedTurn = false;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +61,9 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
     final currentPlayer = gameState.players[gameState.currentTurnIndex];
     final displayName = truncateDisplayName(currentPlayer.name);
     final turnNumber = gameState.currentTurnIndex + 1;
+    final String turnLabel = !_hasAdvancedTurn
+        ? '$displayName goes first · Turn $turnNumber'
+        : 'Turn $turnNumber - $displayName';
 
     return SafeArea(
       key: const Key('discussion.title'),
@@ -69,7 +73,7 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
           children: [
             // Turn label at top
             Text(
-              'Turn $turnNumber - $displayName',
+              turnLabel,
               key: const Key('discussion.turnLabel'),
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
@@ -284,6 +288,7 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
 
   void _handleNextTurn() {
     ref.read(gameProvider.notifier).advanceTurn();
+    setState(() => _hasAdvancedTurn = true);
   }
 
   void _handleStartVoting() {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,6 +23,13 @@ class VotingScreen extends ConsumerStatefulWidget {
 class _VotingScreenState extends ConsumerState<VotingScreen> {
   String? _selectedPlayerId;
   bool _showFinalConfirmation = false;
+  Timer? _roundEndNavigationTimer;
+
+  @override
+  void dispose() {
+    _roundEndNavigationTimer?.cancel();
+    super.dispose();
+  }
 
   void _handleSubmitVote() {
     if (_selectedPlayerId == null) return;
@@ -34,7 +43,7 @@ class _VotingScreenState extends ConsumerState<VotingScreen> {
       setState(() {
         _showFinalConfirmation = true;
       });
-      Future.delayed(const Duration(seconds: 2), () {
+      _roundEndNavigationTimer = Timer(const Duration(seconds: 2), () {
         if (mounted) {
           context.go(AppRoutes.roundEnd);
         }

@@ -270,6 +270,44 @@ void main() {
       expect(find.text('Round End Screen'), findsOneWidget);
     });
 
+    testWidgets('quitting during delay does not navigate to round end',
+        (WidgetTester tester) async {
+      final gameState = _createVotingState(
+        players: const [
+          Player(
+              id: 'p0',
+              name: 'Alex',
+              isImposter: false,
+              assignedWord: WordEntry(word: 'Apple', hints: [])),
+          Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
+          Player(
+              id: 'p2',
+              name: 'Carol',
+              isImposter: false,
+              assignedWord: WordEntry(word: 'Apple', hints: [])),
+        ],
+        secretWord: const WordEntry(word: 'Apple', hints: []),
+        currentVoterIndex: 2,
+        votes: {'p0': 'p1', 'p1': 'p0'},
+      );
+
+      await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('voting.playerCard.p1')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('voting.submitVote')));
+      await tester.pump();
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('confirmQuit.quit')));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 3));
+
+      expect(find.text('Setup Screen'), findsOneWidget);
+      expect(find.text('Round End Screen'), findsNothing);
+    });
+
     testWidgets('submitting last vote starts re-vote on tie without special UI',
         (WidgetTester tester) async {
       final gameState = _createVotingState(

@@ -186,14 +186,23 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
             }),
 
             // Add player button
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                key: const Key('setup.addPlayer'),
-                icon: const Icon(Icons.person_add_outlined),
-                label: const Text('Add Player'),
-                onPressed: () => notifier.addPlayer(),
-              ),
+            Row(
+              children: [
+                TextButton.icon(
+                  key: const Key('setup.addPlayer'),
+                  icon: const Icon(Icons.person_add_outlined),
+                  label: const Text('Add Player'),
+                  onPressed: state.playerNames.length < kMaxPlayers
+                      ? () => notifier.addPlayer()
+                      : null,
+                ),
+                const Spacer(),
+                TextButton(
+                  key: const Key('setup.clearPlayers'),
+                  onPressed: notifier.clearPlayers,
+                  child: const Text('Clear Players'),
+                ),
+              ],
             ),
 
             // Validation error
@@ -500,6 +509,16 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
                                 .startGame(config);
                             if (context.mounted) {
                               context.go(AppRoutes.reveal);
+                            }
+                          } catch (error) {
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Could not start the game. Check your word sources and try again.',
+                                  ),
+                                ),
+                              );
                             }
                           } finally {
                             if (mounted) {

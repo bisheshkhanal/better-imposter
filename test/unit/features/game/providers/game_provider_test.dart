@@ -305,7 +305,28 @@ void main() {
       provider.advanceReveal();
       expect(provider.state.phase, GamePhase.discussion);
       expect(provider.state.currentPlayerIndex, 2);
-      expect(provider.state.currentTurnIndex, 0);
+      expect(provider.state.currentTurnIndex, provider.state.firstTurnIndex);
+      expect(provider.state.firstTurnIndex, inInclusiveRange(0, 2));
+    });
+
+    test('discussion starts at the injected random player', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: _FixedSequenceRandom(<int>[0, 1, 2, 2]),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+
+      expect(provider.state.firstTurnIndex, 2);
+      expect(provider.state.currentTurnIndex, 2);
     });
 
     test('advanceTurn increments and wraps back to first player', () async {
@@ -324,13 +345,13 @@ void main() {
       );
       await _reachDiscussion(provider);
 
-      expect(provider.state.currentTurnIndex, 0);
+      final int first = provider.state.currentTurnIndex;
       provider.advanceTurn();
-      expect(provider.state.currentTurnIndex, 1);
+      expect(provider.state.currentTurnIndex, (first + 1) % 3);
       provider.advanceTurn();
-      expect(provider.state.currentTurnIndex, 2);
+      expect(provider.state.currentTurnIndex, (first + 2) % 3);
       provider.advanceTurn();
-      expect(provider.state.currentTurnIndex, 0);
+      expect(provider.state.currentTurnIndex, first);
     });
   });
 
@@ -998,6 +1019,35 @@ void main() {
       expect(provider.state.imposterGuess, 'SecretWord');
     });
 
+    test('ignores a second guess after the first attempt', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['SecretWord'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      final crewmate = provider.state.players.firstWhere((p) => !p.isImposter);
+      provider.submitVote(imposter.id);
+      provider.submitVote(imposter.id);
+      provider.submitVote(crewmate.id);
+
+      provider.imposterGuess('WrongWord');
+      provider.imposterGuess('SecretWord');
+
+      expect(provider.state.imposterGuess, 'WrongWord');
+      expect(provider.state.winner, Winner.crew);
+    });
+
     test('incorrect guess preserves crew win', () async {
       final CategoriesRepository repository = _buildRepository(
         wordsByCategory: <String, List<String>>{
@@ -1185,6 +1235,104 @@ void main() {
       provider.imposterGuess('   ');
       expect(provider.state.winner, Winner.crew);
       expect(provider.state.imposterGuess, isNull);
+    });
+  });
+
+  group('GameProvider session scoring', () {
+    late CategoriesRepository repository;
+    late GameProvider provider;
+
+    setUp(() {
+      repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['SecretWord'],
+        },
+      );
+      provider =
+          GameProvider(categoriesRepository: repository, random: Random(9));
+    });
+
+    Future<void> finishWithWinner(Winner winner) async {
+      await provider.startGame(
+        _config(playerNames: <String>['Alice', 'Bob', 'Charlie']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      final crewmate = provider.state.players.firstWhere((p) => !p.isImposter);
+      final target = winner == Winner.crew ? imposter : crewmate;
+      provider.submitVote(target.id);
+      provider.submitVote(target.id);
+      provider.submitVote(target.id);
+    }
+
+    test('crew win awards each crew member one point once', () async {
+      await finishWithWinner(Winner.crew);
+
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      final crew = provider.state.players.where((p) => !p.isImposter);
+      expect(provider.state.sessionScores[imposter.name] ?? 0, 0);
+      expect(
+        crew.map((p) => provider.state.sessionScores[p.name]),
+        everyElement(1),
+      );
+      expect(provider.state.roundsPlayed, 1);
+
+      final scoresBefore = Map<String, int>.from(provider.state.sessionScores);
+      provider.submitVote(provider.state.players.first.id);
+      expect(provider.state.sessionScores, scoresBefore);
+      expect(provider.state.roundsPlayed, 1);
+    });
+
+    test('imposter win awards two points to each imposter', () async {
+      await finishWithWinner(Winner.imposter);
+
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      expect(provider.state.sessionScores[imposter.name], 2);
+      expect(provider.state.roundsPlayed, 1);
+    });
+
+    test('correct guess adjusts crew award to three total for imposter',
+        () async {
+      await finishWithWinner(Winner.crew);
+      provider.imposterGuess('SecretWord');
+
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      final crew = provider.state.players.where((p) => !p.isImposter);
+      expect(provider.state.sessionScores[imposter.name], 3);
+      expect(
+        crew.map((p) => provider.state.sessionScores[p.name]),
+        everyElement(0),
+      );
+      expect(provider.state.roundsPlayed, 1);
+    });
+
+    test('scores persist through restartSameConfig and restartSamePlayers',
+        () async {
+      await finishWithWinner(Winner.imposter);
+      final scores = Map<String, int>.from(provider.state.sessionScores);
+
+      await provider.restartSameConfig();
+      expect(provider.state.sessionScores, scores);
+      expect(provider.state.roundsPlayed, 1);
+
+      provider.restartSamePlayers();
+      expect(provider.state.sessionScores, scores);
+      expect(provider.state.roundsPlayed, 1);
+    });
+
+    test('restartFull clears scores and a changed party drops departed names',
+        () async {
+      await finishWithWinner(Winner.imposter);
+      await provider.startGame(
+        _config(playerNames: <String>['Alice', 'Drew', 'Eve']),
+      );
+      expect(provider.state.sessionScores.keys,
+          everyElement(isIn(<String>['Alice'])));
+
+      provider.restartFull();
+      expect(provider.state.sessionScores, isEmpty);
+      expect(provider.state.roundsPlayed, 0);
     });
   });
 
