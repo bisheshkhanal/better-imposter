@@ -106,9 +106,11 @@ class GameProvider extends StateNotifier<GameState> {
       return;
     }
 
+    final int firstTurnIndex = _random.nextInt(state.players.length);
     state = state.copyWith(
       phase: GamePhase.discussion,
-      currentTurnIndex: 0,
+      currentTurnIndex: firstTurnIndex,
+      firstTurnIndex: firstTurnIndex,
     );
     _startDiscussionTimerIfNeeded();
   }

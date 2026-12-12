@@ -305,7 +305,28 @@ void main() {
       provider.advanceReveal();
       expect(provider.state.phase, GamePhase.discussion);
       expect(provider.state.currentPlayerIndex, 2);
-      expect(provider.state.currentTurnIndex, 0);
+      expect(provider.state.currentTurnIndex, provider.state.firstTurnIndex);
+      expect(provider.state.firstTurnIndex, inInclusiveRange(0, 2));
+    });
+
+    test('discussion starts at the injected random player', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['Alpha', 'Beta'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: _FixedSequenceRandom(<int>[0, 1, 2, 2]),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+
+      expect(provider.state.firstTurnIndex, 2);
+      expect(provider.state.currentTurnIndex, 2);
     });
 
     test('advanceTurn increments and wraps back to first player', () async {
@@ -324,13 +345,13 @@ void main() {
       );
       await _reachDiscussion(provider);
 
-      expect(provider.state.currentTurnIndex, 0);
+      final int first = provider.state.currentTurnIndex;
       provider.advanceTurn();
-      expect(provider.state.currentTurnIndex, 1);
+      expect(provider.state.currentTurnIndex, (first + 1) % 3);
       provider.advanceTurn();
-      expect(provider.state.currentTurnIndex, 2);
+      expect(provider.state.currentTurnIndex, (first + 2) % 3);
       provider.advanceTurn();
-      expect(provider.state.currentTurnIndex, 0);
+      expect(provider.state.currentTurnIndex, first);
     });
   });
 

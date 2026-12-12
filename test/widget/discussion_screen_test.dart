@@ -171,6 +171,7 @@ void main() {
       expect(find.byKey(const Key('discussion.turnLabel')), findsOneWidget);
       expect(find.textContaining('Turn 1'), findsOneWidget);
       expect(find.textContaining('Alex'), findsOneWidget);
+      expect(find.textContaining('goes first'), findsOneWidget);
     });
 
     testWidgets('shows turn 3 with third player name',

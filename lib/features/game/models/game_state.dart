@@ -14,6 +14,7 @@ class GameState {
     required this.currentPlayerIndex,
     required this.phase,
     required this.currentTurnIndex,
+    this.firstTurnIndex = 0,
     required this.remainingSeconds,
     this.isTimerPaused = false,
     this.votes = const <String, String>{},
@@ -52,6 +53,7 @@ class GameState {
   final int currentPlayerIndex;
   final GamePhase phase;
   final int currentTurnIndex;
+  final int firstTurnIndex;
   final int remainingSeconds;
   final bool isTimerPaused;
   final Map<String, String> votes;
@@ -70,6 +72,7 @@ class GameState {
     int? currentPlayerIndex,
     GamePhase? phase,
     int? currentTurnIndex,
+    int? firstTurnIndex,
     int? remainingSeconds,
     bool? isTimerPaused,
     Map<String, String>? votes,
@@ -91,6 +94,7 @@ class GameState {
       currentPlayerIndex: currentPlayerIndex ?? this.currentPlayerIndex,
       phase: phase ?? this.phase,
       currentTurnIndex: currentTurnIndex ?? this.currentTurnIndex,
+      firstTurnIndex: firstTurnIndex ?? this.firstTurnIndex,
       remainingSeconds: remainingSeconds ?? this.remainingSeconds,
       isTimerPaused: isTimerPaused ?? this.isTimerPaused,
       votes: votes ?? this.votes,
