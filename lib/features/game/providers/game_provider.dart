@@ -235,6 +235,8 @@ class GameProvider extends StateNotifier<GameState> {
   /// Only valid in single-imposter games when the crew has already won.
   /// If the guess matches (case-insensitive, trimmed), the imposter steals the win.
   void imposterGuess(String guess) {
+    if (state.imposterGuess != null) return;
+
     // Guard: only allow when crew has won
     if (state.winner != Winner.crew) {
       return;
@@ -337,8 +339,7 @@ class GameProvider extends StateNotifier<GameState> {
       pool.addAll(category.words);
     }
 
-    final Set<String> categoryWordKeys =
-        pool.map(_normalizeWord).toSet();
+    final Set<String> categoryWordKeys = pool.map(_normalizeWord).toSet();
     final Set<String> seenCustomKeys = <String>{};
 
     for (final String customWord in config.customWords) {

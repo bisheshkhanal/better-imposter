@@ -131,16 +131,21 @@ class _SpyGameProvider extends GameProvider {
   _SpyGameProvider({
     required super.categoriesRepository,
     this.restartSameConfigCompleter,
+    this.restartSameConfigError,
   });
 
   int restartSameConfigCalls = 0;
   int restartSamePlayersCalls = 0;
   int restartFullCalls = 0;
   final Completer<void>? restartSameConfigCompleter;
+  final Object? restartSameConfigError;
 
   @override
   Future<void> restartSameConfig() async {
     restartSameConfigCalls++;
+    if (restartSameConfigError != null) {
+      throw restartSameConfigError!;
+    }
     if (restartSameConfigCompleter != null) {
       await restartSameConfigCompleter!.future;
     }
@@ -472,7 +477,8 @@ void main() {
       expect(find.byKey(const Key('imposterGuess.title')), findsNothing);
     });
 
-    testWidgets('submitting correct guess updates state and shows correct result',
+    testWidgets(
+        'submitting correct guess updates state and shows correct result',
         (WidgetTester tester) async {
       final gameState = _createEndedState(
         players: const [
@@ -499,7 +505,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Enter correct guess
-      await tester.enterText(find.byKey(const Key('imposterGuess.input')), 'apple');
+      await tester.enterText(
+          find.byKey(const Key('imposterGuess.input')), 'apple');
       await tester.tap(find.byKey(const Key('imposterGuess.submit')));
       await tester.pumpAndSettle();
 
@@ -517,7 +524,8 @@ void main() {
       expect(find.text('apple (Correct)'), findsOneWidget);
     });
 
-    testWidgets('submitting incorrect guess updates state and shows incorrect result',
+    testWidgets(
+        'submitting incorrect guess updates state and shows incorrect result',
         (WidgetTester tester) async {
       final gameState = _createEndedState(
         players: const [
@@ -544,7 +552,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Enter incorrect guess
-      await tester.enterText(find.byKey(const Key('imposterGuess.input')), 'banana');
+      await tester.enterText(
+          find.byKey(const Key('imposterGuess.input')), 'banana');
       await tester.tap(find.byKey(const Key('imposterGuess.submit')));
       await tester.pumpAndSettle();
 
@@ -588,7 +597,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Enter empty guess
-      await tester.enterText(find.byKey(const Key('imposterGuess.input')), '   ');
+      await tester.enterText(
+          find.byKey(const Key('imposterGuess.input')), '   ');
       await tester.tap(find.byKey(const Key('imposterGuess.submit')));
       await tester.pumpAndSettle();
 
@@ -702,7 +712,8 @@ void main() {
 
   // ── Pass 1: round-end restart-reset ───────────────────────────
   group('Pass 1: round-end restart-reset', () {
-    testWidgets('"New Categories" resets setup with same players, empty categories',
+    testWidgets(
+        '"New Categories" resets setup with same players, empty categories',
         (WidgetTester tester) async {
       final gameState = _createEndedState(
         players: const [
@@ -830,6 +841,29 @@ void main() {
       expect(spyGame.restartSamePlayersCalls, 0);
       expect(spyGame.restartFullCalls, 0);
       expect(find.text('Reveal Screen'), findsOneWidget);
+    });
+
+    testWidgets('"Same Setup" shows an error and stays on round end',
+        (WidgetTester tester) async {
+      final spyGame = _SpyGameProvider(
+        categoriesRepository: CategoriesRepository(),
+        restartSameConfigError: StateError('asset unavailable'),
+      )..state = buildSpyGameState();
+      final spySetup = _SpySetupNotifier();
+
+      await tester.pumpWidget(_buildSpyTestApp(
+        spyGame: spyGame,
+        spySetup: spySetup,
+      ));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('roundEnd.playAgainSameSetup')));
+      await tester.pumpAndSettle();
+
+      expect(spyGame.restartSameConfigCalls, 1);
+      expect(find.byType(SnackBar), findsOneWidget);
+      expect(find.byKey(const Key('roundEnd.title')), findsOneWidget);
+      expect(find.text('Reveal Screen'), findsNothing);
     });
 
     testWidgets(

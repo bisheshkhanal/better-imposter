@@ -251,9 +251,23 @@ class _RoundEndScreenState extends ConsumerState<RoundEndScreen> {
                   ElevatedButton(
                     key: const Key('roundEnd.playAgainSameSetup'),
                     onPressed: () async {
-                      await ref.read(gameProvider.notifier).restartSameConfig();
-                      if (context.mounted) {
-                        context.go(AppRoutes.reveal);
+                      try {
+                        await ref
+                            .read(gameProvider.notifier)
+                            .restartSameConfig();
+                        if (context.mounted) {
+                          context.go(AppRoutes.reveal);
+                        }
+                      } catch (error) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Could not start the next round. Check your word sources and try again.',
+                              ),
+                            ),
+                          );
+                        }
                       }
                     },
                     child: const Padding(

@@ -1,6 +1,11 @@
+import 'dart:convert';
+
 import 'package:better_imposter/core/router/app_router.dart';
 import 'package:better_imposter/core/router/app_routes.dart';
 import 'package:better_imposter/core/theme/app_theme.dart';
+import 'package:better_imposter/features/categories/data/categories_repository.dart';
+import 'package:better_imposter/features/game/models/game_state.dart';
+import 'package:better_imposter/features/game/providers/game_provider.dart';
 import 'package:better_imposter/features/setup/presentation/setup_screen.dart';
 import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 import 'package:flutter/material.dart';
@@ -79,6 +84,35 @@ void main() {
           find.byKey(const Key('setup.playerNameField.3')),
           findsOneWidget,
         );
+      });
+
+      testWidgets('add player is disabled at ten players',
+          (WidgetTester tester) async {
+        final container = ProviderContainer();
+        addTearDown(container.dispose);
+        for (int index = 3; index < kMaxPlayers; index++) {
+          container.read(setupProvider.notifier).addPlayer();
+        }
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: MaterialApp(
+              theme: AppTheme.dark,
+              home: const SetupScreen(enablePulseAnimation: false),
+            ),
+          ),
+        );
+
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('setup.addPlayer')),
+          500,
+          scrollable: find.byType(Scrollable).first,
+        );
+        final addButton = tester.widget<ButtonStyleButton>(
+          find.byKey(const Key('setup.addPlayer')),
+        );
+        expect(addButton.onPressed, isNull);
       });
 
       testWidgets('adding multiple players creates sequential fields',
@@ -1375,6 +1409,48 @@ void main() {
 
   // ── Start Game validation ────────────────────────────────────────
   group('SetupScreen — start game validation', () {
+    testWidgets('shows an error and stays on setup when loading words fails',
+        (WidgetTester tester) async {
+      final throwingRepository = CategoriesRepository(
+        categoryIds: const <String>['animals'],
+        assetLoader: (String path) async {
+          throw StateError('asset unavailable');
+        },
+      );
+      final container = ProviderContainer(
+        overrides: <Override>[
+          gameProvider.overrideWith(
+            (ref) => GameProvider(categoriesRepository: throwingRepository),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      final notifier = container.read(setupProvider.notifier);
+      notifier.updatePlayerName(0, 'Alice');
+      notifier.updatePlayerName(1, 'Bob');
+      notifier.updatePlayerName(2, 'Charlie');
+      notifier.toggleCategory('animals');
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: AppTheme.dark,
+            home: const SetupScreen(enablePulseAnimation: false),
+          ),
+        ),
+      );
+      final startButton = find.byKey(const Key('setup.startGame'));
+      await tester.scrollUntilVisible(startButton, 500,
+          scrollable: find.byType(Scrollable).first);
+      await tester.tap(startButton);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SnackBar), findsOneWidget);
+      expect(find.byKey(const Key('setup.startGame')), findsOneWidget);
+      expect(container.read(gameProvider).phase, GamePhase.ended);
+    });
+
     testWidgets('start blocked with 0 categories and 0 custom words',
         (WidgetTester tester) async {
       final container = ProviderContainer();
@@ -1721,8 +1797,7 @@ void main() {
       await selectDropdownItem(tester, 'Custom...');
 
       // Custom input should now be visible
-      expect(
-          find.byKey(const Key('options.timerCustomInput')), findsOneWidget);
+      expect(find.byKey(const Key('options.timerCustomInput')), findsOneWidget);
     });
 
     testWidgets('entering 90 updates state.timerSeconds to 90',
@@ -1789,8 +1864,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Error should be visible
-      expect(
-          find.byKey(const Key('options.timerCustomError')), findsOneWidget);
+      expect(find.byKey(const Key('options.timerCustomError')), findsOneWidget);
 
       // State should NOT have changed
       expect(container.read(setupProvider).timerSeconds, secondsBefore);
@@ -1825,8 +1899,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(
-          find.byKey(const Key('options.timerCustomError')), findsOneWidget);
+      expect(find.byKey(const Key('options.timerCustomError')), findsOneWidget);
     });
 
     testWidgets('re-selecting a preset hides the custom input',
@@ -1852,15 +1925,13 @@ void main() {
       await selectDropdownItem(tester, 'Custom...');
 
       // Custom input is visible
-      expect(
-          find.byKey(const Key('options.timerCustomInput')), findsOneWidget);
+      expect(find.byKey(const Key('options.timerCustomInput')), findsOneWidget);
 
       // Open dropdown and select a preset ("1 min" = 60)
       await selectDropdownItem(tester, '1 min');
 
       // Custom input should be hidden
-      expect(
-          find.byKey(const Key('options.timerCustomInput')), findsNothing);
+      expect(find.byKey(const Key('options.timerCustomInput')), findsNothing);
 
       // State should reflect the preset
       expect(container.read(setupProvider).timerSeconds, 60);
@@ -1910,8 +1981,7 @@ void main() {
       expect(find.byKey(const Key('howto.body')), findsOneWidget);
     });
 
-    testWidgets(
-        'navigating to settings and back preserves setup state',
+    testWidgets('navigating to settings and back preserves setup state',
         (WidgetTester tester) async {
       final container = ProviderContainer();
       addTearDown(container.dispose);

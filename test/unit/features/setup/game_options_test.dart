@@ -48,6 +48,16 @@ void main() {
         expect(notifier.state.imposterCount, 1);
       });
 
+      test('addPlayer stops at the maximum player count', () {
+        for (int index = notifier.state.playerNames.length;
+            index < kMaxPlayers + 3;
+            index++) {
+          notifier.addPlayer();
+        }
+
+        expect(notifier.state.playerNames, hasLength(kMaxPlayers));
+      });
+
       test('setImposterCount cannot exceed playerCount - 1', () {
         // Default 3 players, max 2 imposters
         notifier.setImposterCount(5);
@@ -177,6 +187,20 @@ void main() {
       });
     });
 
+    group('category options errors', () {
+      test('toggleAllCategories clears optionsError', () {
+        notifier.updatePlayerName(0, 'Alice');
+        notifier.updatePlayerName(1, 'Bob');
+        notifier.updatePlayerName(2, 'Charlie');
+        notifier.validateAndSetOptionsError();
+        expect(notifier.state.optionsError, isNotNull);
+
+        notifier.toggleAllCategories();
+
+        expect(notifier.state.optionsError, isNull);
+      });
+    });
+
     // ── Start validation ───────────────────────────────────────
     group('canStartGame', () {
       test('returns false with empty player names', () {
@@ -249,8 +273,7 @@ void main() {
         notifier.updatePlayerName(0, 'Alice');
         notifier.updatePlayerName(1, 'Bob');
         notifier.updatePlayerName(2, 'Charlie');
-        notifier.setCustomWordsRaw(
-            'apple, banana, cherry, date, elderberry');
+        notifier.setCustomWordsRaw('apple, banana, cherry, date, elderberry');
         expect(notifier.canStartGame(), isTrue);
       });
     });

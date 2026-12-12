@@ -192,7 +192,9 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
                 key: const Key('setup.addPlayer'),
                 icon: const Icon(Icons.person_add_outlined),
                 label: const Text('Add Player'),
-                onPressed: () => notifier.addPlayer(),
+                onPressed: state.playerNames.length < kMaxPlayers
+                    ? () => notifier.addPlayer()
+                    : null,
               ),
             ),
 
@@ -500,6 +502,16 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
                                 .startGame(config);
                             if (context.mounted) {
                               context.go(AppRoutes.reveal);
+                            }
+                          } catch (error) {
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Could not start the game. Check your word sources and try again.',
+                                  ),
+                                ),
+                              );
                             }
                           } finally {
                             if (mounted) {

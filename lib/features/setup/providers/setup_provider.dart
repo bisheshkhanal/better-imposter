@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// Minimum number of players required to start a game.
 const int kMinPlayers = 3;
 
+/// Maximum number of players supported in a game.
+const int kMaxPlayers = 10;
+
 /// Minimum number of custom words required if using only custom words.
 const int kMinCustomWords = 5;
 
@@ -179,8 +182,9 @@ class SetupNotifier extends StateNotifier<SetupState> {
     );
   }
 
-  /// Append a new empty player field.
+  /// Append a new empty player field, up to [kMaxPlayers].
   void addPlayer() {
+    if (state.playerNames.length >= kMaxPlayers) return;
     final updated = List<String>.from(state.playerNames)..add('');
     state = state.copyWith(
       playerNames: updated,
@@ -232,11 +236,13 @@ class SetupNotifier extends StateNotifier<SetupState> {
       state = state.copyWith(
         selectedCategoryIds: const <String>{},
         categoryError: () => null,
+        optionsError: () => null,
       );
     } else {
       state = state.copyWith(
         selectedCategoryIds: allIds,
         categoryError: () => null,
+        optionsError: () => null,
       );
     }
   }

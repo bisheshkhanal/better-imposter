@@ -998,6 +998,35 @@ void main() {
       expect(provider.state.imposterGuess, 'SecretWord');
     });
 
+    test('ignores a second guess after the first attempt', () async {
+      final CategoriesRepository repository = _buildRepository(
+        wordsByCategory: <String, List<String>>{
+          'alpha': <String>['SecretWord'],
+        },
+      );
+      final GameProvider provider = GameProvider(
+        categoriesRepository: repository,
+        random: Random(9),
+      );
+
+      await provider.startGame(
+        _config(playerNames: <String>['A', 'B', 'C']),
+      );
+      await _reachDiscussion(provider);
+      provider.startVoting();
+      final imposter = provider.state.players.firstWhere((p) => p.isImposter);
+      final crewmate = provider.state.players.firstWhere((p) => !p.isImposter);
+      provider.submitVote(imposter.id);
+      provider.submitVote(imposter.id);
+      provider.submitVote(crewmate.id);
+
+      provider.imposterGuess('WrongWord');
+      provider.imposterGuess('SecretWord');
+
+      expect(provider.state.imposterGuess, 'WrongWord');
+      expect(provider.state.winner, Winner.crew);
+    });
+
     test('incorrect guess preserves crew win', () async {
       final CategoriesRepository repository = _buildRepository(
         wordsByCategory: <String, List<String>>{
