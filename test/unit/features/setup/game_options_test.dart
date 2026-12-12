@@ -318,7 +318,7 @@ void main() {
 
     // ── Full resets ────────────────────────────────────────────
     group('reset methods', () {
-      test('resetForNewGame restores the full initial setup state', () {
+      test('resetForNewGame retains the remembered party setup', () {
         notifier.updatePlayerName(0, 'Alice');
         notifier.updatePlayerName(1, 'Bob');
         notifier.updatePlayerName(2, 'Charlie');
@@ -331,19 +331,16 @@ void main() {
 
         notifier.resetForNewGame();
 
-        expect(notifier.state.playerNames, ['', '', '']);
-        expect(notifier.state.validationError, isNull);
-        expect(notifier.state.selectedCategoryIds, isEmpty);
-        expect(notifier.state.categoryError, isNull);
-        expect(notifier.state.imposterCount, 1);
-        expect(notifier.state.hintEnabled, isTrue);
-        expect(notifier.state.timerEnabled, isFalse);
-        expect(notifier.state.timerSeconds, 120);
-        expect(notifier.state.customWordsRaw, '');
-        expect(notifier.state.optionsError, isNull);
+        expect(notifier.state.playerNames, ['Alice', 'Bob', 'Charlie']);
+        expect(notifier.state.selectedCategoryIds, <String>{'animals'});
+        expect(notifier.state.imposterCount, 2);
+        expect(notifier.state.hintEnabled, isFalse);
+        expect(notifier.state.timerEnabled, isTrue);
+        expect(notifier.state.timerSeconds, 300);
+        expect(notifier.state.customWordsRaw, 'apple, banana');
       });
 
-      test('resetForSamePlayers keeps player names and resets options', () {
+      test('resetForSamePlayers keeps the remembered setup', () {
         final playerNames = ['Alice', 'Bob', 'Charlie'];
 
         notifier.updatePlayerName(0, 'Old 1');
@@ -362,13 +359,27 @@ void main() {
         expect(identical(notifier.state.playerNames, playerNames), isFalse);
         playerNames[0] = 'Changed';
         expect(notifier.state.playerNames, ['Alice', 'Bob', 'Charlie']);
-        expect(notifier.state.selectedCategoryIds, isEmpty);
-        expect(notifier.state.imposterCount, 1);
-        expect(notifier.state.hintEnabled, isTrue);
-        expect(notifier.state.timerEnabled, isFalse);
-        expect(notifier.state.timerSeconds, 120);
-        expect(notifier.state.customWordsRaw, '');
+        expect(notifier.state.selectedCategoryIds, <String>{'animals'});
+        expect(notifier.state.imposterCount, 2);
+        expect(notifier.state.hintEnabled, isFalse);
+        expect(notifier.state.timerEnabled, isTrue);
+        expect(notifier.state.timerSeconds, 300);
+        expect(notifier.state.customWordsRaw, 'apple, banana');
       });
+    });
+
+    test('clearPlayers restores the full initial setup state', () {
+      notifier.updatePlayerName(0, 'Alice');
+      notifier.toggleCategory('animals');
+      notifier.setImposterCount(2);
+      notifier.setHintEnabled(false);
+
+      notifier.clearPlayers();
+
+      expect(notifier.state.playerNames, <String>['', '', '']);
+      expect(notifier.state.selectedCategoryIds, isEmpty);
+      expect(notifier.state.imposterCount, 1);
+      expect(notifier.state.hintEnabled, isTrue);
     });
 
     // ── Get config for game start ──────────────────────────────

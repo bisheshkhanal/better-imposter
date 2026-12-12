@@ -186,16 +186,23 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
             }),
 
             // Add player button
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                key: const Key('setup.addPlayer'),
-                icon: const Icon(Icons.person_add_outlined),
-                label: const Text('Add Player'),
-                onPressed: state.playerNames.length < kMaxPlayers
-                    ? () => notifier.addPlayer()
-                    : null,
-              ),
+            Row(
+              children: [
+                TextButton.icon(
+                  key: const Key('setup.addPlayer'),
+                  icon: const Icon(Icons.person_add_outlined),
+                  label: const Text('Add Player'),
+                  onPressed: state.playerNames.length < kMaxPlayers
+                      ? () => notifier.addPlayer()
+                      : null,
+                ),
+                const Spacer(),
+                TextButton(
+                  key: const Key('setup.clearPlayers'),
+                  onPressed: notifier.clearPlayers,
+                  child: const Text('Clear Players'),
+                ),
+              ],
             ),
 
             // Validation error
