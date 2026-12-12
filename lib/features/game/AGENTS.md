@@ -19,6 +19,10 @@ Scope: local delta from the repo root `AGENTS.md`.
 - Seen-word reuse is session-aware via `_seenWords`; preserve that behavior when changing selection logic.
 - Gameplay screens use `ConfirmQuitScope` instead of bespoke back handling.
 - Timer starts only when reveal transitions into discussion.
+- `gameProvider` must stay non-autoDispose: `startGame()` is async and the setup screen holds it via `ref.read`. `_isDisposed` and `_isStarting` guard the dispose race and double starts.
+- Route guards are phase-aware: `/reveal`, `/discussion` and `/round-end` redirect to the route for the current `GamePhase` (`_routeForPhase`), or to setup when there are no players. `/voting` redirects to `/discussion` outside the voting phase.
+- Voting: players vote in order and cannot vote for themselves. A tie triggers a re-vote; the third tie means imposters win. The imposter word guess runs only when crew wins and `imposterCount == 1` (trimmed, case-insensitive), stored in `GameState.imposterGuess`.
+- With several imposters, catching one in the vote is a crew win. This is intentional for single-round play.
 
 ## ANTI-PATTERNS
 - Do not auto-end the game at timer 0; discussion continues with `remainingSeconds == 0`.

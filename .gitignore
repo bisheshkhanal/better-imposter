@@ -1,29 +1,22 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
+# OS and editors
 .DS_Store
-.atom/
-.buildlog/
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.swp
 .history
-.svn/
-migrate_working_dir/
-
-# IntelliJ related
+.idea/
 *.iml
 *.ipr
 *.iws
-.idea/
+.vscode/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+# Logs and scratch output
+*.log
+coverage/
 
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
+# Flutter / Dart
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
@@ -31,41 +24,32 @@ migrate_working_dir/
 .pub/
 /build/
 .metadata
-
-# Symbolication related
+**/doc/api/
+**/ios/Flutter/.last_build_id
 app.*.symbols
-
-# Obfuscation related
 app.*.map.json
+migrate_working_dir/
 
-# Android Studio will place build artifacts here
+# Android build output and signing secrets
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/key.properties
+*.jks
+*.keystore
 
-# Vercel
-.vercel/
-
-# AI development tools (local context only)
-.sisyphus/
-.claude/
-
-# AI development artifacts (not part of the app)
-generate-prd.md
-betterimposter.txt
-*-qa.png
-web-build-*.png
-
-# Linux desktop (not a deployment target)
+# Platforms that are not deployment targets
 /linux/
 
-# OS generated files
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
+# Deploy
+.vercel/
 
-# Dev context (synced via dev-context repo)
+# AI tooling state (never part of the app)
+.sisyphus/
+.claude/
+.opencode/
+.omc/
+
+# Dev context, synced via the private dev-context repo
 PRD.md
 SETUP.md
-.vscode/

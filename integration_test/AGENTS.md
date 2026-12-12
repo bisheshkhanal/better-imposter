@@ -11,11 +11,12 @@ Scope: local delta from the repo root `AGENTS.md`.
 - `lib/core/router/app_router.dart` and `lib/features/game/providers/game_provider.dart` — the two stateful boundaries this suite works around.
 
 ## CONVENTIONS
-- Reset `appRouter` to `AppRoutes.setup` before each full-flow test.
+- Reset the singleton `appRouter` to `AppRoutes.setup` before each full-flow test.
+- ChromeDriver must match the installed Chrome version exactly. Revert any `pubspec.lock` churn after `flutter drive`.
 - Reuse the existing helper style: `pumpApp`, `enterPlayerNames`, `selectFirstCategory`, `tapStartGame`, `revealAndAdvance`.
 - Prefer existing widget keys for navigation and assertions; the suite is intentionally key-driven.
 
 ## ANTI-PATTERNS
-- Do not remove the router reset without replacing the underlying state-leak prevention.
+- Do not remove the router reset; the singleton otherwise leaks navigation state between tests.
 - Do not let tests depend on previous navigation state.
 - Do not switch these flows to text-based lookup when stable keys already exist.

@@ -16,6 +16,10 @@ Scope: local delta from the repo root `AGENTS.md`.
 - `canStartGame()` is the quick gate; `buildGameConfig()` is the final contract.
 - Long names are stored in full but truncated for display with `truncateDisplayName(...)`.
 - Test wrappers usually pump `SetupScreen(enablePulseAnimation: false)` to avoid animation noise.
+- `SetupState.copyWith` takes callbacks for the nullable error strings (`validationError`, `categoryError`, `optionsError`). Omitting the argument means "unchanged"; clear with `() => null`, set with `() => 'msg'`.
+- `hasValidPlayers()` and `canStartGame()` are separate on purpose. Start is disabled only for invalid players; tapping Start with no categories and too few custom words sets `optionsError` via `validateAndSetOptionsError()`.
+- Reset contracts: `resetForNewGame()` restores `const SetupState()`; `resetForSamePlayers(names)` keeps only names. Quit and the round-end buttons call the matching game and setup resets together.
+- Custom words are deduped (trimmed, case-insensitive) twice: the unique count gates `kMinCustomWords`, and `GameProvider._buildWordPool` drops custom words that duplicate category words.
 
 ## ANTI-PATTERNS
 - Do not drop `kMinPlayers`, `kMinCustomWords`, or timer clamp rules.
