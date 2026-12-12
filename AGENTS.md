@@ -56,7 +56,7 @@ Read the nearest child file when working in these areas:
 | `CategoriesRepository` | class | `lib/features/categories/data/categories_repository.dart` | JSON asset loading, schema validation, random word selection |
 | `GameState` | immutable class | `lib/features/game/models/game_state.dart` | `copyWith`-only mutations; phases: reveal→discussion→voting→ended |
 | `GameConfig` | immutable class | `lib/features/setup/models/game_config.dart` | Setup output contract consumed by game layer |
-| `Category` / `WordEntry` | immutable classes | `lib/features/categories/models/` | JSON schema contracts (exactly 3 hints per word) |
+| `Category` / `WordEntry` | immutable classes | `lib/features/categories/models/` | JSON schema contracts (one single-word hint per word) |
 | `Player` | immutable class | `lib/features/game/models/player.dart` | Per-player state: id, name, imposter flag, assigned word |
 | `AppRoutes` | static constants | `lib/core/router/app_routes.dart` | Canonical route paths (`/`, `/reveal`, `/discussion`, `/voting`, `/round-end`, `/settings`, `/how-to-play`) |
 | `appRouter` | `GoRouter` singleton | `lib/core/router/app_router.dart` | Global router; initial location `/`; voting route has Riverpod redirect guard |
@@ -70,14 +70,14 @@ Read the nearest child file when working in these areas:
 - `SetupNotifier` builds `GameConfig`; `GameProvider` owns phase transitions, timer behavior, imposter assignment, and seen-word reuse.
 - Route strings live in `AppRoutes`; route construction lives in `buildAppRoutes(...)`.
 - Tests prefer stable `Key(...)` selectors over text-only assertions.
-- Data rules are enforced by tests: 25 category files, `>=30` words each, exactly 3 hints per word, no duplicate words across the full dataset.
+- Data rules are enforced by tests: 25 category files, `>=30` words each, one non-empty single-word hint per word, no duplicate words across the full dataset.
 - `PRD.md` carries many non-obvious product rules; it is more specific than the generic `README.md`.
 
 ## ANTI-PATTERNS (THIS PROJECT)
 - Do not hardcode route strings; use `AppRoutes`.
 - Do not mutate `GameState`; update via provider actions and `copyWith`.
 - Do not auto-end the game when the timer reaches 0.
-- Do not change the asset schema shape (`id`, `displayName`, `words[]`, exactly 3 hints).
+- Do not change the asset schema shape (`id`, `displayName`, `words[]`, one `hint` string).
 - Do not add child `AGENTS.md` files that merely repeat root content; child files should be delta-only.
 
 ## UNIQUE STYLES

@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "Football",
-      "hints": [
-        "position-specific roles shape team chemistry",
-        "coaching adjustments are often subtle but decisive",
-        "strategy changes with score and clock pressure"
-      ]
+      "hint": "huddle"
     },
     {
       "word": "Basketball",
-      "hints": [
-        "rule nuances influence officiating decisions",
-        "weather or surface conditions change execution",
-        "match tempo can hide underlying discipline"
-      ]
+      "hint": "dribble"
     },
     {
       "word": "Cricket",
-      "hints": [
-        "position-specific roles shape team chemistry",
-        "footwork and spacing are recurring fundamentals",
-        "strategy changes with score and clock pressure"
-      ]
+      "hint": "wicket"
     },
     {
       "word": "Tennis",
-      "hints": [
-        "coaching adjustments are often subtle but decisive",
-        "film study reveals exploitable patterns",
-        "position-specific roles shape team chemistry"
-      ]
+      "hint": "topspin"
     },
     {
       "word": "Baseball",
-      "hints": [
-        "match tempo can hide underlying discipline",
-        "crowd energy can shift confidence levels",
-        "footwork and spacing are recurring fundamentals"
-      ]
+      "hint": "dugout"
     },
     {
       "word": "Rugby",
-      "hints": [
-        "footwork and spacing are recurring fundamentals",
-        "rule nuances influence officiating decisions",
-        "weather or surface conditions change execution"
-      ]
+      "hint": "scrum"
     },
     {
       "word": "Badminton",
-      "hints": [
-        "momentum swings alter tactical choices quickly",
-        "footwork and spacing are recurring fundamentals",
-        "weather or surface conditions change execution"
-      ]
+      "hint": "shuttle"
     },
     {
       "word": "Volleyball",
-      "hints": [
-        "weather or surface conditions change execution",
-        "crowd energy can shift confidence levels",
-        "momentum swings alter tactical choices quickly"
-      ]
+      "hint": "spike"
     },
     {
       "word": "Golf",
-      "hints": [
-        "crowd energy can shift confidence levels",
-        "position-specific roles shape team chemistry",
-        "footwork and spacing are recurring fundamentals"
-      ]
+      "hint": "fairway"
     },
     {
       "word": "Swimming",
-      "hints": [
-        "position-specific roles shape team chemistry",
-        "strategy changes with score and clock pressure",
-        "weather or surface conditions change execution"
-      ]
+      "hint": "freestyle"
     },
     {
       "word": "Athletics",
-      "hints": [
-        "elite training cycles prioritize recovery timing",
-        "footwork and spacing are recurring fundamentals",
-        "equipment standards affect competitive fairness"
-      ]
+      "hint": "relay"
     },
     {
       "word": "Boxing",
-      "hints": [
-        "footwork and spacing are recurring fundamentals",
-        "film study reveals exploitable patterns",
-        "match tempo can hide underlying discipline"
-      ]
+      "hint": "jab"
     },
     {
       "word": "Wrestling",
-      "hints": [
-        "coaching adjustments are often subtle but decisive",
-        "match tempo can hide underlying discipline",
-        "weather or surface conditions change execution"
-      ]
+      "hint": "takedown"
     },
     {
       "word": "Fencing",
-      "hints": [
-        "equipment standards affect competitive fairness",
-        "strategy changes with score and clock pressure",
-        "position-specific roles shape team chemistry"
-      ]
+      "hint": "parry"
     },
     {
       "word": "Track Cycling",
-      "hints": [
-        "coaching adjustments are often subtle but decisive",
-        "position-specific roles shape team chemistry",
-        "film study reveals exploitable patterns"
-      ]
+      "hint": "velodrome"
     },
     {
       "word": "Rowing",
-      "hints": [
-        "weather or surface conditions change execution",
-        "position-specific roles shape team chemistry",
-        "strategy changes with score and clock pressure"
-      ]
+      "hint": "coxswain"
     },
     {
       "word": "Surfing",
-      "hints": [
-        "film study reveals exploitable patterns",
-        "crowd energy can shift confidence levels",
-        "equipment standards affect competitive fairness"
-      ]
+      "hint": "wipeout"
     },
     {
       "word": "Skateboarding",
-      "hints": [
-        "film study reveals exploitable patterns",
-        "coaching adjustments are often subtle but decisive",
-        "weather or surface conditions change execution"
-      ]
+      "hint": "ollie"
     },
     {
       "word": "Table Tennis",
-      "hints": [
-        "match tempo can hide underlying discipline",
-        "position-specific roles shape team chemistry",
-        "weather or surface conditions change execution"
-      ]
+      "hint": "paddle"
     },
     {
       "word": "Handball",
-      "hints": [
-        "elite training cycles prioritize recovery timing",
-        "equipment standards affect competitive fairness",
-        "rule nuances influence officiating decisions"
-      ]
+      "hint": "pivot"
     },
     {
       "word": "Hockey",
-      "hints": [
-        "footwork and spacing are recurring fundamentals",
-        "position-specific roles shape team chemistry",
-        "film study reveals exploitable patterns"
-      ]
+      "hint": "slapshot"
     },
     {
       "word": "Skiing",
-      "hints": [
-        "position-specific roles shape team chemistry",
-        "film study reveals exploitable patterns",
-        "momentum swings alter tactical choices quickly"
-      ]
+      "hint": "slalom"
     },
     {
       "word": "Snowboarding",
-      "hints": [
-        "footwork and spacing are recurring fundamentals",
-        "coaching adjustments are often subtle but decisive",
-        "elite training cycles prioritize recovery timing"
-      ]
+      "hint": "halfpipe"
     },
     {
       "word": "Archery",
-      "hints": [
-        "crowd energy can shift confidence levels",
-        "strategy changes with score and clock pressure",
-        "footwork and spacing are recurring fundamentals"
-      ]
+      "hint": "quiver"
     },
     {
       "word": "Gymnastics",
-      "hints": [
-        "crowd energy can shift confidence levels",
-        "coaching adjustments are often subtle but decisive",
-        "match tempo can hide underlying discipline"
-      ]
+      "hint": "balance"
     },
     {
       "word": "Triathlon",
-      "hints": [
-        "momentum swings alter tactical choices quickly",
-        "equipment standards affect competitive fairness",
-        "rule nuances influence officiating decisions"
-      ]
+      "hint": "transition"
     },
     {
       "word": "Judo",
-      "hints": [
-        "strategy changes with score and clock pressure",
-        "position-specific roles shape team chemistry",
-        "momentum swings alter tactical choices quickly"
-      ]
+      "hint": "ippon"
     },
     {
       "word": "Karate",
-      "hints": [
-        "film study reveals exploitable patterns",
-        "footwork and spacing are recurring fundamentals",
-        "match tempo can hide underlying discipline"
-      ]
+      "hint": "kata"
     },
     {
       "word": "Sailing",
-      "hints": [
-        "film study reveals exploitable patterns",
-        "position-specific roles shape team chemistry",
-        "coaching adjustments are often subtle but decisive"
-      ]
+      "hint": "jib"
     },
     {
       "word": "Polo",
-      "hints": [
-        "coaching adjustments are often subtle but decisive",
-        "position-specific roles shape team chemistry",
-        "momentum swings alter tactical choices quickly"
-      ]
+      "hint": "mallet"
     }
   ]
 }

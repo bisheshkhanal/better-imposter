@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "Mise en Place",
-      "hints": [
-        "experienced cooks rely on sensory checkpoints",
-        "tool selection affects consistency of result",
-        "flavor development depends on controlled transitions"
-      ]
+      "hint": "staging"
     },
     {
       "word": "Deglaze",
-      "hints": [
-        "heat management is more important than raw speed",
-        "cleanup efficiency improves with better workflow",
-        "precision in sequence prevents avoidable mistakes"
-      ]
+      "hint": "fond"
     },
     {
       "word": "Blanching",
-      "hints": [
-        "prep discipline reduces chaos during service",
-        "small overcorrections can ruin the final plate",
-        "timing windows can be narrow under pressure"
-      ]
+      "hint": "shock"
     },
     {
       "word": "Julienne",
-      "hints": [
-        "experienced cooks rely on sensory checkpoints",
-        "heat management is more important than raw speed",
-        "small overcorrections can ruin the final plate"
-      ]
+      "hint": "matchsticks"
     },
     {
       "word": "Caramelization",
-      "hints": [
-        "experienced cooks rely on sensory checkpoints",
-        "small overcorrections can ruin the final plate",
-        "tool selection affects consistency of result"
-      ]
+      "hint": "maillard"
     },
     {
       "word": "Proofing",
-      "hints": [
-        "precision in sequence prevents avoidable mistakes",
-        "cleanup efficiency improves with better workflow",
-        "timing windows can be narrow under pressure"
-      ]
+      "hint": "rise"
     },
     {
       "word": "Zesting",
-      "hints": [
-        "flavor development depends on controlled transitions",
-        "small overcorrections can ruin the final plate",
-        "heat management is more important than raw speed"
-      ]
+      "hint": "microplane"
     },
     {
       "word": "Braising",
-      "hints": [
-        "flavor development depends on controlled transitions",
-        "timing windows can be narrow under pressure",
-        "heat management is more important than raw speed"
-      ]
+      "hint": "dutchoven"
     },
     {
       "word": "Tempering",
-      "hints": [
-        "small overcorrections can ruin the final plate",
-        "cleanup efficiency improves with better workflow",
-        "experienced cooks rely on sensory checkpoints"
-      ]
+      "hint": "crystallization"
     },
     {
       "word": "Whisking",
-      "hints": [
-        "texture cues often signal the correct endpoint",
-        "foundational for advanced culinary techniques",
-        "precision in sequence prevents avoidable mistakes"
-      ]
+      "hint": "aeration"
     },
     {
       "word": "Infusion",
-      "hints": [
-        "cleanup efficiency improves with better workflow",
-        "tool selection affects consistency of result",
-        "prep discipline reduces chaos during service"
-      ]
+      "hint": "steep"
     },
     {
       "word": "Reduction",
-      "hints": [
-        "timing windows can be narrow under pressure",
-        "tool selection affects consistency of result",
-        "small overcorrections can ruin the final plate"
-      ]
+      "hint": "concentrate"
     },
     {
       "word": "Marinating",
-      "hints": [
-        "timing windows can be narrow under pressure",
-        "flavor development depends on controlled transitions",
-        "texture cues often signal the correct endpoint"
-      ]
+      "hint": "osmosis"
     },
     {
       "word": "Searing",
-      "hints": [
-        "texture cues often signal the correct endpoint",
-        "foundational for advanced culinary techniques",
-        "professional kitchens teach this as a core habit"
-      ]
+      "hint": "crust"
     },
     {
       "word": "Poaching",
-      "hints": [
-        "foundational for advanced culinary techniques",
-        "professional kitchens teach this as a core habit",
-        "tool selection affects consistency of result"
-      ]
+      "hint": "submerge"
     },
     {
       "word": "Broiling",
-      "hints": [
-        "foundational for advanced culinary techniques",
-        "prep discipline reduces chaos during service",
-        "texture cues often signal the correct endpoint"
-      ]
+      "hint": "topheat"
     },
     {
       "word": "Confit",
-      "hints": [
-        "tool selection affects consistency of result",
-        "foundational for advanced culinary techniques",
-        "professional kitchens teach this as a core habit"
-      ]
+      "hint": "fat"
     },
     {
       "word": "Fermentation",
-      "hints": [
-        "prep discipline reduces chaos during service",
-        "texture cues often signal the correct endpoint",
-        "small overcorrections can ruin the final plate"
-      ]
+      "hint": "lactobacillus"
     },
     {
       "word": "Emulsification",
-      "hints": [
-        "texture cues often signal the correct endpoint",
-        "tool selection affects consistency of result",
-        "foundational for advanced culinary techniques"
-      ]
+      "hint": "lecithin"
     },
     {
       "word": "Deboning",
-      "hints": [
-        "experienced cooks rely on sensory checkpoints",
-        "professional kitchens teach this as a core habit",
-        "cleanup efficiency improves with better workflow"
-      ]
+      "hint": "cartilage"
     },
     {
       "word": "Filleting",
-      "hints": [
-        "foundational for advanced culinary techniques",
-        "tool selection affects consistency of result",
-        "cleanup efficiency improves with better workflow"
-      ]
+      "hint": "pinbones"
     },
     {
       "word": "Grating",
-      "hints": [
-        "precision in sequence prevents avoidable mistakes",
-        "texture cues often signal the correct endpoint",
-        "professional kitchens teach this as a core habit"
-      ]
+      "hint": "shreds"
     },
     {
       "word": "Chiffonade",
-      "hints": [
-        "timing windows can be narrow under pressure",
-        "foundational for advanced culinary techniques",
-        "tool selection affects consistency of result"
-      ]
+      "hint": "ribbons"
     },
     {
       "word": "Kneading",
-      "hints": [
-        "professional kitchens teach this as a core habit",
-        "timing windows can be narrow under pressure",
-        "small overcorrections can ruin the final plate"
-      ]
+      "hint": "gluten"
     },
     {
       "word": "Roasting",
-      "hints": [
-        "flavor development depends on controlled transitions",
-        "experienced cooks rely on sensory checkpoints",
-        "texture cues often signal the correct endpoint"
-      ]
+      "hint": "browning"
     },
     {
       "word": "Simmering",
-      "hints": [
-        "foundational for advanced culinary techniques",
-        "timing windows can be narrow under pressure",
-        "texture cues often signal the correct endpoint"
-      ]
+      "hint": "bubbles"
     },
     {
       "word": "Sauteing",
-      "hints": [
-        "cleanup efficiency improves with better workflow",
-        "flavor development depends on controlled transitions",
-        "tool selection affects consistency of result"
-      ]
+      "hint": "toss"
     },
     {
       "word": "Glazing",
-      "hints": [
-        "precision in sequence prevents avoidable mistakes",
-        "experienced cooks rely on sensory checkpoints",
-        "flavor development depends on controlled transitions"
-      ]
+      "hint": "sheen"
     },
     {
       "word": "Scoring",
-      "hints": [
-        "professional kitchens teach this as a core habit",
-        "cleanup efficiency improves with better workflow",
-        "tool selection affects consistency of result"
-      ]
+      "hint": "slashes"
     },
     {
       "word": "Trussing",
-      "hints": [
-        "small overcorrections can ruin the final plate",
-        "foundational for advanced culinary techniques",
-        "prep discipline reduces chaos during service"
-      ]
+      "hint": "twine"
     }
   ]
 }

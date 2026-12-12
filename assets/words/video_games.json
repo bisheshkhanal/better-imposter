@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "The Legend of Zelda",
-      "hints": [
-        "community mods or builds extend longevity",
-        "narrative payoff depends on side-content engagement",
-        "meta discussion changes with balance updates"
-      ]
+      "hint": "triforce"
     },
     {
       "word": "Elden Ring",
-      "hints": [
-        "meta discussion changes with balance updates",
-        "difficulty tuning shapes player identity",
-        "multiplayer etiquette varies by queue culture"
-      ]
+      "hint": "runes"
     },
     {
       "word": "Minecraft",
-      "hints": [
-        "control scheme affects accessibility and skill ceiling",
-        "patch history influences current strategies",
-        "narrative payoff depends on side-content engagement"
-      ]
+      "hint": "creeper"
     },
     {
       "word": "Portal",
-      "hints": [
-        "narrative payoff depends on side-content engagement",
-        "speedrunning routes reveal system depth",
-        "meta discussion changes with balance updates"
-      ]
+      "hint": "aperture"
     },
     {
       "word": "Hades Game",
-      "hints": [
-        "meta discussion changes with balance updates",
-        "control scheme affects accessibility and skill ceiling",
-        "multiplayer etiquette varies by queue culture"
-      ]
+      "hint": "boons"
     },
     {
       "word": "Overwatch",
-      "hints": [
-        "multiplayer etiquette varies by queue culture",
-        "soundtrack and atmosphere reinforce pacing",
-        "community mods or builds extend longevity"
-      ]
+      "hint": "payload"
     },
     {
       "word": "Fortnite",
-      "hints": [
-        "speedrunning routes reveal system depth",
-        "resource management choices create tension",
-        "control scheme affects accessibility and skill ceiling"
-      ]
+      "hint": "battlepass"
     },
     {
       "word": "Celeste",
-      "hints": [
-        "community mods or builds extend longevity",
-        "boss or mission design tests learned mechanics",
-        "soundtrack and atmosphere reinforce pacing"
-      ]
+      "hint": "dash"
     },
     {
       "word": "Stardew Valley",
-      "hints": [
-        "difficulty tuning shapes player identity",
-        "boss or mission design tests learned mechanics",
-        "resource management choices create tension"
-      ]
+      "hint": "parsnip"
     },
     {
       "word": "Final Fantasy",
-      "hints": [
-        "resource management choices create tension",
-        "patch history influences current strategies",
-        "meta discussion changes with balance updates"
-      ]
+      "hint": "chocobo"
     },
     {
       "word": "Resident Evil",
-      "hints": [
-        "boss or mission design tests learned mechanics",
-        "core loop rewards mastery over repetition",
-        "narrative payoff depends on side-content engagement"
-      ]
+      "hint": "herb"
     },
     {
       "word": "Dark Souls",
-      "hints": [
-        "multiplayer etiquette varies by queue culture",
-        "core loop rewards mastery over repetition",
-        "difficulty tuning shapes player identity"
-      ]
+      "hint": "bonfire"
     },
     {
       "word": "God of War",
-      "hints": [
-        "soundtrack and atmosphere reinforce pacing",
-        "boss or mission design tests learned mechanics",
-        "core loop rewards mastery over repetition"
-      ]
+      "hint": "leviathan"
     },
     {
       "word": "Mass Effect",
-      "hints": [
-        "meta discussion changes with balance updates",
-        "boss or mission design tests learned mechanics",
-        "difficulty tuning shapes player identity"
-      ]
+      "hint": "paragon"
     },
     {
       "word": "Persona",
-      "hints": [
-        "community mods or builds extend longevity",
-        "speedrunning routes reveal system depth",
-        "narrative payoff depends on side-content engagement"
-      ]
+      "hint": "confidant"
     },
     {
       "word": "Street Fighter",
-      "hints": [
-        "soundtrack and atmosphere reinforce pacing",
-        "community mods or builds extend longevity",
-        "difficulty tuning shapes player identity"
-      ]
+      "hint": "hadouken"
     },
     {
       "word": "Tetris",
-      "hints": [
-        "soundtrack and atmosphere reinforce pacing",
-        "community mods or builds extend longevity",
-        "resource management choices create tension"
-      ]
+      "hint": "tetromino"
     },
     {
       "word": "League of Legends",
-      "hints": [
-        "core loop rewards mastery over repetition",
-        "meta discussion changes with balance updates",
-        "boss or mission design tests learned mechanics"
-      ]
+      "hint": "baron"
     },
     {
       "word": "Dota",
-      "hints": [
-        "multiplayer etiquette varies by queue culture",
-        "narrative payoff depends on side-content engagement",
-        "core loop rewards mastery over repetition"
-      ]
+      "hint": "roshan"
     },
     {
       "word": "Hollow Knight",
-      "hints": [
-        "soundtrack and atmosphere reinforce pacing",
-        "patch history influences current strategies",
-        "multiplayer etiquette varies by queue culture"
-      ]
+      "hint": "geos"
     },
     {
       "word": "Animal Crossing",
-      "hints": [
-        "soundtrack and atmosphere reinforce pacing",
-        "resource management choices create tension",
-        "meta discussion changes with balance updates"
-      ]
+      "hint": "nook"
     },
     {
       "word": "Metroid Prime",
-      "hints": [
-        "boss or mission design tests learned mechanics",
-        "patch history influences current strategies",
-        "soundtrack and atmosphere reinforce pacing"
-      ]
+      "hint": "visor"
     },
     {
       "word": "StarCraft",
-      "hints": [
-        "difficulty tuning shapes player identity",
-        "community mods or builds extend longevity",
-        "soundtrack and atmosphere reinforce pacing"
-      ]
+      "hint": "zerg"
     },
     {
       "word": "Tekken",
-      "hints": [
-        "narrative payoff depends on side-content engagement",
-        "soundtrack and atmosphere reinforce pacing",
-        "resource management choices create tension"
-      ]
+      "hint": "juggle"
     },
     {
       "word": "Apex Legends",
-      "hints": [
-        "soundtrack and atmosphere reinforce pacing",
-        "meta discussion changes with balance updates",
-        "speedrunning routes reveal system depth"
-      ]
+      "hint": "respawn"
     },
     {
       "word": "Red Dead Redemption",
-      "hints": [
-        "boss or mission design tests learned mechanics",
-        "patch history influences current strategies",
-        "soundtrack and atmosphere reinforce pacing"
-      ]
+      "hint": "outlaw"
     },
     {
       "word": "Cyberpunk",
-      "hints": [
-        "speedrunning routes reveal system depth",
-        "core loop rewards mastery over repetition",
-        "boss or mission design tests learned mechanics"
-      ]
+      "hint": "braindance"
     },
     {
       "word": "Counter-Strike",
-      "hints": [
-        "control scheme affects accessibility and skill ceiling",
-        "boss or mission design tests learned mechanics",
-        "core loop rewards mastery over repetition"
-      ]
+      "hint": "defuse"
     },
     {
       "word": "Baldurs Gate",
-      "hints": [
-        "community mods or builds extend longevity",
-        "soundtrack and atmosphere reinforce pacing",
-        "resource management choices create tension"
-      ]
+      "hint": "mindflayer"
     },
     {
       "word": "Disco Elysium",
-      "hints": [
-        "soundtrack and atmosphere reinforce pacing",
-        "meta discussion changes with balance updates",
-        "narrative payoff depends on side-content engagement"
-      ]
+      "hint": "shivers"
     }
   ]
 }

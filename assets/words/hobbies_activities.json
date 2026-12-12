@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "Knitting",
-      "hints": [
-        "dedicated spaces make participation easier",
-        "beginner mistakes are easy to spot to veterans",
-        "ritual setup often matters as much as execution"
-      ]
+      "hint": "purl"
     },
     {
       "word": "Pottery",
-      "hints": [
-        "dedicated spaces make participation easier",
-        "forums and clubs accelerate learning curve",
-        "progress usually comes from consistent repetition"
-      ]
+      "hint": "kiln"
     },
     {
       "word": "Birdwatching",
-      "hints": [
-        "practice logs reveal plateaus and breakthroughs",
-        "forums and clubs accelerate learning curve",
-        "craftsmanship is judged by finishing details"
-      ]
+      "hint": "plumage"
     },
     {
       "word": "Rock Climbing",
-      "hints": [
-        "ritual setup often matters as much as execution",
-        "patience beats intensity for long-term growth",
-        "skill transfer appears across related activities"
-      ]
+      "hint": "carabiner"
     },
     {
       "word": "Chess",
-      "hints": [
-        "forums and clubs accelerate learning curve",
-        "beginner mistakes are easy to spot to veterans",
-        "patience beats intensity for long-term growth"
-      ]
+      "hint": "zugzwang"
     },
     {
       "word": "Jogging",
-      "hints": [
-        "communities share advanced tips and troubleshooting",
-        "beginner mistakes are easy to spot to veterans",
-        "dedicated spaces make participation easier"
-      ]
+      "hint": "cadence"
     },
     {
       "word": "Gardening",
-      "hints": [
-        "small technique adjustments produce big gains",
-        "skill transfer appears across related activities",
-        "patience beats intensity for long-term growth"
-      ]
+      "hint": "mulch"
     },
     {
       "word": "Calligraphy",
-      "hints": [
-        "beginner mistakes are easy to spot to veterans",
-        "progress usually comes from consistent repetition",
-        "practice logs reveal plateaus and breakthroughs"
-      ]
+      "hint": "nib"
     },
     {
       "word": "Origami",
-      "hints": [
-        "communities share advanced tips and troubleshooting",
-        "beginner mistakes are easy to spot to veterans",
-        "forums and clubs accelerate learning curve"
-      ]
+      "hint": "crease"
     },
     {
       "word": "Photography",
-      "hints": [
-        "beginner mistakes are easy to spot to veterans",
-        "small technique adjustments produce big gains",
-        "skill transfer appears across related activities"
-      ]
+      "hint": "aperture"
     },
     {
       "word": "Woodworking",
-      "hints": [
-        "beginner mistakes are easy to spot to veterans",
-        "progress usually comes from consistent repetition",
-        "practice logs reveal plateaus and breakthroughs"
-      ]
+      "hint": "dovetail"
     },
     {
       "word": "Cycling",
-      "hints": [
-        "enthusiasts obsess over gear trade-offs",
-        "craftsmanship is judged by finishing details",
-        "practice logs reveal plateaus and breakthroughs"
-      ]
+      "hint": "peloton"
     },
     {
       "word": "Yoga",
-      "hints": [
-        "patience beats intensity for long-term growth",
-        "enthusiasts obsess over gear trade-offs",
-        "communities share advanced tips and troubleshooting"
-      ]
+      "hint": "asana"
     },
     {
       "word": "Sketching",
-      "hints": [
-        "patience beats intensity for long-term growth",
-        "skill transfer appears across related activities",
-        "forums and clubs accelerate learning curve"
-      ]
+      "hint": "crosshatch"
     },
     {
       "word": "Fishing",
-      "hints": [
-        "enthusiasts obsess over gear trade-offs",
-        "patience beats intensity for long-term growth",
-        "communities share advanced tips and troubleshooting"
-      ]
+      "hint": "lure"
     },
     {
       "word": "Hiking",
-      "hints": [
-        "beginner mistakes are easy to spot to veterans",
-        "small technique adjustments produce big gains",
-        "communities share advanced tips and troubleshooting"
-      ]
+      "hint": "switchback"
     },
     {
       "word": "Baking",
-      "hints": [
-        "dedicated spaces make participation easier",
-        "progress usually comes from consistent repetition",
-        "small technique adjustments produce big gains"
-      ]
+      "hint": "proof"
     },
     {
       "word": "Model Building",
-      "hints": [
-        "forums and clubs accelerate learning curve",
-        "enthusiasts obsess over gear trade-offs",
-        "small technique adjustments produce big gains"
-      ]
+      "hint": "sprue"
     },
     {
       "word": "Journaling",
-      "hints": [
-        "dedicated spaces make participation easier",
-        "ritual setup often matters as much as execution",
-        "craftsmanship is judged by finishing details"
-      ]
+      "hint": "reflection"
     },
     {
       "word": "Astronomy",
-      "hints": [
-        "forums and clubs accelerate learning curve",
-        "small technique adjustments produce big gains",
-        "beginner mistakes are easy to spot to veterans"
-      ]
+      "hint": "nebula"
     },
     {
       "word": "Board Gaming",
-      "hints": [
-        "forums and clubs accelerate learning curve",
-        "dedicated spaces make participation easier",
-        "beginner mistakes are easy to spot to veterans"
-      ]
+      "hint": "meeple"
     },
     {
       "word": "Scuba Diving",
-      "hints": [
-        "craftsmanship is judged by finishing details",
-        "small technique adjustments produce big gains",
-        "forums and clubs accelerate learning curve"
-      ]
+      "hint": "buoyancy"
     },
     {
       "word": "Macrame",
-      "hints": [
-        "enthusiasts obsess over gear trade-offs",
-        "forums and clubs accelerate learning curve",
-        "communities share advanced tips and troubleshooting"
-      ]
+      "hint": "larkshead"
     },
     {
       "word": "Piano Practice",
-      "hints": [
-        "craftsmanship is judged by finishing details",
-        "communities share advanced tips and troubleshooting",
-        "ritual setup often matters as much as execution"
-      ]
+      "hint": "metronome"
     },
     {
       "word": "Drone Flying",
-      "hints": [
-        "progress usually comes from consistent repetition",
-        "dedicated spaces make participation easier",
-        "small technique adjustments produce big gains"
-      ]
+      "hint": "gimbal"
     },
     {
       "word": "Language Learning",
-      "hints": [
-        "skill transfer appears across related activities",
-        "enthusiasts obsess over gear trade-offs",
-        "ritual setup often matters as much as execution"
-      ]
+      "hint": "immersion"
     },
     {
       "word": "Soap Making",
-      "hints": [
-        "enthusiasts obsess over gear trade-offs",
-        "small technique adjustments produce big gains",
-        "ritual setup often matters as much as execution"
-      ]
+      "hint": "lye"
     },
     {
       "word": "Pilates",
-      "hints": [
-        "forums and clubs accelerate learning curve",
-        "practice logs reveal plateaus and breakthroughs",
-        "ritual setup often matters as much as execution"
-      ]
+      "hint": "reformer"
     },
     {
       "word": "Salsa Dancing",
-      "hints": [
-        "ritual setup often matters as much as execution",
-        "communities share advanced tips and troubleshooting",
-        "beginner mistakes are easy to spot to veterans"
-      ]
+      "hint": "crossbody"
     },
     {
       "word": "Home Brewing",
-      "hints": [
-        "ritual setup often matters as much as execution",
-        "patience beats intensity for long-term growth",
-        "skill transfer appears across related activities"
-      ]
+      "hint": "airlock"
     }
   ]
 }

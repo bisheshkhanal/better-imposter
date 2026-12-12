@@ -32,7 +32,7 @@ CategoriesRepository _buildRepository({
         'words': words
             .map((WordEntry entry) => <String, dynamic>{
                   'word': entry.word,
-                  'hints': entry.hints,
+                  'hint': entry.hint,
                 })
             .toList(growable: false),
       });
@@ -143,8 +143,7 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
           Player(
             id: 'p1',
@@ -153,8 +152,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
         currentPlayerIndex: 0,
       );
 
@@ -172,8 +170,7 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
           Player(
             id: 'p1',
@@ -182,8 +179,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
         currentPlayerIndex: 1,
       );
 
@@ -203,12 +199,10 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -225,12 +219,10 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -256,8 +248,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -273,7 +264,7 @@ void main() {
   });
 
   group('RevealScreen — hints', () {
-    testWidgets('hints visible for imposter when hints enabled',
+    testWidgets('hint visible for imposter when hints enabled',
         (WidgetTester tester) async {
       final gameState = _createGameState(
         players: const [
@@ -284,8 +275,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
         hintEnabled: true,
       );
 
@@ -296,14 +286,12 @@ void main() {
       await tester.tap(find.byKey(const Key('reveal.tapCard')));
       await tester.pumpAndSettle();
 
-      // Hints container should be visible
-      expect(find.byKey(const Key('reveal.hints')), findsOneWidget);
-      expect(find.text('trunk'), findsWidgets);
-      expect(find.text('gray'), findsWidgets);
-      expect(find.text('tusk'), findsWidgets);
+      expect(find.byKey(const Key('reveal.hint')), findsOneWidget);
+      expect(find.text('Hint'), findsOneWidget);
+      expect(find.text('trunk'), findsOneWidget);
     });
 
-    testWidgets('hints hidden for imposter when hints disabled',
+    testWidgets('hint hidden for imposter when hints disabled',
         (WidgetTester tester) async {
       final gameState = _createGameState(
         players: const [
@@ -314,8 +302,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
         hintEnabled: false,
       );
 
@@ -326,11 +313,11 @@ void main() {
       await tester.tap(find.byKey(const Key('reveal.tapCard')));
       await tester.pumpAndSettle();
 
-      // Hints container should NOT be visible
-      expect(find.byKey(const Key('reveal.hints')), findsNothing);
+      // Hint should not be visible
+      expect(find.byKey(const Key('reveal.hint')), findsNothing);
     });
 
-    testWidgets('hints not shown for crewmate (only sees word)',
+    testWidgets('hint not shown for crewmate (only sees word)',
         (WidgetTester tester) async {
       final gameState = _createGameState(
         players: const [
@@ -338,12 +325,10 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
         hintEnabled: true,
       );
 
@@ -356,10 +341,10 @@ void main() {
 
       // Crewmate sees word, not hints
       expect(find.byKey(const Key('reveal.wordText')), findsOneWidget);
-      expect(find.byKey(const Key('reveal.hints')), findsNothing);
+      expect(find.byKey(const Key('reveal.hint')), findsNothing);
     });
 
-    testWidgets('hints not shown when word has no hints (custom word)',
+    testWidgets('hint not shown when custom word has no hint',
         (WidgetTester tester) async {
       final gameState = _createGameState(
         players: const [
@@ -370,7 +355,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord: const WordEntry(word: 'CustomWord', hints: <String>[]),
+        secretWord: const WordEntry(word: 'CustomWord', hint: ''),
         hintEnabled: true,
       );
 
@@ -381,8 +366,8 @@ void main() {
       await tester.tap(find.byKey(const Key('reveal.tapCard')));
       await tester.pumpAndSettle();
 
-      // Hints container should NOT be visible when hints are empty
-      expect(find.byKey(const Key('reveal.hints')), findsNothing);
+      // Hint should not be visible when hints are empty
+      expect(find.byKey(const Key('reveal.hint')), findsNothing);
     });
   });
 
@@ -395,8 +380,7 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
           Player(
             id: 'p1',
@@ -405,8 +389,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -424,8 +407,7 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
           Player(
             id: 'p1',
@@ -434,8 +416,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -457,8 +438,7 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
           Player(
             id: 'p1',
@@ -467,8 +447,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -494,8 +473,7 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
           Player(
             id: 'p1',
@@ -504,8 +482,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -540,8 +517,7 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
           Player(
             id: 'p1',
@@ -550,8 +526,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
       );
 
       final repository = _buildRepository(
@@ -607,12 +582,10 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
         currentPlayerIndex: 0,
       );
 
@@ -643,12 +616,10 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -669,12 +640,10 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Elephant', hints: ['trunk', 'gray', 'tusk']),
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));

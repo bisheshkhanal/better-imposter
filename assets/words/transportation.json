@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "Subway",
-      "hints": [
-        "route planning determines efficiency more than speed",
-        "boarding flow can become the bottleneck",
-        "energy source influences total operating cost"
-      ]
+      "hint": "turnstile"
     },
     {
       "word": "Bullet Train",
-      "hints": [
-        "infrastructure compatibility drives practicality",
-        "capacity constraints shape peak-hour performance",
-        "route planning determines efficiency more than speed"
-      ]
+      "hint": "shinkansen"
     },
     {
       "word": "Helicopter",
-      "hints": [
-        "infrastructure compatibility drives practicality",
-        "energy source influences total operating cost",
-        "regulation and licensing differ across regions"
-      ]
+      "hint": "rotor"
     },
     {
       "word": "Ferry",
-      "hints": [
-        "energy source influences total operating cost",
-        "route planning determines efficiency more than speed",
-        "capacity constraints shape peak-hour performance"
-      ]
+      "hint": "dock"
     },
     {
       "word": "Tram",
-      "hints": [
-        "maintenance schedules strongly affect reliability",
-        "last-mile connections define user convenience",
-        "capacity constraints shape peak-hour performance"
-      ]
+      "hint": "overhead"
     },
     {
       "word": "Cable Car",
-      "hints": [
-        "capacity constraints shape peak-hour performance",
-        "route planning determines efficiency more than speed",
-        "boarding flow can become the bottleneck"
-      ]
+      "hint": "pulley"
     },
     {
       "word": "Scooter",
-      "hints": [
-        "regulation and licensing differ across regions",
-        "energy source influences total operating cost",
-        "last-mile connections define user convenience"
-      ]
+      "hint": "throttle"
     },
     {
       "word": "Bicycle",
-      "hints": [
-        "last-mile connections define user convenience",
-        "noise and emissions impact urban acceptance",
-        "safety protocols vary by operating environment"
-      ]
+      "hint": "cadence"
     },
     {
       "word": "Cargo Ship",
-      "hints": [
-        "design reflects trade-offs between comfort and utility",
-        "weather resilience matters for service continuity",
-        "capacity constraints shape peak-hour performance"
-      ]
+      "hint": "manifest"
     },
     {
       "word": "Glider",
-      "hints": [
-        "infrastructure compatibility drives practicality",
-        "noise and emissions impact urban acceptance",
-        "design reflects trade-offs between comfort and utility"
-      ]
+      "hint": "thermals"
     },
     {
       "word": "Metro Bus",
-      "hints": [
-        "capacity constraints shape peak-hour performance",
-        "regulation and licensing differ across regions",
-        "energy source influences total operating cost"
-      ]
+      "hint": "transfer"
     },
     {
       "word": "Monorail",
-      "hints": [
-        "energy source influences total operating cost",
-        "safety protocols vary by operating environment",
-        "maintenance schedules strongly affect reliability"
-      ]
+      "hint": "beam"
     },
     {
       "word": "Pickup Truck",
-      "hints": [
-        "capacity constraints shape peak-hour performance",
-        "regulation and licensing differ across regions",
-        "infrastructure compatibility drives practicality"
-      ]
+      "hint": "payload"
     },
     {
       "word": "Ambulance",
-      "hints": [
-        "route planning determines efficiency more than speed",
-        "capacity constraints shape peak-hour performance",
-        "noise and emissions impact urban acceptance"
-      ]
+      "hint": "siren"
     },
     {
       "word": "Fire Engine",
-      "hints": [
-        "weather resilience matters for service continuity",
-        "boarding flow can become the bottleneck",
-        "capacity constraints shape peak-hour performance"
-      ]
+      "hint": "hydrant"
     },
     {
       "word": "School Bus",
-      "hints": [
-        "boarding flow can become the bottleneck",
-        "maintenance schedules strongly affect reliability",
-        "safety protocols vary by operating environment"
-      ]
+      "hint": "stoparm"
     },
     {
       "word": "Cruise Liner",
-      "hints": [
-        "capacity constraints shape peak-hour performance",
-        "maintenance schedules strongly affect reliability",
-        "safety protocols vary by operating environment"
-      ]
+      "hint": "itinerary"
     },
     {
       "word": "Freight Train",
-      "hints": [
-        "noise and emissions impact urban acceptance",
-        "design reflects trade-offs between comfort and utility",
-        "route planning determines efficiency more than speed"
-      ]
+      "hint": "locomotive"
     },
     {
       "word": "Hot Air Balloon",
-      "hints": [
-        "last-mile connections define user convenience",
-        "regulation and licensing differ across regions",
-        "capacity constraints shape peak-hour performance"
-      ]
+      "hint": "burner"
     },
     {
       "word": "Kayak",
-      "hints": [
-        "maintenance schedules strongly affect reliability",
-        "weather resilience matters for service continuity",
-        "energy source influences total operating cost"
-      ]
+      "hint": "paddle"
     },
     {
       "word": "Jetliner",
-      "hints": [
-        "safety protocols vary by operating environment",
-        "boarding flow can become the bottleneck",
-        "design reflects trade-offs between comfort and utility"
-      ]
+      "hint": "fuselage"
     },
     {
       "word": "Motorcycle",
-      "hints": [
-        "safety protocols vary by operating environment",
-        "regulation and licensing differ across regions",
-        "route planning determines efficiency more than speed"
-      ]
+      "hint": "helmet"
     },
     {
       "word": "Rickshaw",
-      "hints": [
-        "capacity constraints shape peak-hour performance",
-        "safety protocols vary by operating environment",
-        "noise and emissions impact urban acceptance"
-      ]
+      "hint": "pedal"
     },
     {
       "word": "Trolleybus",
-      "hints": [
-        "energy source influences total operating cost",
-        "boarding flow can become the bottleneck",
-        "capacity constraints shape peak-hour performance"
-      ]
+      "hint": "catenary"
     },
     {
       "word": "Snowmobile",
-      "hints": [
-        "boarding flow can become the bottleneck",
-        "infrastructure compatibility drives practicality",
-        "capacity constraints shape peak-hour performance"
-      ]
+      "hint": "treads"
     },
     {
       "word": "Hovercraft",
-      "hints": [
-        "design reflects trade-offs between comfort and utility",
-        "last-mile connections define user convenience",
-        "safety protocols vary by operating environment"
-      ]
+      "hint": "skirt"
     },
     {
       "word": "Gondola",
-      "hints": [
-        "maintenance schedules strongly affect reliability",
-        "safety protocols vary by operating environment",
-        "design reflects trade-offs between comfort and utility"
-      ]
+      "hint": "canal"
     },
     {
       "word": "Segway",
-      "hints": [
-        "safety protocols vary by operating environment",
-        "boarding flow can become the bottleneck",
-        "route planning determines efficiency more than speed"
-      ]
+      "hint": "gyroscope"
     },
     {
       "word": "Vanpool",
-      "hints": [
-        "route planning determines efficiency more than speed",
-        "capacity constraints shape peak-hour performance",
-        "weather resilience matters for service continuity"
-      ]
+      "hint": "carpool"
     },
     {
       "word": "Roadster",
-      "hints": [
-        "maintenance schedules strongly affect reliability",
-        "route planning determines efficiency more than speed",
-        "last-mile connections define user convenience"
-      ]
+      "hint": "convertible"
     }
   ]
 }

@@ -266,7 +266,8 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
           ),
           child: isRevealed
               ? _buildRevealedContent(context, gameState, currentPlayer)
-              : _buildHiddenContent(context, isLocked: _revealState == _RevealState.hiddenEligibleForNext),
+              : _buildHiddenContent(context,
+                  isLocked: _revealState == _RevealState.hiddenEligibleForNext),
         ),
       ),
     );
@@ -358,8 +359,8 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
   }
 
   Widget _buildImposterContent(BuildContext context, GameState gameState) {
-    final showHints =
-        gameState.config.hintEnabled && gameState.secretWord.hints.isNotEmpty;
+    final showHint =
+        gameState.config.hintEnabled && gameState.secretWord.hint.isNotEmpty;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -373,29 +374,22 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
               ),
           textAlign: TextAlign.center,
         ),
-        if (showHints) ...[
+        if (showHint) ...[
           const SizedBox(height: 24),
           Text(
-            'Hints:',
+            'Hint',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onPrimaryContainer,
                 ),
           ),
           const SizedBox(height: 8),
-          Wrap(
-            key: const Key('reveal.hints'),
-            spacing: 8,
-            runSpacing: 8,
-            alignment: WrapAlignment.center,
-            children: gameState.secretWord.hints
-                .map(
-                  (hint) => Chip(
-                    label: Text(hint),
-                    backgroundColor:
-                        Theme.of(context).colorScheme.secondaryContainer,
-                  ),
-                )
-                .toList(),
+          Text(
+            gameState.secretWord.hint,
+            key: const Key('reveal.hint'),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: Theme.of(context).colorScheme.onPrimaryContainer,
+                ),
+            textAlign: TextAlign.center,
           ),
         ],
         const SizedBox(height: 24),

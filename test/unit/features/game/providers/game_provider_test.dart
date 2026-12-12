@@ -50,7 +50,7 @@ CategoriesRepository _buildRepository({
             .map(
               (String word) => <String, dynamic>{
                 'word': word,
-                'hints': <String>['h1-$word', 'h2-$word', 'h3-$word'],
+                'hint': 'associated-$word',
               },
             )
             .toList(growable: false),
@@ -1771,7 +1771,7 @@ void main() {
         'words': <Map<String, dynamic>>[
           <String, dynamic>{
             'word': 'Apple',
-            'hints': <String>['h1', 'h2', 'h3'],
+            'hint': 'one',
           },
         ],
       }));
@@ -1816,7 +1816,7 @@ void main() {
         'words': <Map<String, dynamic>>[
           <String, dynamic>{
             'word': 'Apple',
-            'hints': <String>['h1', 'h2', 'h3'],
+            'hint': 'one',
           },
         ],
       }));

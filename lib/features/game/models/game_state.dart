@@ -28,7 +28,7 @@ class GameState {
     return GameState(
       config: const GameConfig.empty(),
       players: const <Player>[],
-      secretWord: const WordEntry(word: '', hints: <String>[]),
+      secretWord: const WordEntry(word: '', hint: ''),
       currentPlayerIndex: 0,
       phase: GamePhase.ended,
       currentTurnIndex: 0,

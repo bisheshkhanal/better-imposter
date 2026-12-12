@@ -7,46 +7,40 @@ void main() {
     test('deserializes valid JSON', () {
       final WordEntry entry = WordEntry.fromJson(<String, dynamic>{
         'word': 'Espresso',
-        'hints': <String>['crema', 'tamper', 'portafilter'],
+        'hint': 'crema',
       });
 
       expect(entry.word, 'Espresso');
-      expect(entry.hints, <String>['crema', 'tamper', 'portafilter']);
+      expect(entry.hint, 'crema');
+    });
+
+    test('trims the word and hint', () {
+      final WordEntry entry = WordEntry.fromJson(<String, dynamic>{
+        'word': '  Espresso  ',
+        'hint': '  crema  ',
+      });
+
+      expect(entry.word, 'Espresso');
+      expect(entry.hint, 'crema');
     });
 
     test('serializes to JSON', () {
       const WordEntry entry = WordEntry(
         word: 'Sushi',
-        hints: <String>['nori', 'shari', 'wasabi'],
+        hint: 'nori',
       );
 
       expect(entry.toJson(), <String, dynamic>{
         'word': 'Sushi',
-        'hints': <String>['nori', 'shari', 'wasabi'],
+        'hint': 'nori',
       });
     });
 
-    test('throws descriptive error when hints are not exactly three', () {
+    test('throws descriptive error when hint is not a string', () {
       expect(
         () => WordEntry.fromJson(<String, dynamic>{
           'word': 'Sushi',
-          'hints': <String>['nori', 'wasabi'],
-        }),
-        throwsA(
-          isA<FormatException>().having(
-            (FormatException exception) => exception.message,
-            'message',
-            contains('exactly 3 hints'),
-          ),
-        ),
-      );
-    });
-
-    test('throws descriptive error when word is blank after trimming', () {
-      expect(
-        () => WordEntry.fromJson(<String, dynamic>{
-          'word': '   ',
-          'hints': <String>['one', 'two', 'three'],
+          'hint': <String>['nori'],
         }),
         throwsA(
           isA<FormatException>().having(
@@ -58,11 +52,27 @@ void main() {
       );
     });
 
-    test('throws descriptive error when any hint is blank after trimming', () {
+    test('throws descriptive error when word is blank after trimming', () {
+      expect(
+        () => WordEntry.fromJson(<String, dynamic>{
+          'word': '   ',
+          'hint': 'crema',
+        }),
+        throwsA(
+          isA<FormatException>().having(
+            (FormatException exception) => exception.message,
+            'message',
+            contains('non-empty'),
+          ),
+        ),
+      );
+    });
+
+    test('throws descriptive error when hint is blank after trimming', () {
       expect(
         () => WordEntry.fromJson(<String, dynamic>{
           'word': 'Sushi',
-          'hints': <String>['nori', '   ', 'wasabi'],
+          'hint': '   ',
         }),
         throwsA(
           isA<FormatException>().having(
@@ -83,7 +93,7 @@ void main() {
         'words': <Map<String, dynamic>>[
           <String, dynamic>{
             'word': 'Espresso',
-            'hints': <String>['crema', 'tamper', 'portafilter'],
+            'hint': 'crema',
           },
         ],
       });
@@ -100,7 +110,7 @@ void main() {
         words: <WordEntry>[
           WordEntry(
             word: 'Espresso',
-            hints: <String>['crema', 'tamper', 'portafilter'],
+            hint: 'crema',
           ),
         ],
       );
@@ -111,7 +121,7 @@ void main() {
         'words': <Map<String, dynamic>>[
           <String, dynamic>{
             'word': 'Espresso',
-            'hints': <String>['crema', 'tamper', 'portafilter'],
+            'hint': 'crema',
           },
         ],
       });
@@ -125,7 +135,7 @@ void main() {
           'words': <Map<String, dynamic>>[
             <String, dynamic>{
               'word': 'Espresso',
-              'hints': <String>['crema', 'tamper', 'portafilter'],
+              'hint': 'crema',
             },
           ],
         }),
@@ -148,7 +158,7 @@ void main() {
           'words': <Map<String, dynamic>>[
             <String, dynamic>{
               'word': 'Espresso',
-              'hints': <String>['crema', 'tamper', 'portafilter'],
+              'hint': 'crema',
             },
           ],
         }),

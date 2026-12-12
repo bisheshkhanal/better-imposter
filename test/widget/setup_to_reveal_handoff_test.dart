@@ -22,15 +22,15 @@ CategoriesRepository _buildTestRepository() {
         'words': <Map<String, dynamic>>[
           <String, dynamic>{
             'word': 'Elephant',
-            'hints': <String>['trunk', 'gray', 'tusk'],
+            'hint': 'trunk',
           },
           <String, dynamic>{
             'word': 'Giraffe',
-            'hints': <String>['tall', 'spotted', 'neck'],
+            'hint': 'tall',
           },
           <String, dynamic>{
             'word': 'Penguin',
-            'hints': <String>['cold', 'waddle', 'tuxedo'],
+            'hint': 'cold',
           },
         ],
       });
@@ -170,7 +170,8 @@ void main() {
       // then tap again — the second tap should be a no-op.
       final startBtn = find.byKey(const Key('setup.startGame'));
       await tester.tap(startBtn);
-      await tester.pump(); // processes callback, sets _isStarting = true, rebuilds
+      await tester
+          .pump(); // processes callback, sets _isStarting = true, rebuilds
       await tester.tap(startBtn); // button is now disabled — no-op
       await tester.pumpAndSettle(const Duration(seconds: 5));
 

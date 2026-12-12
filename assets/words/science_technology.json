@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "Quantum Entanglement",
-      "hints": [
-        "trade-offs emerge between speed and accuracy",
-        "infrastructure constraints influence adoption",
-        "standards and protocols enable interoperability"
-      ]
+      "hint": "nonlocality"
     },
     {
       "word": "Neural Network",
-      "hints": [
-        "breakthroughs usually follow incremental advances",
-        "modeling choices shape expected outcomes",
-        "research papers refine definitions over time"
-      ]
+      "hint": "backpropagation"
     },
     {
       "word": "CRISPR",
-      "hints": [
-        "trade-offs emerge between speed and accuracy",
-        "standards and protocols enable interoperability",
-        "infrastructure constraints influence adoption"
-      ]
+      "hint": "cas9"
     },
     {
       "word": "Blockchain",
-      "hints": [
-        "scaling from lab to deployment is nontrivial",
-        "breakthroughs usually follow incremental advances",
-        "research papers refine definitions over time"
-      ]
+      "hint": "immutability"
     },
     {
       "word": "Dark Matter",
-      "hints": [
-        "core understanding depends on underlying mechanisms",
-        "modeling choices shape expected outcomes",
-        "scaling from lab to deployment is nontrivial"
-      ]
+      "hint": "lensing"
     },
     {
       "word": "Machine Learning",
-      "hints": [
-        "real-world applications expose practical limits",
-        "standards and protocols enable interoperability",
-        "trade-offs emerge between speed and accuracy"
-      ]
+      "hint": "overfitting"
     },
     {
       "word": "Nanotechnology",
-      "hints": [
-        "modeling choices shape expected outcomes",
-        "failure modes reveal design assumptions",
-        "breakthroughs usually follow incremental advances"
-      ]
+      "hint": "nanoscale"
     },
     {
       "word": "Photosynthesis",
-      "hints": [
-        "breakthroughs usually follow incremental advances",
-        "standards and protocols enable interoperability",
-        "research papers refine definitions over time"
-      ]
+      "hint": "chlorophyll"
     },
     {
       "word": "Superconductor",
-      "hints": [
-        "real-world applications expose practical limits",
-        "core understanding depends on underlying mechanisms",
-        "measurement precision changes interpretation"
-      ]
+      "hint": "levitation"
     },
     {
       "word": "Genome Sequencing",
-      "hints": [
-        "scaling from lab to deployment is nontrivial",
-        "interdisciplinary work often drives progress",
-        "modeling choices shape expected outcomes"
-      ]
+      "hint": "nucleotides"
     },
     {
       "word": "Quantum Computing",
-      "hints": [
-        "interdisciplinary work often drives progress",
-        "real-world applications expose practical limits",
-        "research papers refine definitions over time"
-      ]
+      "hint": "qubits"
     },
     {
       "word": "Renewable Energy",
-      "hints": [
-        "trade-offs emerge between speed and accuracy",
-        "breakthroughs usually follow incremental advances",
-        "real-world applications expose practical limits"
-      ]
+      "hint": "intermittency"
     },
     {
       "word": "Particle Accelerator",
-      "hints": [
-        "measurement precision changes interpretation",
-        "research papers refine definitions over time",
-        "trade-offs emerge between speed and accuracy"
-      ]
+      "hint": "collider"
     },
     {
       "word": "Cloud Computing",
-      "hints": [
-        "measurement precision changes interpretation",
-        "standards and protocols enable interoperability",
-        "modeling choices shape expected outcomes"
-      ]
+      "hint": "virtualization"
     },
     {
       "word": "Cybersecurity",
-      "hints": [
-        "scaling from lab to deployment is nontrivial",
-        "research papers refine definitions over time",
-        "modeling choices shape expected outcomes"
-      ]
+      "hint": "hardening"
     },
     {
       "word": "Lithium Battery",
-      "hints": [
-        "breakthroughs usually follow incremental advances",
-        "scaling from lab to deployment is nontrivial",
-        "failure modes reveal design assumptions"
-      ]
+      "hint": "anode"
     },
     {
       "word": "Semiconductor",
-      "hints": [
-        "core understanding depends on underlying mechanisms",
-        "failure modes reveal design assumptions",
-        "interdisciplinary work often drives progress"
-      ]
+      "hint": "doping"
     },
     {
       "word": "Encryption",
-      "hints": [
-        "scaling from lab to deployment is nontrivial",
-        "trade-offs emerge between speed and accuracy",
-        "interdisciplinary work often drives progress"
-      ]
+      "hint": "ciphertext"
     },
     {
       "word": "Bioinformatics",
-      "hints": [
-        "trade-offs emerge between speed and accuracy",
-        "infrastructure constraints influence adoption",
-        "failure modes reveal design assumptions"
-      ]
+      "hint": "genomics"
     },
     {
       "word": "Telescope Array",
-      "hints": [
-        "trade-offs emerge between speed and accuracy",
-        "research papers refine definitions over time",
-        "modeling choices shape expected outcomes"
-      ]
+      "hint": "interferometry"
     },
     {
       "word": "Fusion Reactor",
-      "hints": [
-        "core understanding depends on underlying mechanisms",
-        "modeling choices shape expected outcomes",
-        "scaling from lab to deployment is nontrivial"
-      ]
+      "hint": "tokamak"
     },
     {
       "word": "Signal Processing",
-      "hints": [
-        "failure modes reveal design assumptions",
-        "standards and protocols enable interoperability",
-        "measurement precision changes interpretation"
-      ]
+      "hint": "filtering"
     },
     {
       "word": "Robotics",
-      "hints": [
-        "breakthroughs usually follow incremental advances",
-        "scaling from lab to deployment is nontrivial",
-        "research papers refine definitions over time"
-      ]
+      "hint": "actuators"
     },
     {
       "word": "Exoplanet",
-      "hints": [
-        "scaling from lab to deployment is nontrivial",
-        "measurement precision changes interpretation",
-        "failure modes reveal design assumptions"
-      ]
+      "hint": "transit"
     },
     {
       "word": "Data Center",
-      "hints": [
-        "modeling choices shape expected outcomes",
-        "standards and protocols enable interoperability",
-        "scaling from lab to deployment is nontrivial"
-      ]
+      "hint": "redundancy"
     },
     {
       "word": "Distributed System",
-      "hints": [
-        "failure modes reveal design assumptions",
-        "modeling choices shape expected outcomes",
-        "core understanding depends on underlying mechanisms"
-      ]
+      "hint": "consensus"
     },
     {
       "word": "Thermodynamics",
-      "hints": [
-        "trade-offs emerge between speed and accuracy",
-        "breakthroughs usually follow incremental advances",
-        "modeling choices shape expected outcomes"
-      ]
+      "hint": "entropy"
     },
     {
       "word": "Genetic Drift",
-      "hints": [
-        "failure modes reveal design assumptions",
-        "standards and protocols enable interoperability",
-        "core understanding depends on underlying mechanisms"
-      ]
+      "hint": "bottleneck"
     },
     {
       "word": "Microprocessor",
-      "hints": [
-        "trade-offs emerge between speed and accuracy",
-        "real-world applications expose practical limits",
-        "research papers refine definitions over time"
-      ]
+      "hint": "lithography"
     },
     {
       "word": "Optical Fiber",
-      "hints": [
-        "standards and protocols enable interoperability",
-        "research papers refine definitions over time",
-        "failure modes reveal design assumptions"
-      ]
+      "hint": "refraction"
     }
   ]
 }

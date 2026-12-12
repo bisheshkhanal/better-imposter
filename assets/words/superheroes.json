@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "Spider-Man",
-      "hints": [
-        "alter ego management is a recurring conflict",
-        "villain matchups test specific weaknesses",
-        "signature gadget or ability has trade-offs"
-      ]
+      "hint": "webbing"
     },
     {
       "word": "Batman",
-      "hints": [
-        "alter ego management is a recurring conflict",
-        "origin story frames moral decision-making",
-        "team dynamics expose contrasting values"
-      ]
+      "hint": "gotham"
     },
     {
       "word": "Superman",
-      "hints": [
-        "alternate timelines reinterpret core traits",
-        "signature gadget or ability has trade-offs",
-        "public perception shifts between arcs"
-      ]
+      "hint": "kryptonite"
     },
     {
       "word": "Wonder Woman",
-      "hints": [
-        "villain matchups test specific weaknesses",
-        "city or realm acts as narrative ecosystem",
-        "alter ego management is a recurring conflict"
-      ]
+      "hint": "lasso"
     },
     {
       "word": "Iron Man",
-      "hints": [
-        "origin story frames moral decision-making",
-        "signature gadget or ability has trade-offs",
-        "personal stakes often outweigh global ones"
-      ]
+      "hint": "reactor"
     },
     {
       "word": "Captain America",
-      "hints": [
-        "personal stakes often outweigh global ones",
-        "team dynamics expose contrasting values",
-        "alternate timelines reinterpret core traits"
-      ]
+      "hint": "vibranium"
     },
     {
       "word": "Black Panther",
-      "hints": [
-        "signature gadget or ability has trade-offs",
-        "origin story frames moral decision-making",
-        "public perception shifts between arcs"
-      ]
+      "hint": "wakanda"
     },
     {
       "word": "Doctor Strange",
-      "hints": [
-        "symbol or costume carries thematic meaning",
-        "villain matchups test specific weaknesses",
-        "public perception shifts between arcs"
-      ]
+      "hint": "sanctum"
     },
     {
       "word": "Scarlet Witch",
-      "hints": [
-        "personal stakes often outweigh global ones",
-        "team dynamics expose contrasting values",
-        "power limitations create narrative tension"
-      ]
+      "hint": "chaos"
     },
     {
       "word": "Thor",
-      "hints": [
-        "personal stakes often outweigh global ones",
-        "mentor relationships shape growth arcs",
-        "origin story frames moral decision-making"
-      ]
+      "hint": "mjolnir"
     },
     {
       "word": "Hulk",
-      "hints": [
-        "villain matchups test specific weaknesses",
-        "alternate timelines reinterpret core traits",
-        "signature gadget or ability has trade-offs"
-      ]
+      "hint": "gamma"
     },
     {
       "word": "Daredevil",
-      "hints": [
-        "mentor relationships shape growth arcs",
-        "villain matchups test specific weaknesses",
-        "symbol or costume carries thematic meaning"
-      ]
+      "hint": "echolocation"
     },
     {
       "word": "The Flash",
-      "hints": [
-        "team dynamics expose contrasting values",
-        "signature gadget or ability has trade-offs",
-        "mentor relationships shape growth arcs"
-      ]
+      "hint": "speedforce"
     },
     {
       "word": "Aquaman",
-      "hints": [
-        "mentor relationships shape growth arcs",
-        "origin story frames moral decision-making",
-        "symbol or costume carries thematic meaning"
-      ]
+      "hint": "atlantis"
     },
     {
       "word": "Green Lantern",
-      "hints": [
-        "signature gadget or ability has trade-offs",
-        "alter ego management is a recurring conflict",
-        "power limitations create narrative tension"
-      ]
+      "hint": "willpower"
     },
     {
       "word": "Nightwing",
-      "hints": [
-        "alternate timelines reinterpret core traits",
-        "villain matchups test specific weaknesses",
-        "city or realm acts as narrative ecosystem"
-      ]
+      "hint": "escrima"
     },
     {
       "word": "Raven",
-      "hints": [
-        "power limitations create narrative tension",
-        "origin story frames moral decision-making",
-        "alter ego management is a recurring conflict"
-      ]
+      "hint": "empath"
     },
     {
       "word": "Cyborg",
-      "hints": [
-        "team dynamics expose contrasting values",
-        "signature gadget or ability has trade-offs",
-        "public perception shifts between arcs"
-      ]
+      "hint": "motherbox"
     },
     {
       "word": "Starfire",
-      "hints": [
-        "personal stakes often outweigh global ones",
-        "symbol or costume carries thematic meaning",
-        "public perception shifts between arcs"
-      ]
+      "hint": "tamaran"
     },
     {
       "word": "Wolverine",
-      "hints": [
-        "villain matchups test specific weaknesses",
-        "public perception shifts between arcs",
-        "alternate timelines reinterpret core traits"
-      ]
+      "hint": "adamantium"
     },
     {
       "word": "Storm",
-      "hints": [
-        "symbol or costume carries thematic meaning",
-        "alternate timelines reinterpret core traits",
-        "city or realm acts as narrative ecosystem"
-      ]
+      "hint": "tempest"
     },
     {
       "word": "Jean Grey",
-      "hints": [
-        "signature gadget or ability has trade-offs",
-        "mentor relationships shape growth arcs",
-        "public perception shifts between arcs"
-      ]
+      "hint": "phoenix"
     },
     {
       "word": "Deadpool",
-      "hints": [
-        "public perception shifts between arcs",
-        "alter ego management is a recurring conflict",
-        "mentor relationships shape growth arcs"
-      ]
+      "hint": "chimichanga"
     },
     {
       "word": "Ant-Man",
-      "hints": [
-        "alter ego management is a recurring conflict",
-        "personal stakes often outweigh global ones",
-        "origin story frames moral decision-making"
-      ]
+      "hint": "pym"
     },
     {
       "word": "Wasp",
-      "hints": [
-        "alter ego management is a recurring conflict",
-        "villain matchups test specific weaknesses",
-        "origin story frames moral decision-making"
-      ]
+      "hint": "stinger"
     },
     {
       "word": "Shazam",
-      "hints": [
-        "origin story frames moral decision-making",
-        "team dynamics expose contrasting values",
-        "personal stakes often outweigh global ones"
-      ]
+      "hint": "wizard"
     },
     {
       "word": "Moon Knight",
-      "hints": [
-        "origin story frames moral decision-making",
-        "symbol or costume carries thematic meaning",
-        "public perception shifts between arcs"
-      ]
+      "hint": "khonshu"
     },
     {
       "word": "Ms Marvel",
-      "hints": [
-        "signature gadget or ability has trade-offs",
-        "alter ego management is a recurring conflict",
-        "personal stakes often outweigh global ones"
-      ]
+      "hint": "embiggen"
     },
     {
       "word": "Blue Beetle",
-      "hints": [
-        "alternate timelines reinterpret core traits",
-        "power limitations create narrative tension",
-        "origin story frames moral decision-making"
-      ]
+      "hint": "scarab"
     },
     {
       "word": "Robin",
-      "hints": [
-        "signature gadget or ability has trade-offs",
-        "city or realm acts as narrative ecosystem",
-        "alter ego management is a recurring conflict"
-      ]
+      "hint": "sidekick"
     }
   ]
 }

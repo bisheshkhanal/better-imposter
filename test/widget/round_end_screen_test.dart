@@ -34,7 +34,7 @@ CategoriesRepository _buildRepository({
         'words': words
             .map((WordEntry entry) => <String, dynamic>{
                   'word': entry.word,
-                  'hints': entry.hints,
+                  'hint': entry.hint,
                 })
             .toList(growable: false),
       });
@@ -81,7 +81,7 @@ Widget _buildTestAppWithRouter({
     wordsByCategory: <String, List<WordEntry>>{
       'test': <WordEntry>[
         gameState.secretWord,
-        const WordEntry(word: 'Banana', hints: ['Yellow', 'Fruit', 'Peel']),
+        const WordEntry(word: 'Banana', hint: 'Yellow'),
       ],
     },
   );
@@ -224,18 +224,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.crew,
         winReason: 'Crew identified the imposter!',
         imposterGuess: 'wrong', // Prevent modal from showing
@@ -258,18 +255,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.imposter,
         winReason: 'Imposter escaped detection!',
       );
@@ -292,19 +286,16 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(id: 'p2', name: 'Carol', isImposter: true, assignedWord: null),
           Player(
               id: 'p3',
               name: 'Dave',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.crew,
       );
 
@@ -323,18 +314,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.imposter,
         winReason: 'Imposter guessed the word!',
         imposterGuess: 'apple',
@@ -356,18 +344,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.crew,
         winReason: 'Crew identified the imposter!',
         imposterGuess: 'banana',
@@ -390,18 +375,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.crew,
       );
 
@@ -421,18 +403,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.imposter,
       );
 
@@ -450,19 +429,16 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(id: 'p2', name: 'Carol', isImposter: true, assignedWord: null),
           Player(
               id: 'p3',
               name: 'Dave',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.crew,
       );
 
@@ -472,7 +448,8 @@ void main() {
       expect(find.byKey(const Key('imposterGuess.title')), findsNothing);
     });
 
-    testWidgets('submitting correct guess updates state and shows correct result',
+    testWidgets(
+        'submitting correct guess updates state and shows correct result',
         (WidgetTester tester) async {
       final gameState = _createEndedState(
         players: const [
@@ -480,18 +457,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.crew,
       );
 
@@ -499,7 +473,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Enter correct guess
-      await tester.enterText(find.byKey(const Key('imposterGuess.input')), 'apple');
+      await tester.enterText(
+          find.byKey(const Key('imposterGuess.input')), 'apple');
       await tester.tap(find.byKey(const Key('imposterGuess.submit')));
       await tester.pumpAndSettle();
 
@@ -517,7 +492,8 @@ void main() {
       expect(find.text('apple (Correct)'), findsOneWidget);
     });
 
-    testWidgets('submitting incorrect guess updates state and shows incorrect result',
+    testWidgets(
+        'submitting incorrect guess updates state and shows incorrect result',
         (WidgetTester tester) async {
       final gameState = _createEndedState(
         players: const [
@@ -525,18 +501,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.crew,
       );
 
@@ -544,7 +517,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Enter incorrect guess
-      await tester.enterText(find.byKey(const Key('imposterGuess.input')), 'banana');
+      await tester.enterText(
+          find.byKey(const Key('imposterGuess.input')), 'banana');
       await tester.tap(find.byKey(const Key('imposterGuess.submit')));
       await tester.pumpAndSettle();
 
@@ -569,18 +543,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.crew,
       );
 
@@ -588,7 +559,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Enter empty guess
-      await tester.enterText(find.byKey(const Key('imposterGuess.input')), '   ');
+      await tester.enterText(
+          find.byKey(const Key('imposterGuess.input')), '   ');
       await tester.tap(find.byKey(const Key('imposterGuess.submit')));
       await tester.pumpAndSettle();
 
@@ -607,18 +579,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.crew,
         imposterGuess: 'wrong', // Prevent modal
       );
@@ -640,18 +609,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.crew,
         imposterGuess: 'wrong', // Prevent modal
       );
@@ -674,18 +640,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.crew,
         imposterGuess: 'wrong', // Prevent modal
       );
@@ -702,7 +665,8 @@ void main() {
 
   // ── Pass 1: round-end restart-reset ───────────────────────────
   group('Pass 1: round-end restart-reset', () {
-    testWidgets('"New Categories" resets setup with same players, empty categories',
+    testWidgets(
+        '"New Categories" resets setup with same players, empty categories',
         (WidgetTester tester) async {
       final gameState = _createEndedState(
         players: const [
@@ -710,18 +674,15 @@ void main() {
               id: 'p0',
               name: 'Alice',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Charlie',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.imposter,
       );
 
@@ -751,18 +712,15 @@ void main() {
               id: 'p0',
               name: 'Alice',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Charlie',
               isImposter: false,
-              assignedWord:
-                  WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree'])),
+              assignedWord: WordEntry(word: 'Apple', hint: 'Red')),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.imposter,
       );
 
@@ -792,20 +750,17 @@ void main() {
             id: 'p0',
             name: 'Alice',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'Red'),
           ),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
             id: 'p2',
             name: 'Charlie',
             isImposter: false,
-            assignedWord:
-                WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'Red'),
           ),
         ],
-        secretWord:
-            const WordEntry(word: 'Apple', hints: ['Red', 'Fruit', 'Tree']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Red'),
         winner: Winner.imposter,
       );
     }

@@ -8,7 +8,7 @@ Scope: local delta from the repo root `AGENTS.md`.
 ## WHERE TO LOOK
 - `data/categories_repository.dart` — asset path contract, parsing, global uniqueness validation, and random selection.
 - `models/category.dart` — category JSON contract.
-- `models/word_entry.dart` — word + exactly-3-hints contract.
+- `models/word_entry.dart` — word + single-hint contract.
 - `test/unit/features/categories/` — the authoritative checks for schema quality and dataset constraints.
 
 ## CONVENTIONS
@@ -19,6 +19,6 @@ Scope: local delta from the repo root `AGENTS.md`.
 
 ## ANTI-PATTERNS
 - Do not add duplicate category ids or duplicate words across the full corpus.
-- Do not relax the `WordEntry` hint count; tests require exactly 3 hints.
+- Do not relax the `WordEntry` hint contract; tests require one non-empty string.
 - Do not return null-like sentinel values for empty category selection; current contract throws `ArgumentError`.
 - Do not bypass repository tests when changing parsing or selection semantics.

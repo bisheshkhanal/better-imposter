@@ -32,7 +32,7 @@ CategoriesRepository _buildRepository({
         'words': words
             .map((WordEntry entry) => <String, dynamic>{
                   'word': entry.word,
-                  'hints': entry.hints,
+                  'hint': entry.hint,
                 })
             .toList(growable: false),
       });
@@ -130,15 +130,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: []),
+        secretWord: const WordEntry(word: 'Apple', hint: ''),
         currentVoterIndex: 0,
       );
 
@@ -163,15 +163,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: []),
+        secretWord: const WordEntry(word: 'Apple', hint: ''),
       );
 
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
@@ -200,15 +200,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: []),
+        secretWord: const WordEntry(word: 'Apple', hint: ''),
         currentVoterIndex: 0,
       );
 
@@ -237,15 +237,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: []),
+        secretWord: const WordEntry(word: 'Apple', hint: ''),
         currentVoterIndex: 2, // Last voter
         votes: {'p0': 'p1', 'p1': 'p0'}, // Alex voted Bob, Bob voted Alex
       );
@@ -278,20 +278,20 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
           Player(
               id: 'p3',
               name: 'Dave',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: []),
+        secretWord: const WordEntry(word: 'Apple', hint: ''),
         currentVoterIndex: 3, // Last voter
         votes: {
           'p0': 'p1',
@@ -324,15 +324,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: []),
+        secretWord: const WordEntry(word: 'Apple', hint: ''),
       );
 
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
@@ -353,15 +353,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: []),
+        secretWord: const WordEntry(word: 'Apple', hint: ''),
       );
 
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));

@@ -347,7 +347,7 @@ class GameProvider extends StateNotifier<GameState> {
       final String key = trimmed.toLowerCase();
       if (categoryWordKeys.contains(key)) continue;
       if (!seenCustomKeys.add(key)) continue;
-      pool.add(WordEntry(word: trimmed, hints: const <String>[]));
+      pool.add(WordEntry(word: trimmed, hint: ''));
     }
 
     return pool;

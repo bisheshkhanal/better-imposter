@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "The Godfather",
-      "hints": [
-        "sound design carries hidden narrative cues",
-        "often analyzed through cinematography choices",
-        "performances are remembered for subtle decisions"
-      ]
+      "hint": "consigliere"
     },
     {
       "word": "Inception",
-      "hints": [
-        "often analyzed through cinematography choices",
-        "rewatches reveal foreshadowing details",
-        "performances are remembered for subtle decisions"
-      ]
+      "hint": "totem"
     },
     {
       "word": "Parasite",
-      "hints": [
-        "awards conversation highlighted craft departments",
-        "editing rhythm shapes emotional pacing",
-        "dialogue lines entered broader pop culture"
-      ]
+      "hint": "semibasement"
     },
     {
       "word": "The Matrix",
-      "hints": [
-        "often analyzed through cinematography choices",
-        "genre expectations are bent in notable ways",
-        "rewatches reveal foreshadowing details"
-      ]
+      "hint": "redpill"
     },
     {
       "word": "Spirited Away",
-      "hints": [
-        "sound design carries hidden narrative cues",
-        "performances are remembered for subtle decisions",
-        "final act choices remain debated by audiences"
-      ]
+      "hint": "bathhouse"
     },
     {
       "word": "Breaking Bad",
-      "hints": [
-        "often analyzed through cinematography choices",
-        "editing rhythm shapes emotional pacing",
-        "final act choices remain debated by audiences"
-      ]
+      "hint": "heisenberg"
     },
     {
       "word": "The Office",
-      "hints": [
-        "awards conversation highlighted craft departments",
-        "sound design carries hidden narrative cues",
-        "production constraints influenced creative outcomes"
-      ]
+      "hint": "mockumentary"
     },
     {
       "word": "Stranger Things",
-      "hints": [
-        "sound design carries hidden narrative cues",
-        "dialogue lines entered broader pop culture",
-        "editing rhythm shapes emotional pacing"
-      ]
+      "hint": "upside-down"
     },
     {
       "word": "Interstellar",
-      "hints": [
-        "editing rhythm shapes emotional pacing",
-        "character arcs drive most fan discussions",
-        "performances are remembered for subtle decisions"
-      ]
+      "hint": "tesseract"
     },
     {
       "word": "The Dark Knight",
-      "hints": [
-        "character arcs drive most fan discussions",
-        "rewatches reveal foreshadowing details",
-        "editing rhythm shapes emotional pacing"
-      ]
+      "hint": "interrogation"
     },
     {
       "word": "Pulp Fiction",
-      "hints": [
-        "production constraints influenced creative outcomes",
-        "character arcs drive most fan discussions",
-        "awards conversation highlighted craft departments"
-      ]
+      "hint": "nonlinear"
     },
     {
       "word": "The Wire",
-      "hints": [
-        "critical reception changed after release window",
-        "character arcs drive most fan discussions",
-        "often analyzed through cinematography choices"
-      ]
+      "hint": "institutions"
     },
     {
       "word": "Succession",
-      "hints": [
-        "editing rhythm shapes emotional pacing",
-        "awards conversation highlighted craft departments",
-        "sound design carries hidden narrative cues"
-      ]
+      "hint": "boardroom"
     },
     {
       "word": "Mad Men",
-      "hints": [
-        "rewatches reveal foreshadowing details",
-        "dialogue lines entered broader pop culture",
-        "critical reception changed after release window"
-      ]
+      "hint": "pitch"
     },
     {
       "word": "The Crown",
-      "hints": [
-        "sound design carries hidden narrative cues",
-        "final act choices remain debated by audiences",
-        "awards conversation highlighted craft departments"
-      ]
+      "hint": "abdication"
     },
     {
       "word": "The Last of Us",
-      "hints": [
-        "dialogue lines entered broader pop culture",
-        "often analyzed through cinematography choices",
-        "awards conversation highlighted craft departments"
-      ]
+      "hint": "cordyceps"
     },
     {
       "word": "Whiplash",
-      "hints": [
-        "dialogue lines entered broader pop culture",
-        "awards conversation highlighted craft departments",
-        "genre expectations are bent in notable ways"
-      ]
+      "hint": "metronome"
     },
     {
       "word": "Moonlight",
-      "hints": [
-        "rewatches reveal foreshadowing details",
-        "performances are remembered for subtle decisions",
-        "production constraints influenced creative outcomes"
-      ]
+      "hint": "triptych"
     },
     {
       "word": "Arrival",
-      "hints": [
-        "critical reception changed after release window",
-        "editing rhythm shapes emotional pacing",
-        "sound design carries hidden narrative cues"
-      ]
+      "hint": "logogram"
     },
     {
       "word": "Severance",
-      "hints": [
-        "sound design carries hidden narrative cues",
-        "genre expectations are bent in notable ways",
-        "critical reception changed after release window"
-      ]
+      "hint": "innie"
     },
     {
       "word": "The Bear",
-      "hints": [
-        "editing rhythm shapes emotional pacing",
-        "performances are remembered for subtle decisions",
-        "rewatches reveal foreshadowing details"
-      ]
+      "hint": "brigade"
     },
     {
       "word": "Fargo",
-      "hints": [
-        "awards conversation highlighted craft departments",
-        "character arcs drive most fan discussions",
-        "sound design carries hidden narrative cues"
-      ]
+      "hint": "woodchipper"
     },
     {
       "word": "Blade Runner",
-      "hints": [
-        "dialogue lines entered broader pop culture",
-        "critical reception changed after release window",
-        "often analyzed through cinematography choices"
-      ]
+      "hint": "replicant"
     },
     {
       "word": "Her",
-      "hints": [
-        "final act choices remain debated by audiences",
-        "critical reception changed after release window",
-        "performances are remembered for subtle decisions"
-      ]
+      "hint": "samantha"
     },
     {
       "word": "Amelie",
-      "hints": [
-        "critical reception changed after release window",
-        "editing rhythm shapes emotional pacing",
-        "performances are remembered for subtle decisions"
-      ]
+      "hint": "whimsy"
     },
     {
       "word": "Oldboy",
-      "hints": [
-        "final act choices remain debated by audiences",
-        "character arcs drive most fan discussions",
-        "editing rhythm shapes emotional pacing"
-      ]
+      "hint": "hammer"
     },
     {
       "word": "Chernobyl",
-      "hints": [
-        "production constraints influenced creative outcomes",
-        "character arcs drive most fan discussions",
-        "final act choices remain debated by audiences"
-      ]
+      "hint": "graphite"
     },
     {
       "word": "True Detective",
-      "hints": [
-        "genre expectations are bent in notable ways",
-        "often analyzed through cinematography choices",
-        "awards conversation highlighted craft departments"
-      ]
+      "hint": "anthology"
     },
     {
       "word": "Shogun",
-      "hints": [
-        "awards conversation highlighted craft departments",
-        "critical reception changed after release window",
-        "dialogue lines entered broader pop culture"
-      ]
+      "hint": "daimyo"
     },
     {
       "word": "Everything Everywhere All at Once",
-      "hints": [
-        "rewatches reveal foreshadowing details",
-        "final act choices remain debated by audiences",
-        "production constraints influenced creative outcomes"
-      ]
+      "hint": "bagel"
     }
   ]
 }

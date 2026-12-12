@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "Hogwarts",
-      "hints": [
-        "backstory reveals why it matters emotionally",
-        "symbolic role grows across later books",
-        "school life and conflict intersect around it"
-      ]
+      "hint": "sorting"
     },
     {
       "word": "Diagon Alley",
-      "hints": [
-        "magical law or ethics complicate its use",
-        "wizarding-world rule with major plot consequences",
-        "school life and conflict intersect around it"
-      ]
+      "hint": "galleons"
     },
     {
       "word": "Hogsmeade",
-      "hints": [
-        "wizarding-world rule with major plot consequences",
-        "often revisited through character memory and trauma",
-        "school life and conflict intersect around it"
-      ]
+      "hint": "butterbeer"
     },
     {
       "word": "Sorting Hat",
-      "hints": [
-        "fan debates focus on overlooked implications",
-        "magical law or ethics complicate its use",
-        "protective and destructive uses both appear"
-      ]
+      "hint": "houses"
     },
     {
       "word": "Marauders Map",
-      "hints": [
-        "artifact or spell mechanics drive key scenes",
-        "legacy themes are reinforced through it",
-        "fan debates focus on overlooked implications"
-      ]
+      "hint": "mischief"
     },
     {
       "word": "Pensieve",
-      "hints": [
-        "linked to house identity and allegiance",
-        "symbolic role grows across later books",
-        "artifact or spell mechanics drive key scenes"
-      ]
+      "hint": "memories"
     },
     {
       "word": "Horcrux",
-      "hints": [
-        "linked to house identity and allegiance",
-        "legacy themes are reinforced through it",
-        "often revisited through character memory and trauma"
-      ]
+      "hint": "splitting"
     },
     {
       "word": "Azkaban",
-      "hints": [
-        "linked to house identity and allegiance",
-        "school life and conflict intersect around it",
-        "wizarding-world rule with major plot consequences"
-      ]
+      "hint": "dementors"
     },
     {
       "word": "Patronus",
-      "hints": [
-        "backstory reveals why it matters emotionally",
-        "symbolic role grows across later books",
-        "artifact or spell mechanics drive key scenes"
-      ]
+      "hint": "shield"
     },
     {
       "word": "Quidditch",
-      "hints": [
-        "backstory reveals why it matters emotionally",
-        "protective and destructive uses both appear",
-        "often revisited through character memory and trauma"
-      ]
+      "hint": "snitch"
     },
     {
       "word": "Platform Nine and Three Quarters",
-      "hints": [
-        "symbolic role grows across later books",
-        "linked to house identity and allegiance",
-        "legacy themes are reinforced through it"
-      ]
+      "hint": "barrier"
     },
     {
       "word": "Triwizard Tournament",
-      "hints": [
-        "institutional decisions affect who controls it",
-        "linked to house identity and allegiance",
-        "legacy themes are reinforced through it"
-      ]
+      "hint": "champions"
     },
     {
       "word": "Room of Requirement",
-      "hints": [
-        "institutional decisions affect who controls it",
-        "wizarding-world rule with major plot consequences",
-        "symbolic role grows across later books"
-      ]
+      "hint": "need"
     },
     {
       "word": "Order of the Phoenix",
-      "hints": [
-        "often revisited through character memory and trauma",
-        "backstory reveals why it matters emotionally",
-        "magical law or ethics complicate its use"
-      ]
+      "hint": "resistance"
     },
     {
       "word": "Death Eaters",
-      "hints": [
-        "protective and destructive uses both appear",
-        "wizarding-world rule with major plot consequences",
-        "magical law or ethics complicate its use"
-      ]
+      "hint": "darkmark"
     },
     {
       "word": "Forbidden Forest",
-      "hints": [
-        "wizarding-world rule with major plot consequences",
-        "artifact or spell mechanics drive key scenes",
-        "legacy themes are reinforced through it"
-      ]
+      "hint": "centaurs"
     },
     {
       "word": "Ministry of Magic",
-      "hints": [
-        "linked to house identity and allegiance",
-        "school life and conflict intersect around it",
-        "legacy themes are reinforced through it"
-      ]
+      "hint": "bureaucracy"
     },
     {
       "word": "Time-Turner",
-      "hints": [
-        "symbolic role grows across later books",
-        "school life and conflict intersect around it",
-        "backstory reveals why it matters emotionally"
-      ]
+      "hint": "paradox"
     },
     {
       "word": "Elder Wand",
-      "hints": [
-        "protective and destructive uses both appear",
-        "symbolic role grows across later books",
-        "wizarding-world rule with major plot consequences"
-      ]
+      "hint": "allegiance"
     },
     {
       "word": "Goblet of Fire",
-      "hints": [
-        "artifact or spell mechanics drive key scenes",
-        "institutional decisions affect who controls it",
-        "magical law or ethics complicate its use"
-      ]
+      "hint": "selection"
     },
     {
       "word": "Half-Blood Prince",
-      "hints": [
-        "fan debates focus on overlooked implications",
-        "institutional decisions affect who controls it",
-        "wizarding-world rule with major plot consequences"
-      ]
+      "hint": "annotation"
     },
     {
       "word": "Dementor",
-      "hints": [
-        "linked to house identity and allegiance",
-        "fan debates focus on overlooked implications",
-        "backstory reveals why it matters emotionally"
-      ]
+      "hint": "despair"
     },
     {
       "word": "Polyjuice Potion",
-      "hints": [
-        "backstory reveals why it matters emotionally",
-        "protective and destructive uses both appear",
-        "magical law or ethics complicate its use"
-      ]
+      "hint": "disguise"
     },
     {
       "word": "Gringotts",
-      "hints": [
-        "often revisited through character memory and trauma",
-        "fan debates focus on overlooked implications",
-        "protective and destructive uses both appear"
-      ]
+      "hint": "vaults"
     },
     {
       "word": "Owl Post",
-      "hints": [
-        "magical law or ethics complicate its use",
-        "school life and conflict intersect around it",
-        "backstory reveals why it matters emotionally"
-      ]
+      "hint": "parchment"
     },
     {
       "word": "The Burrow",
-      "hints": [
-        "legacy themes are reinforced through it",
-        "protective and destructive uses both appear",
-        "institutional decisions affect who controls it"
-      ]
+      "hint": "crooked"
     },
     {
       "word": "Dumbledores Army",
-      "hints": [
-        "backstory reveals why it matters emotionally",
-        "legacy themes are reinforced through it",
-        "protective and destructive uses both appear"
-      ]
+      "hint": "rebellion"
     },
     {
       "word": "Occlumency",
-      "hints": [
-        "school life and conflict intersect around it",
-        "often revisited through character memory and trauma",
-        "legacy themes are reinforced through it"
-      ]
+      "hint": "shielding"
     },
     {
       "word": "Legilimency",
-      "hints": [
-        "fan debates focus on overlooked implications",
-        "institutional decisions affect who controls it",
-        "wizarding-world rule with major plot consequences"
-      ]
+      "hint": "intrusion"
     },
     {
       "word": "Portkey",
-      "hints": [
-        "school life and conflict intersect around it",
-        "legacy themes are reinforced through it",
-        "wizarding-world rule with major plot consequences"
-      ]
+      "hint": "transport"
     }
   ]
 }

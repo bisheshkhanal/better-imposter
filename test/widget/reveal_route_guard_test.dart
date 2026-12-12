@@ -52,7 +52,7 @@ void main() {
           'words': <Map<String, dynamic>>[
             <String, dynamic>{
               'word': 'Elephant',
-              'hints': <String>['trunk', 'gray', 'tusk'],
+              'hint': 'trunk',
             },
           ],
         });
@@ -81,7 +81,7 @@ void main() {
           isImposter: false,
           assignedWord: const WordEntry(
             word: 'Elephant',
-            hints: <String>['trunk', 'gray', 'tusk'],
+            hint: 'trunk',
           ),
         ),
         Player(
@@ -96,13 +96,13 @@ void main() {
           isImposter: false,
           assignedWord: const WordEntry(
             word: 'Elephant',
-            hints: <String>['trunk', 'gray', 'tusk'],
+            hint: 'trunk',
           ),
         ),
       ],
       secretWord: const WordEntry(
         word: 'Elephant',
-        hints: <String>['trunk', 'gray', 'tusk'],
+        hint: 'trunk',
       ),
       currentPlayerIndex: 0,
       phase: GamePhase.reveal,

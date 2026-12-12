@@ -32,7 +32,7 @@ CategoriesRepository _buildRepository({
         'words': words
             .map((WordEntry entry) => <String, dynamic>{
                   'word': entry.word,
-                  'hints': entry.hints,
+                  'hint': entry.hint,
                 })
             .toList(growable: false),
       });
@@ -145,7 +145,7 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
           Player(
             id: 'p1',
@@ -157,10 +157,10 @@ void main() {
             id: 'p2',
             name: 'Carol',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
         currentTurnIndex: 0,
       );
 
@@ -181,7 +181,7 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
           Player(
             id: 'p1',
@@ -193,10 +193,10 @@ void main() {
             id: 'p2',
             name: 'Carol',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
         currentTurnIndex: 2,
       );
 
@@ -217,7 +217,7 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
           Player(
             id: 'p1',
@@ -226,7 +226,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
         currentTurnIndex: 0,
       );
 
@@ -275,7 +275,7 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
           Player(
             id: 'p1',
@@ -284,7 +284,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
         currentTurnIndex: 1, // Last player
       );
 
@@ -335,10 +335,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
         timerEnabled: true,
         timerSeconds: 60,
         remainingSeconds: 60,
@@ -358,10 +358,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
         timerEnabled: false,
       );
 
@@ -381,10 +381,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
         timerEnabled: true,
         timerSeconds: 60,
         remainingSeconds: 0, // Timer at zero
@@ -404,10 +404,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
         timerEnabled: true,
         timerSeconds: 60,
         remainingSeconds: 0,
@@ -459,10 +459,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
         timerEnabled: true,
         timerSeconds: 60,
         remainingSeconds: 60,
@@ -518,10 +518,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
         timerEnabled: true,
         timerSeconds: 60,
         remainingSeconds: 60,
@@ -580,10 +580,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -604,10 +604,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -629,10 +629,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -658,10 +658,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -690,7 +690,7 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
           Player(
             id: 'p1',
@@ -699,7 +699,7 @@ void main() {
             assignedWord: null,
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
       );
 
       final repository = _buildRepository(
@@ -776,10 +776,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -801,10 +801,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
       );
 
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
@@ -829,10 +829,10 @@ void main() {
             id: 'p0',
             name: 'Alex',
             isImposter: false,
-            assignedWord: WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+            assignedWord: WordEntry(word: 'Apple', hint: 'fruit'),
           ),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: ['fruit', 'red']),
+        secretWord: const WordEntry(word: 'Apple', hint: 'fruit'),
       );
 
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));

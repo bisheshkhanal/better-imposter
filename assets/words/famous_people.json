@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "Marie Curie",
-      "hints": [
-        "influence extends beyond original profession",
-        "critics and admirers frame impact differently",
-        "reputation strengthened by discipline under pressure"
-      ]
+      "hint": "pitchblende"
     },
     {
       "word": "Nelson Mandela",
-      "hints": [
-        "work is discussed in cultural-history courses",
-        "critics and admirers frame impact differently",
-        "biographies often focus on formative setbacks"
-      ]
+      "hint": "robben"
     },
     {
       "word": "Frida Kahlo",
-      "hints": [
-        "work is discussed in cultural-history courses",
-        "critics and admirers frame impact differently",
-        "archives and documentaries revisit key decisions"
-      ]
+      "hint": "tehuana"
     },
     {
       "word": "Leonardo da Vinci",
-      "hints": [
-        "signature style became shorthand in media",
-        "public image evolved across generations",
-        "archives and documentaries revisit key decisions"
-      ]
+      "hint": "codex"
     },
     {
       "word": "Muhammad Ali",
-      "hints": [
-        "career arc includes a notable reinvention phase",
-        "name appears in quote collections and speeches",
-        "signature style became shorthand in media"
-      ]
+      "hint": "rhymes"
     },
     {
       "word": "Mahatma Gandhi",
-      "hints": [
-        "biographies often focus on formative setbacks",
-        "influence extends beyond original profession",
-        "reputation strengthened by discipline under pressure"
-      ]
+      "hint": "saltmarch"
     },
     {
       "word": "Amelia Earhart",
-      "hints": [
-        "reputation strengthened by discipline under pressure",
-        "critics and admirers frame impact differently",
-        "public image evolved across generations"
-      ]
+      "hint": "disappearance"
     },
     {
       "word": "Ada Lovelace",
-      "hints": [
-        "signature style became shorthand in media",
-        "name appears in quote collections and speeches",
-        "critics and admirers frame impact differently"
-      ]
+      "hint": "algorithm"
     },
     {
       "word": "David Bowie",
-      "hints": [
-        "archives and documentaries revisit key decisions",
-        "name appears in quote collections and speeches",
-        "signature style became shorthand in media"
-      ]
+      "hint": "ziggy"
     },
     {
       "word": "Serena Williams",
-      "hints": [
-        "legacy shaped by a defining public moment",
-        "critics and admirers frame impact differently",
-        "archives and documentaries revisit key decisions"
-      ]
+      "hint": "baseline"
     },
     {
       "word": "Stephen Hawking",
-      "hints": [
-        "often referenced when discussing excellence",
-        "legacy shaped by a defining public moment",
-        "work is discussed in cultural-history courses"
-      ]
+      "hint": "singularity"
     },
     {
       "word": "Malala Yousafzai",
-      "hints": [
-        "critics and admirers frame impact differently",
-        "work is discussed in cultural-history courses",
-        "public image evolved across generations"
-      ]
+      "hint": "schooling"
     },
     {
       "word": "Pablo Picasso",
-      "hints": [
-        "biographies often focus on formative setbacks",
-        "work is discussed in cultural-history courses",
-        "reputation strengthened by discipline under pressure"
-      ]
+      "hint": "guernica"
     },
     {
       "word": "Bruce Lee",
-      "hints": [
-        "legacy shaped by a defining public moment",
-        "influence extends beyond original profession",
-        "biographies often focus on formative setbacks"
-      ]
+      "hint": "jeetkunedo"
     },
     {
       "word": "Rosa Parks",
-      "hints": [
-        "career arc includes a notable reinvention phase",
-        "work is discussed in cultural-history courses",
-        "public image evolved across generations"
-      ]
+      "hint": "boycott"
     },
     {
       "word": "Michael Jordan",
-      "hints": [
-        "signature style became shorthand in media",
-        "archives and documentaries revisit key decisions",
-        "biographies often focus on formative setbacks"
-      ]
+      "hint": "fadeaway"
     },
     {
       "word": "Greta Thunberg",
-      "hints": [
-        "name appears in quote collections and speeches",
-        "reputation strengthened by discipline under pressure",
-        "critics and admirers frame impact differently"
-      ]
+      "hint": "strike"
     },
     {
       "word": "Vincent van Gogh",
-      "hints": [
-        "legacy shaped by a defining public moment",
-        "name appears in quote collections and speeches",
-        "critics and admirers frame impact differently"
-      ]
+      "hint": "cypress"
     },
     {
       "word": "Freddie Mercury",
-      "hints": [
-        "archives and documentaries revisit key decisions",
-        "career arc includes a notable reinvention phase",
-        "biographies often focus on formative setbacks"
-      ]
+      "hint": "zanzibar"
     },
     {
       "word": "Usain Bolt",
-      "hints": [
-        "name appears in quote collections and speeches",
-        "career arc includes a notable reinvention phase",
-        "work is discussed in cultural-history courses"
-      ]
+      "hint": "beijing"
     },
     {
       "word": "Jane Austen",
-      "hints": [
-        "public image evolved across generations",
-        "name appears in quote collections and speeches",
-        "biographies often focus on formative setbacks"
-      ]
+      "hint": "entailment"
     },
     {
       "word": "Nikola Tesla",
-      "hints": [
-        "public image evolved across generations",
-        "name appears in quote collections and speeches",
-        "work is discussed in cultural-history courses"
-      ]
+      "hint": "alternating"
     },
     {
       "word": "Oprah Winfrey",
-      "hints": [
-        "reputation strengthened by discipline under pressure",
-        "name appears in quote collections and speeches",
-        "work is discussed in cultural-history courses"
-      ]
+      "hint": "bookclub"
     },
     {
       "word": "Aretha Franklin",
-      "hints": [
-        "reputation strengthened by discipline under pressure",
-        "work is discussed in cultural-history courses",
-        "critics and admirers frame impact differently"
-      ]
+      "hint": "anthem"
     },
     {
       "word": "Winston Churchill",
-      "hints": [
-        "name appears in quote collections and speeches",
-        "influence extends beyond original profession",
-        "reputation strengthened by discipline under pressure"
-      ]
+      "hint": "bulldog"
     },
     {
       "word": "Kobe Bryant",
-      "hints": [
-        "career arc includes a notable reinvention phase",
-        "work is discussed in cultural-history courses",
-        "public image evolved across generations"
-      ]
+      "hint": "mamba"
     },
     {
       "word": "Beyonce Knowles",
-      "hints": [
-        "public image evolved across generations",
-        "often referenced when discussing excellence",
-        "signature style became shorthand in media"
-      ]
+      "hint": "beyhive"
     },
     {
       "word": "Sacha Baron Cohen",
-      "hints": [
-        "archives and documentaries revisit key decisions",
-        "public image evolved across generations",
-        "biographies often focus on formative setbacks"
-      ]
+      "hint": "satire"
     },
     {
       "word": "Hideo Kojima",
-      "hints": [
-        "name appears in quote collections and speeches",
-        "career arc includes a notable reinvention phase",
-        "public image evolved across generations"
-      ]
+      "hint": "stealth"
     },
     {
       "word": "Akira Kurosawa",
-      "hints": [
-        "signature style became shorthand in media",
-        "archives and documentaries revisit key decisions",
-        "influence extends beyond original profession"
-      ]
+      "hint": "samurai"
     }
   ]
 }

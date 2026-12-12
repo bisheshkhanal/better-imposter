@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "Nike",
-      "hints": [
-        "premium versus mass-market cues are intentional",
-        "consumer trust hinges on reliability narratives",
-        "partnership choices shape demographic reach"
-      ]
+      "hint": "endorsement"
     },
     {
       "word": "Adidas",
-      "hints": [
-        "color palette carries legal and cultural weight",
-        "brand equity relies on consistent visual language",
-        "premium versus mass-market cues are intentional"
-      ]
+      "hint": "trefoil"
     },
     {
       "word": "Coca-Cola",
-      "hints": [
-        "flagship product defines perception for years",
-        "rebranding history reveals strategy pivots",
-        "partnership choices shape demographic reach"
-      ]
+      "hint": "contour"
     },
     {
       "word": "Pepsi",
-      "hints": [
-        "flagship product defines perception for years",
-        "logo simplicity helps cross-language recall",
-        "brand equity relies on consistent visual language"
-      ]
+      "hint": "challenger"
     },
     {
       "word": "Toyota",
-      "hints": [
-        "partnership choices shape demographic reach",
-        "rebranding history reveals strategy pivots",
-        "flagship product defines perception for years"
-      ]
+      "hint": "kaizen"
     },
     {
       "word": "Honda",
-      "hints": [
-        "color palette carries legal and cultural weight",
-        "slogan shifts reflect changing market position",
-        "logo simplicity helps cross-language recall"
-      ]
+      "hint": "powertrain"
     },
     {
       "word": "IKEA",
-      "hints": [
-        "consumer trust hinges on reliability narratives",
-        "brand equity relies on consistent visual language",
-        "partnership choices shape demographic reach"
-      ]
+      "hint": "flatpack"
     },
     {
       "word": "Samsung",
-      "hints": [
-        "distribution channel is part of the identity",
-        "flagship product defines perception for years",
-        "consumer trust hinges on reliability narratives"
-      ]
+      "hint": "conglomerate"
     },
     {
       "word": "Sony",
-      "hints": [
-        "consumer trust hinges on reliability narratives",
-        "iconography often outlives campaign messaging",
-        "distribution channel is part of the identity"
-      ]
+      "hint": "miniaturization"
     },
     {
       "word": "Microsoft",
-      "hints": [
-        "logo simplicity helps cross-language recall",
-        "consumer trust hinges on reliability narratives",
-        "iconography often outlives campaign messaging"
-      ]
+      "hint": "ecosystem"
     },
     {
       "word": "Google",
-      "hints": [
-        "iconography often outlives campaign messaging",
-        "partnership choices shape demographic reach",
-        "slogan shifts reflect changing market position"
-      ]
+      "hint": "algorithm"
     },
     {
       "word": "Amazon",
-      "hints": [
-        "flagship product defines perception for years",
-        "color palette carries legal and cultural weight",
-        "consumer trust hinges on reliability narratives"
-      ]
+      "hint": "logistics"
     },
     {
       "word": "Netflix",
-      "hints": [
-        "brand equity relies on consistent visual language",
-        "iconography often outlives campaign messaging",
-        "logo simplicity helps cross-language recall"
-      ]
+      "hint": "binge"
     },
     {
       "word": "Spotify",
-      "hints": [
-        "distribution channel is part of the identity",
-        "premium versus mass-market cues are intentional",
-        "flagship product defines perception for years"
-      ]
+      "hint": "playlist"
     },
     {
       "word": "LEGO",
-      "hints": [
-        "logo simplicity helps cross-language recall",
-        "slogan shifts reflect changing market position",
-        "distribution channel is part of the identity"
-      ]
+      "hint": "modularity"
     },
     {
       "word": "Rolex",
-      "hints": [
-        "iconography often outlives campaign messaging",
-        "consumer trust hinges on reliability narratives",
-        "logo simplicity helps cross-language recall"
-      ]
+      "hint": "chronometer"
     },
     {
       "word": "Gucci",
-      "hints": [
-        "distribution channel is part of the identity",
-        "packaging decisions influence recognition speed",
-        "premium versus mass-market cues are intentional"
-      ]
+      "hint": "monogram"
     },
     {
       "word": "Prada",
-      "hints": [
-        "consumer trust hinges on reliability narratives",
-        "rebranding history reveals strategy pivots",
-        "distribution channel is part of the identity"
-      ]
+      "hint": "minimalism"
     },
     {
       "word": "Ferrari",
-      "hints": [
-        "flagship product defines perception for years",
-        "premium versus mass-market cues are intentional",
-        "rebranding history reveals strategy pivots"
-      ]
+      "hint": "scuderia"
     },
     {
       "word": "Porsche",
-      "hints": [
-        "distribution channel is part of the identity",
-        "logo simplicity helps cross-language recall",
-        "flagship product defines perception for years"
-      ]
+      "hint": "rearengine"
     },
     {
       "word": "McDonalds",
-      "hints": [
-        "premium versus mass-market cues are intentional",
-        "logo simplicity helps cross-language recall",
-        "distribution channel is part of the identity"
-      ]
+      "hint": "franchising"
     },
     {
       "word": "Starbucks",
-      "hints": [
-        "packaging decisions influence recognition speed",
-        "flagship product defines perception for years",
-        "iconography often outlives campaign messaging"
-      ]
+      "hint": "thirdplace"
     },
     {
       "word": "Intel",
-      "hints": [
-        "iconography often outlives campaign messaging",
-        "flagship product defines perception for years",
-        "distribution channel is part of the identity"
-      ]
+      "hint": "x86"
     },
     {
       "word": "Cisco",
-      "hints": [
-        "rebranding history reveals strategy pivots",
-        "flagship product defines perception for years",
-        "consumer trust hinges on reliability narratives"
-      ]
+      "hint": "routing"
     },
     {
       "word": "PayPal",
-      "hints": [
-        "iconography often outlives campaign messaging",
-        "slogan shifts reflect changing market position",
-        "flagship product defines perception for years"
-      ]
+      "hint": "escrow"
     },
     {
       "word": "Airbnb",
-      "hints": [
-        "premium versus mass-market cues are intentional",
-        "partnership choices shape demographic reach",
-        "flagship product defines perception for years"
-      ]
+      "hint": "homesharing"
     },
     {
       "word": "Uber",
-      "hints": [
-        "rebranding history reveals strategy pivots",
-        "logo simplicity helps cross-language recall",
-        "color palette carries legal and cultural weight"
-      ]
+      "hint": "surge"
     },
     {
       "word": "FedEx",
-      "hints": [
-        "packaging decisions influence recognition speed",
-        "logo simplicity helps cross-language recall",
-        "iconography often outlives campaign messaging"
-      ]
+      "hint": "arrow"
     },
     {
       "word": "Panasonic",
-      "hints": [
-        "brand equity relies on consistent visual language",
-        "distribution channel is part of the identity",
-        "partnership choices shape demographic reach"
-      ]
+      "hint": "appliances"
     },
     {
       "word": "Canon",
-      "hints": [
-        "flagship product defines perception for years",
-        "partnership choices shape demographic reach",
-        "distribution channel is part of the identity"
-      ]
+      "hint": "aperture"
     }
   ]
 }

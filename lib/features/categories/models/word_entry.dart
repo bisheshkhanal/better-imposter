@@ -1,11 +1,11 @@
 class WordEntry {
   const WordEntry({
     required this.word,
-    required this.hints,
+    required this.hint,
   });
 
   final String word;
-  final List<String> hints;
+  final String hint;
 
   factory WordEntry.fromJson(Map<String, dynamic> json) {
     final dynamic rawWord = json['word'];
@@ -13,36 +13,21 @@ class WordEntry {
       throw const FormatException('WordEntry word must be non-empty.');
     }
 
-    final dynamic rawHints = json['hints'];
-    if (rawHints is! List) {
-      throw const FormatException(
-          'WordEntry hints must be a list with exactly 3 hints.');
-    }
-
-    final List<String> hints = rawHints.map(
-      (dynamic hint) {
-        if (hint is! String || hint.trim().isEmpty) {
-          throw const FormatException(
-              'WordEntry hints must contain only non-empty strings.');
-        }
-        return hint.trim();
-      },
-    ).toList(growable: false);
-
-    if (hints.length != 3) {
-      throw const FormatException('WordEntry must include exactly 3 hints.');
+    final dynamic rawHint = json['hint'];
+    if (rawHint is! String || rawHint.trim().isEmpty) {
+      throw const FormatException('WordEntry hint must be non-empty.');
     }
 
     return WordEntry(
       word: rawWord.trim(),
-      hints: hints,
+      hint: rawHint.trim(),
     );
   }
 
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
       'word': word,
-      'hints': hints,
+      'hint': hint,
     };
   }
 }

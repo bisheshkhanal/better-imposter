@@ -22,7 +22,7 @@ import 'package:go_router/go_router.dart';
 GameState _buildActiveGameState({required GamePhase phase}) {
   const WordEntry secretWord = WordEntry(
     word: 'Elephant',
-    hints: <String>['trunk', 'gray', 'tusk'],
+    hint: 'trunk',
   );
 
   return GameState(
@@ -76,8 +76,7 @@ Widget _buildTestApp({
       return const NotFoundScreen();
     },
   );
-  final GameState? effectiveGameState =
-      gameState ??
+  final GameState? effectiveGameState = gameState ??
       (initialLocation == AppRoutes.voting
           ? _buildActiveGameState(phase: GamePhase.discussion)
           : null);
@@ -240,7 +239,8 @@ void main() {
       expect(find.byType(ConfirmQuitScope), findsNothing);
     });
 
-    testWidgets('Discussion screen redirects to setup (no ConfirmQuitScope) when no game',
+    testWidgets(
+        'Discussion screen redirects to setup (no ConfirmQuitScope) when no game',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestApp(initialLocation: AppRoutes.discussion),
@@ -264,7 +264,8 @@ void main() {
       expect(find.byType(ConfirmQuitScope), findsOneWidget);
     });
 
-    testWidgets('Round end screen redirects to setup (no ConfirmQuitScope) when no game',
+    testWidgets(
+        'Round end screen redirects to setup (no ConfirmQuitScope) when no game',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestApp(initialLocation: AppRoutes.roundEnd),
@@ -573,8 +574,7 @@ void main() {
 
   // ── Pass 1: phase-aware guards ────────────────────────────────
   group('Pass 1: phase-aware guards', () {
-    testWidgets(
-        'phase=discussion redirects /reveal to discussion screen',
+    testWidgets('phase=discussion redirects /reveal to discussion screen',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestAppWithGameState(
@@ -587,8 +587,7 @@ void main() {
       expect(find.byKey(const Key('discussion.title')), findsOneWidget);
     });
 
-    testWidgets(
-        'phase=ended redirects /discussion to round end screen',
+    testWidgets('phase=ended redirects /discussion to round end screen',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestAppWithGameState(
@@ -601,8 +600,7 @@ void main() {
       expect(find.byKey(const Key('roundEnd.title')), findsOneWidget);
     });
 
-    testWidgets(
-        'phase=reveal redirects /discussion to reveal screen',
+    testWidgets('phase=reveal redirects /discussion to reveal screen',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestAppWithGameState(
@@ -620,8 +618,7 @@ void main() {
 
   // ── Pass 1: quit reset ────────────────────────────────────────
   group('Pass 1: quit reset', () {
-    testWidgets(
-        'quitting from discussion resets setup and game providers',
+    testWidgets('quitting from discussion resets setup and game providers',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildTestAppWithGameState(

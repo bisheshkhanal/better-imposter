@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "Grand Line",
-      "hints": [
-        "navigation and geography are central themes",
-        "saga context changes how it is interpreted",
-        "flashback placement adds narrative weight"
-      ]
+      "hint": "currents"
     },
     {
       "word": "Red Line",
-      "hints": [
-        "political factions react differently to it",
-        "navigation and geography are central themes",
-        "world-building clue tied to long-form mysteries"
-      ]
+      "hint": "barrier"
     },
     {
       "word": "Poneglyph",
-      "hints": [
-        "flashback placement adds narrative weight",
-        "political factions react differently to it",
-        "crew dynamics often reshape its significance"
-      ]
+      "hint": "script"
     },
     {
       "word": "Log Pose",
-      "hints": [
-        "stakes escalate when this enters the scene",
-        "foreshadowing paid off many chapters later",
-        "flashback placement adds narrative weight"
-      ]
+      "hint": "magnetism"
     },
     {
       "word": "Den Den Mushi",
-      "hints": [
-        "historical lore is necessary for full context",
-        "saga context changes how it is interpreted",
-        "world-building clue tied to long-form mysteries"
-      ]
+      "hint": "snailphone"
     },
     {
       "word": "Straw Hat Pirates",
-      "hints": [
-        "historical lore is necessary for full context",
-        "world-building clue tied to long-form mysteries",
-        "symbolic meaning extends beyond immediate plot"
-      ]
+      "hint": "jollyroger"
     },
     {
       "word": "Going Merry",
-      "hints": [
-        "political factions react differently to it",
-        "stakes escalate when this enters the scene",
-        "flashback placement adds narrative weight"
-      ]
+      "hint": "klabautermann"
     },
     {
       "word": "Thousand Sunny",
-      "hints": [
-        "navigation and geography are central themes",
-        "world-building clue tied to long-form mysteries",
-        "stakes escalate when this enters the scene"
-      ]
+      "hint": "coupdeburst"
     },
     {
       "word": "Haki",
-      "hints": [
-        "foreshadowing paid off many chapters later",
-        "navigation and geography are central themes",
-        "historical lore is necessary for full context"
-      ]
+      "hint": "willpower"
     },
     {
       "word": "Devil Fruit",
-      "hints": [
-        "symbolic meaning extends beyond immediate plot",
-        "historical lore is necessary for full context",
-        "flashback placement adds narrative weight"
-      ]
+      "hint": "seawater"
     },
     {
       "word": "Marineford",
-      "hints": [
-        "saga context changes how it is interpreted",
-        "fan theories frequently revolve around this",
-        "political factions react differently to it"
-      ]
+      "hint": "execution"
     },
     {
       "word": "Warlord System",
-      "hints": [
-        "historical lore is necessary for full context",
-        "crew dynamics often reshape its significance",
-        "foreshadowing paid off many chapters later"
-      ]
+      "hint": "shichibukai"
     },
     {
       "word": "Yonko",
-      "hints": [
-        "stakes escalate when this enters the scene",
-        "fan theories frequently revolve around this",
-        "world-building clue tied to long-form mysteries"
-      ]
+      "hint": "stalemate"
     },
     {
       "word": "Revolutionary Army",
-      "hints": [
-        "saga context changes how it is interpreted",
-        "flashback placement adds narrative weight",
-        "foreshadowing paid off many chapters later"
-      ]
+      "hint": "insurgency"
     },
     {
       "word": "Buster Call",
-      "hints": [
-        "political factions react differently to it",
-        "foreshadowing paid off many chapters later",
-        "historical lore is necessary for full context"
-      ]
+      "hint": "bombardment"
     },
     {
       "word": "Impel Down",
-      "hints": [
-        "power-system rules influence battle outcomes",
-        "symbolic meaning extends beyond immediate plot",
-        "political factions react differently to it"
-      ]
+      "hint": "panopticon"
     },
     {
       "word": "Skypiea",
-      "hints": [
-        "power-system rules influence battle outcomes",
-        "saga context changes how it is interpreted",
-        "flashback placement adds narrative weight"
-      ]
+      "hint": "dials"
     },
     {
       "word": "Water Seven",
-      "hints": [
-        "power-system rules influence battle outcomes",
-        "flashback placement adds narrative weight",
-        "saga context changes how it is interpreted"
-      ]
+      "hint": "shipwrights"
     },
     {
       "word": "Enies Lobby",
-      "hints": [
-        "crew dynamics often reshape its significance",
-        "power-system rules influence battle outcomes",
-        "fan theories frequently revolve around this"
-      ]
+      "hint": "declaration"
     },
     {
       "word": "Sabaody Archipelago",
-      "hints": [
-        "fan theories frequently revolve around this",
-        "political factions react differently to it",
-        "power-system rules influence battle outcomes"
-      ]
+      "hint": "bubbles"
     },
     {
       "word": "Dressrosa",
-      "hints": [
-        "crew dynamics often reshape its significance",
-        "fan theories frequently revolve around this",
-        "world-building clue tied to long-form mysteries"
-      ]
+      "hint": "puppetry"
     },
     {
       "word": "Whole Cake Island",
-      "hints": [
-        "saga context changes how it is interpreted",
-        "historical lore is necessary for full context",
-        "symbolic meaning extends beyond immediate plot"
-      ]
+      "hint": "confectionery"
     },
     {
       "word": "Wano Country",
-      "hints": [
-        "foreshadowing paid off many chapters later",
-        "stakes escalate when this enters the scene",
-        "saga context changes how it is interpreted"
-      ]
+      "hint": "seastone"
     },
     {
       "word": "Road Poneglyph",
-      "hints": [
-        "political factions react differently to it",
-        "power-system rules influence battle outcomes",
-        "foreshadowing paid off many chapters later"
-      ]
+      "hint": "coordinates"
     },
     {
       "word": "Gear Second",
-      "hints": [
-        "foreshadowing paid off many chapters later",
-        "stakes escalate when this enters the scene",
-        "flashback placement adds narrative weight"
-      ]
+      "hint": "steam"
     },
     {
       "word": "Gear Fifth",
-      "hints": [
-        "historical lore is necessary for full context",
-        "navigation and geography are central themes",
-        "foreshadowing paid off many chapters later"
-      ]
+      "hint": "liberation"
     },
     {
       "word": "Will of D",
-      "hints": [
-        "foreshadowing paid off many chapters later",
-        "saga context changes how it is interpreted",
-        "symbolic meaning extends beyond immediate plot"
-      ]
+      "hint": "inherited"
     },
     {
       "word": "Vivre Card",
-      "hints": [
-        "saga context changes how it is interpreted",
-        "historical lore is necessary for full context",
-        "political factions react differently to it"
-      ]
+      "hint": "ash"
     },
     {
       "word": "Sea Prism Stone",
-      "hints": [
-        "world-building clue tied to long-form mysteries",
-        "flashback placement adds narrative weight",
-        "power-system rules influence battle outcomes"
-      ]
+      "hint": "nullification"
     },
     {
       "word": "Laugh Tale",
-      "hints": [
-        "fan theories frequently revolve around this",
-        "saga context changes how it is interpreted",
-        "historical lore is necessary for full context"
-      ]
+      "hint": "legend"
     }
   ]
 }

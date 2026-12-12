@@ -98,11 +98,10 @@ class HowToPlayScreen extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'When hints are enabled, the imposter sees a few hint '
-              'chips during the reveal phase. These give the imposter '
-              'a fighting chance to figure out the secret word and '
-              'blend in more convincingly. The host can toggle hints '
-              'on or off in the setup options.',
+              'When hints are enabled, the imposter sees one hint word '
+              'during the reveal phase. It helps the imposter make a '
+              'plausible clue without revealing the secret word. The host '
+              'can toggle hints on or off in the setup options.',
               style: theme.textTheme.bodyLarge,
             ),
             const SizedBox(height: 24),

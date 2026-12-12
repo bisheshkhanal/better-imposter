@@ -45,7 +45,7 @@ void main() {
           'words': <Map<String, dynamic>>[
             <String, dynamic>{
               'word': 'Espresso',
-              'hints': <String>['crema', 'tamper', 'portafilter'],
+              'hint': 'crema',
             },
           ],
         }),
@@ -87,7 +87,7 @@ void main() {
           'words': <Map<String, dynamic>>[
             <String, dynamic>{
               'word': 'One',
-              'hints': <String>['h1', 'h2', 'h3'],
+              'hint': 'one',
             },
           ],
         }),
@@ -113,7 +113,7 @@ void main() {
           'words': <Map<String, dynamic>>[
             <String, dynamic>{
               'word': 'Shared',
-              'hints': <String>['a1', 'a2', 'a3'],
+              'hint': 'alpha',
             },
           ],
         }),
@@ -123,7 +123,7 @@ void main() {
           'words': <Map<String, dynamic>>[
             <String, dynamic>{
               'word': 'shared',
-              'hints': <String>['b1', 'b2', 'b3'],
+              'hint': 'beta',
             },
           ],
         }),
@@ -162,7 +162,7 @@ void main() {
           'words': <Map<String, dynamic>>[
             <String, dynamic>{
               'word': 'AlphaWord',
-              'hints': <String>['a1', 'a2', 'a3'],
+              'hint': 'alpha',
             },
           ],
         }),
@@ -172,7 +172,7 @@ void main() {
           'words': <Map<String, dynamic>>[
             <String, dynamic>{
               'word': 'BetaWord',
-              'hints': <String>['b1', 'b2', 'b3'],
+              'hint': 'beta',
             },
           ],
         }),
@@ -195,6 +195,7 @@ void main() {
       final categories = await repository.loadAll();
       final List<String> loadedIds =
           categories.map((category) => category.id).toList();
+      final Set<String> uniqueWords = <String>{};
 
       expect(categories, hasLength(25));
       expect(loadedIds.toSet(), equals(_expectedCategoryIds.toSet()));
@@ -207,8 +208,18 @@ void main() {
         );
         for (final word in category.words) {
           expect(word.word.trim(), isNotEmpty);
-          expect(word.hints, hasLength(3));
-          expect(word.hints.every((hint) => hint.trim().isNotEmpty), isTrue);
+          expect(word.hint.trim(), isNotEmpty);
+          expect(word.hint.trim(), isNot(contains(RegExp(r'\s'))));
+          expect(
+            word.word.toLowerCase().contains(word.hint.toLowerCase()),
+            isFalse,
+            reason: '${word.hint} contains the word ${word.word}.',
+          );
+          expect(
+            uniqueWords.add(word.word.trim().toLowerCase()),
+            isTrue,
+            reason: 'Duplicate word found: ${word.word}.',
+          );
         }
       }
     });
@@ -239,14 +250,12 @@ void main() {
                 'Numbered template found in word for ${category.id}: ${entry.word}',
           );
 
-          for (final hint in entry.hints) {
-            expect(
-              numberedTemplatePattern.hasMatch(hint),
-              isFalse,
-              reason:
-                  'Numbered template found in hint for ${category.id}: $hint',
-            );
-          }
+          expect(
+            numberedTemplatePattern.hasMatch(entry.hint),
+            isFalse,
+            reason:
+                'Numbered template found in hint for ${category.id}: ${entry.hint}',
+          );
         }
       }
     });

@@ -4,243 +4,123 @@
   "words": [
     {
       "word": "Teal",
-      "hints": [
-        "geometry rules influence spatial harmony",
-        "often discussed in design critique sessions",
-        "context determines whether it feels bold or subtle"
-      ]
+      "hint": "patina"
     },
     {
       "word": "Magenta",
-      "hints": [
-        "printing and screen output can diverge noticeably",
-        "perception changes under different lighting",
-        "contrast decisions can improve accessibility"
-      ]
+      "hint": "aniline"
     },
     {
       "word": "Crimson",
-      "hints": [
-        "art direction relies on controlled variation",
-        "often discussed in design critique sessions",
-        "composition balance depends on surrounding elements"
-      ]
+      "hint": "heraldry"
     },
     {
       "word": "Amber",
-      "hints": [
-        "material finish shifts the final impression",
-        "often discussed in design critique sessions",
-        "color theory frameworks describe interaction effects"
-      ]
+      "hint": "resin"
     },
     {
       "word": "Indigo",
-      "hints": [
-        "color theory frameworks describe interaction effects",
-        "composition balance depends on surrounding elements",
-        "material finish shifts the final impression"
-      ]
+      "hint": "fermentation"
     },
     {
       "word": "Saffron",
-      "hints": [
-        "composition balance depends on surrounding elements",
-        "edge treatment changes readability at distance",
-        "art direction relies on controlled variation"
-      ]
+      "hint": "stigma"
     },
     {
       "word": "Turquoise",
-      "hints": [
-        "material finish shifts the final impression",
-        "often discussed in design critique sessions",
-        "used as shorthand in visual communication"
-      ]
+      "hint": "gemstone"
     },
     {
       "word": "Chartreuse",
-      "hints": [
-        "used as shorthand in visual communication",
-        "color theory frameworks describe interaction effects",
-        "edge treatment changes readability at distance"
-      ]
+      "hint": "liqueur"
     },
     {
       "word": "Burgundy",
-      "hints": [
-        "color theory frameworks describe interaction effects",
-        "contrast decisions can improve accessibility",
-        "printing and screen output can diverge noticeably"
-      ]
+      "hint": "tannin"
     },
     {
       "word": "Lavender",
-      "hints": [
-        "context determines whether it feels bold or subtle",
-        "perception changes under different lighting",
-        "edge treatment changes readability at distance"
-      ]
+      "hint": "aromatherapy"
     },
     {
       "word": "Hexagon",
-      "hints": [
-        "edge treatment changes readability at distance",
-        "material finish shifts the final impression",
-        "color theory frameworks describe interaction effects"
-      ]
+      "hint": "tessellation"
     },
     {
       "word": "Octagon",
-      "hints": [
-        "perception changes under different lighting",
-        "art direction relies on controlled variation",
-        "context determines whether it feels bold or subtle"
-      ]
+      "hint": "stopsign"
     },
     {
       "word": "Parallelogram",
-      "hints": [
-        "perception changes under different lighting",
-        "art direction relies on controlled variation",
-        "composition balance depends on surrounding elements"
-      ]
+      "hint": "shear"
     },
     {
       "word": "Trapezoid",
-      "hints": [
-        "contrast decisions can improve accessibility",
-        "perception changes under different lighting",
-        "composition balance depends on surrounding elements"
-      ]
+      "hint": "perspective"
     },
     {
       "word": "Cylinder",
-      "hints": [
-        "contrast decisions can improve accessibility",
-        "perception changes under different lighting",
-        "composition balance depends on surrounding elements"
-      ]
+      "hint": "curvature"
     },
     {
       "word": "Cone",
-      "hints": [
-        "perception changes under different lighting",
-        "often discussed in design critique sessions",
-        "material finish shifts the final impression"
-      ]
+      "hint": "taper"
     },
     {
       "word": "Sphere",
-      "hints": [
-        "used as shorthand in visual communication",
-        "art direction relies on controlled variation",
-        "edge treatment changes readability at distance"
-      ]
+      "hint": "isotropy"
     },
     {
       "word": "Pyramid",
-      "hints": [
-        "used as shorthand in visual communication",
-        "often discussed in design critique sessions",
-        "color theory frameworks describe interaction effects"
-      ]
+      "hint": "hierarchy"
     },
     {
       "word": "Rhombus",
-      "hints": [
-        "used as shorthand in visual communication",
-        "composition balance depends on surrounding elements",
-        "color theory frameworks describe interaction effects"
-      ]
+      "hint": "lozenge"
     },
     {
       "word": "Ellipse",
-      "hints": [
-        "often discussed in design critique sessions",
-        "color theory frameworks describe interaction effects",
-        "printing and screen output can diverge noticeably"
-      ]
+      "hint": "orbit"
     },
     {
       "word": "Gradient",
-      "hints": [
-        "geometry rules influence spatial harmony",
-        "often discussed in design critique sessions",
-        "used as shorthand in visual communication"
-      ]
+      "hint": "interpolation"
     },
     {
       "word": "Monochrome",
-      "hints": [
-        "edge treatment changes readability at distance",
-        "printing and screen output can diverge noticeably",
-        "composition balance depends on surrounding elements"
-      ]
+      "hint": "tonality"
     },
     {
       "word": "Pastel",
-      "hints": [
-        "context determines whether it feels bold or subtle",
-        "used as shorthand in visual communication",
-        "art direction relies on controlled variation"
-      ]
+      "hint": "desaturation"
     },
     {
       "word": "Neon",
-      "hints": [
-        "context determines whether it feels bold or subtle",
-        "composition balance depends on surrounding elements",
-        "edge treatment changes readability at distance"
-      ]
+      "hint": "phosphor"
     },
     {
       "word": "Matte",
-      "hints": [
-        "geometry rules influence spatial harmony",
-        "material finish shifts the final impression",
-        "perception changes under different lighting"
-      ]
+      "hint": "diffusion"
     },
     {
       "word": "Gloss",
-      "hints": [
-        "printing and screen output can diverge noticeably",
-        "art direction relies on controlled variation",
-        "often discussed in design critique sessions"
-      ]
+      "hint": "specular"
     },
     {
       "word": "Symmetry",
-      "hints": [
-        "used as shorthand in visual communication",
-        "material finish shifts the final impression",
-        "printing and screen output can diverge noticeably"
-      ]
+      "hint": "bilateral"
     },
     {
       "word": "Asymmetry",
-      "hints": [
-        "often discussed in design critique sessions",
-        "used as shorthand in visual communication",
-        "geometry rules influence spatial harmony"
-      ]
+      "hint": "tension"
     },
     {
       "word": "Contour",
-      "hints": [
-        "perception changes under different lighting",
-        "composition balance depends on surrounding elements",
-        "contrast decisions can improve accessibility"
-      ]
+      "hint": "topography"
     },
     {
       "word": "Silhouette",
-      "hints": [
-        "context determines whether it feels bold or subtle",
-        "color theory frameworks describe interaction effects",
-        "printing and screen output can diverge noticeably"
-      ]
+      "hint": "backlight"
     }
   ]
 }
