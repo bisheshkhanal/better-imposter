@@ -22,7 +22,10 @@ class GameState {
     this.winner,
     this.winReason,
     this.imposterGuess,
-  }) : players = List<Player>.unmodifiable(players);
+    Map<String, int> sessionScores = const <String, int>{},
+    this.roundsPlayed = 0,
+  })  : players = List<Player>.unmodifiable(players),
+        sessionScores = Map<String, int>.unmodifiable(sessionScores);
 
   factory GameState.initial() {
     return GameState(
@@ -57,6 +60,8 @@ class GameState {
   final Winner? winner;
   final String? winReason;
   final String? imposterGuess;
+  final Map<String, int> sessionScores;
+  final int roundsPlayed;
 
   GameState copyWith({
     GameConfig? config,
@@ -73,6 +78,8 @@ class GameState {
     Winner? winner,
     String? winReason,
     String? imposterGuess,
+    Map<String, int>? sessionScores,
+    int? roundsPlayed,
     bool clearWinner = false,
     bool clearWinReason = false,
     bool clearImposterGuess = false,
@@ -93,6 +100,8 @@ class GameState {
       winReason: clearWinReason ? null : winReason ?? this.winReason,
       imposterGuess:
           clearImposterGuess ? null : imposterGuess ?? this.imposterGuess,
+      sessionScores: sessionScores ?? this.sessionScores,
+      roundsPlayed: roundsPlayed ?? this.roundsPlayed,
     );
   }
 }

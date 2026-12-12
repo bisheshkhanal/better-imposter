@@ -74,6 +74,12 @@ class GameProvider extends StateNotifier<GameState> {
       );
 
       _stopTimer();
+      final Set<String> playerNames = config.playerNames.toSet();
+      final Map<String, int> retainedScores = Map<String, int>.fromEntries(
+        state.sessionScores.entries.where(
+          (MapEntry<String, int> entry) => playerNames.contains(entry.key),
+        ),
+      );
       state = GameState(
         config: config,
         players: players,
@@ -82,6 +88,8 @@ class GameProvider extends StateNotifier<GameState> {
         phase: GamePhase.reveal,
         currentTurnIndex: 0,
         remainingSeconds: config.timerEnabled ? config.timerSeconds : 0,
+        sessionScores: retainedScores,
+        roundsPlayed: state.roundsPlayed,
       );
     } finally {
       _isStarting = false;
@@ -192,8 +200,7 @@ class GameProvider extends StateNotifier<GameState> {
     // Tie detected
     if (state.voteRound >= 3) {
       // Third consecutive tie - imposters win by default
-      state = state.copyWith(
-        phase: GamePhase.ended,
+      _finishRound(
         votes: votes,
         winner: Winner.imposter,
         winReason: 'Tie after 3 rounds - imposters win by default',
@@ -215,15 +222,13 @@ class GameProvider extends StateNotifier<GameState> {
     );
 
     if (eliminatedPlayer.isImposter) {
-      state = state.copyWith(
-        phase: GamePhase.ended,
+      _finishRound(
         votes: votes,
         winner: Winner.crew,
         winReason: 'Crew identified the imposter!',
       );
     } else {
-      state = state.copyWith(
-        phase: GamePhase.ended,
+      _finishRound(
         votes: votes,
         winner: Winner.imposter,
         winReason: 'Imposter escaped detection!',
@@ -261,13 +266,48 @@ class GameProvider extends StateNotifier<GameState> {
     final String normalizedWord = state.secretWord.word.trim().toLowerCase();
 
     if (normalizedGuess == normalizedWord) {
-      // Imposter guessed correctly - steal the win
+      final Map<String, int> adjustedScores =
+          Map<String, int>.from(state.sessionScores);
+      for (final Player player in state.players) {
+        if (player.isImposter) {
+          adjustedScores[player.name] = (adjustedScores[player.name] ?? 0) + 3;
+        } else {
+          adjustedScores[player.name] = (adjustedScores[player.name] ?? 0) - 1;
+        }
+      }
       state = state.copyWith(
         winner: Winner.imposter,
         winReason: 'Imposter guessed the word!',
+        sessionScores: adjustedScores,
       );
     }
     // If incorrect, crew win remains intact (no state change beyond storing guess)
+  }
+
+  void _finishRound({
+    required Map<String, String> votes,
+    required Winner winner,
+    required String winReason,
+  }) {
+    if (state.phase == GamePhase.ended) return;
+    final Map<String, int> updatedScores =
+        Map<String, int>.from(state.sessionScores);
+    for (final Player player in state.players) {
+      final bool won =
+          winner == Winner.crew ? !player.isImposter : player.isImposter;
+      if (won) {
+        final int points = winner == Winner.crew ? 1 : 2;
+        updatedScores[player.name] = (updatedScores[player.name] ?? 0) + points;
+      }
+    }
+    state = state.copyWith(
+      phase: GamePhase.ended,
+      votes: votes,
+      winner: winner,
+      winReason: winReason,
+      sessionScores: updatedScores,
+      roundsPlayed: state.roundsPlayed + 1,
+    );
   }
 
   /// Restarts the game with the same configuration.
@@ -289,6 +329,8 @@ class GameProvider extends StateNotifier<GameState> {
     final List<String> playerNames =
         List<String>.from(state.config.playerNames);
     state = GameState.initial().copyWith(
+      sessionScores: state.sessionScores,
+      roundsPlayed: state.roundsPlayed,
       config: GameConfig(
         playerNames: playerNames,
         selectedCategoryIds: const <String>[],
