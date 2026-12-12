@@ -278,15 +278,15 @@ void main() {
               id: 'p0',
               name: 'Alex',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Carol',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: []),
+        secretWord: const WordEntry(word: 'Apple', hint: ''),
         currentVoterIndex: 2,
         votes: {'p0': 'p1', 'p1': 'p0'},
       );

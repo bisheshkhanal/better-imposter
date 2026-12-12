@@ -230,15 +230,15 @@ void main() {
               id: 'p0',
               name: 'Alice',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
           Player(id: 'p1', name: 'Bob', isImposter: true, assignedWord: null),
           Player(
               id: 'p2',
               name: 'Charlie',
               isImposter: false,
-              assignedWord: WordEntry(word: 'Apple', hints: [])),
+              assignedWord: WordEntry(word: 'Apple', hint: '')),
         ],
-        secretWord: const WordEntry(word: 'Apple', hints: []),
+        secretWord: const WordEntry(word: 'Apple', hint: ''),
         winner: Winner.imposter,
       ).copyWith(
         roundsPlayed: 3,
