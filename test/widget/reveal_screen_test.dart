@@ -133,6 +133,26 @@ Widget _buildTestApp({
   );
 }
 
+/// Presses and holds the reveal card. The returned gesture stays down until
+/// the caller releases it with [_releaseCard].
+Future<TestGesture> _holdCard(WidgetTester tester) async {
+  final gesture = await tester
+      .startGesture(tester.getCenter(find.byKey(const Key('reveal.tapCard'))));
+  await tester.pumpAndSettle();
+  return gesture;
+}
+
+Future<void> _releaseCard(WidgetTester tester, TestGesture gesture) async {
+  await gesture.up();
+  await tester.pumpAndSettle();
+}
+
+/// One full hold and release.
+Future<void> _holdAndRelease(WidgetTester tester) async {
+  final gesture = await _holdCard(tester);
+  await _releaseCard(tester, gesture);
+}
+
 void main() {
   group('RevealScreen — handoff text', () {
     testWidgets('shows current player name in handoff text',
@@ -229,12 +249,11 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap the card to reveal
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
+      await _holdCard(tester);
 
       // Should show the secret word
       expect(find.byKey(const Key('reveal.wordText')), findsOneWidget);
-      expect(find.text('Elephant'), findsWidgets);
+      expect(find.text('ELEPHANT'), findsWidgets);
     });
 
     testWidgets('imposter sees imposter text after tap',
@@ -255,8 +274,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap the card to reveal
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
+      await _holdCard(tester);
 
       // Should show imposter text
       expect(find.byKey(const Key('reveal.imposterText')), findsOneWidget);
@@ -283,12 +301,11 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap to reveal
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
+      await _holdCard(tester);
 
       expect(find.byKey(const Key('reveal.hint')), findsOneWidget);
-      expect(find.text('Hint'), findsOneWidget);
-      expect(find.text('trunk'), findsOneWidget);
+      expect(find.text('HINT'), findsOneWidget);
+      expect(find.text('TRUNK'), findsOneWidget);
     });
 
     testWidgets('hint hidden for imposter when hints disabled',
@@ -310,8 +327,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap to reveal
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
+      await _holdCard(tester);
 
       // Hint should not be visible
       expect(find.byKey(const Key('reveal.hint')), findsNothing);
@@ -336,8 +352,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap to reveal
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
+      await _holdCard(tester);
 
       // Crewmate sees word, not hints
       expect(find.byKey(const Key('reveal.wordText')), findsOneWidget);
@@ -363,8 +378,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap to reveal
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
+      await _holdCard(tester);
 
       // Hint should not be visible when hints are empty
       expect(find.byKey(const Key('reveal.hint')), findsNothing);
@@ -423,8 +437,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap to reveal
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
+      await _holdCard(tester);
 
       // After reveal, next player button still should not be visible
       expect(find.byKey(const Key('reveal.nextPlayer')), findsNothing);
@@ -453,19 +466,45 @@ void main() {
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
       await tester.pumpAndSettle();
 
-      // Tap to reveal
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
-
-      // Tap again to hide
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
+      // Hold to read, then release to hide
+      await _holdAndRelease(tester);
 
       // Now next player button should be visible
       expect(find.byKey(const Key('reveal.nextPlayer')), findsOneWidget);
     });
 
-    testWidgets('card cannot be revealed again after hiding (locked)',
+    testWidgets('releasing the hold hides the secret again',
+        (WidgetTester tester) async {
+      final gameState = _createGameState(
+        players: const [
+          Player(
+            id: 'p0',
+            name: 'Alice',
+            isImposter: false,
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
+          ),
+          Player(
+            id: 'p1',
+            name: 'Bob',
+            isImposter: true,
+            assignedWord: null,
+          ),
+        ],
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
+      );
+
+      await tester.pumpWidget(_buildTestApp(gameState: gameState));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('reveal.wordText')), findsNothing);
+
+      final gesture = await _holdCard(tester);
+      expect(find.byKey(const Key('reveal.wordText')), findsOneWidget);
+
+      await _releaseCard(tester, gesture);
+      expect(find.byKey(const Key('reveal.wordText')), findsNothing);
+    });
+
+    testWidgets('card can be held again before passing on',
         (WidgetTester tester) async {
       final gameState = _createGameState(
         players: const [
@@ -488,23 +527,83 @@ void main() {
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
       await tester.pumpAndSettle();
 
-      // Tap to reveal
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
+      await _holdAndRelease(tester);
+      expect(find.byKey(const Key('reveal.nextPlayer')), findsOneWidget);
+
+      final again = await _holdCard(tester);
+      expect(find.byKey(const Key('reveal.wordText')), findsOneWidget);
+      // The next action hides while the card is being read.
+      expect(find.byKey(const Key('reveal.nextPlayer')), findsNothing);
+      await _releaseCard(tester, again);
+      expect(find.byKey(const Key('reveal.nextPlayer')), findsOneWidget);
+    });
+
+    testWidgets('next player gets a fresh hidden card that needs its own hold',
+        (WidgetTester tester) async {
+      final gameState = _createGameState(
+        players: const [
+          Player(
+            id: 'p0',
+            name: 'Alice',
+            isImposter: false,
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
+          ),
+          Player(
+            id: 'p1',
+            name: 'Bob',
+            isImposter: true,
+            assignedWord: null,
+          ),
+        ],
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
+      );
+
+      await tester.pumpWidget(_buildTestApp(gameState: gameState));
+      await tester.pumpAndSettle();
+
+      await _holdAndRelease(tester);
+      await tester.tap(find.byKey(const Key('reveal.nextPlayer')));
+      await tester.pumpAndSettle();
+
+      // Bob's card: hidden, no next action until Bob holds and releases.
+      expect(find.textContaining('Bob'), findsWidgets);
+      expect(find.byKey(const Key('reveal.imposterText')), findsNothing);
+      expect(find.byKey(const Key('reveal.nextPlayer')), findsNothing);
+    });
+
+    testWidgets('screen readers can reveal with a semantic long press',
+        (WidgetTester tester) async {
+      final handle = tester.ensureSemantics();
+      final gameState = _createGameState(
+        players: const [
+          Player(
+            id: 'p0',
+            name: 'Alice',
+            isImposter: false,
+            assignedWord: WordEntry(word: 'Elephant', hint: 'trunk'),
+          ),
+        ],
+        secretWord: const WordEntry(word: 'Elephant', hint: 'trunk'),
+      );
+
+      await tester.pumpWidget(_buildTestApp(gameState: gameState));
+      await tester.pumpAndSettle();
+
+      final card = find.semantics.byLabel(
+        RegExp('Press and hold to reveal your role'),
+      );
+      expect(card, findsOneWidget);
+
+      tester.semantics.longPress(card);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('reveal.wordText')), findsOneWidget);
 
-      // Tap to hide - animation takes 300ms
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pump(); // start animation
-      await tester
-          .pump(const Duration(milliseconds: 400)); // complete animation
-      expect(find.byKey(const Key('reveal.wordText')), findsNothing);
-
-      // Card is now locked - lock icon visible, tapping does NOT reveal
-      expect(find.byKey(const Key('reveal.lockIcon')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
+      // A second long press hides it and unlocks the next action.
+      tester.semantics.longPress(card);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('reveal.wordText')), findsNothing);
+      expect(find.byKey(const Key('reveal.nextPlayer')), findsOneWidget);
+      handle.dispose();
     });
   });
 
@@ -559,11 +658,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Reveal and hide
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
+      await _holdAndRelease(tester);
 
       // Tap next player
       await tester.tap(find.byKey(const Key('reveal.nextPlayer')));
@@ -593,10 +688,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Reveal and hide
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('reveal.tapCard')));
-      await tester.pumpAndSettle();
+      await _holdAndRelease(tester);
 
       // Tap next player (should navigate to discussion)
       await tester.tap(find.byKey(const Key('reveal.nextPlayer')));

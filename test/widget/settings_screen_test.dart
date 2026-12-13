@@ -254,8 +254,7 @@ void main() {
 
     // ── Clipboard fallback ────────────────────────────────────────
     group('clipboard fallback', () {
-      testWidgets(
-          'copy action writes URL to clipboard for non-email fallback',
+      testWidgets('copy action writes URL to clipboard for non-email fallback',
           (WidgetTester tester) async {
         final List<String> clipboardLog = <String>[];
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -263,8 +262,7 @@ void main() {
           SystemChannels.platform,
           (MethodCall call) async {
             if (call.method == 'Clipboard.setData') {
-              clipboardLog
-                  .add((call.arguments as Map)['text'] as String);
+              clipboardLog.add((call.arguments as Map)['text'] as String);
             }
             return null;
           },
@@ -301,8 +299,7 @@ void main() {
           SystemChannels.platform,
           (MethodCall call) async {
             if (call.method == 'Clipboard.setData') {
-              clipboardLog
-                  .add((call.arguments as Map)['text'] as String);
+              clipboardLog.add((call.arguments as Map)['text'] as String);
             }
             return null;
           },

@@ -1,31 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'package:better_imposter/core/router/app_routes.dart';
+import 'package:better_imposter/core/theme/app_theme.dart';
 import 'package:better_imposter/core/widgets/confirm_quit_scope.dart';
+import 'package:better_imposter/core/widgets/mono_counter.dart';
+import 'package:better_imposter/core/widgets/paper_card.dart';
+import 'package:better_imposter/core/widgets/primary_button.dart';
+import 'package:better_imposter/core/widgets/redaction_bar.dart';
+import 'package:better_imposter/core/widgets/responsive_frame.dart';
+import 'package:better_imposter/core/widgets/stamp.dart';
 import 'package:better_imposter/features/game/models/game_state.dart';
 import 'package:better_imposter/features/game/models/player.dart';
 import 'package:better_imposter/features/game/providers/game_provider.dart';
 import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 
-/// Internal state for the reveal card interaction.
-enum _RevealState {
-  /// Initial state: card shows "Tap to Reveal"
-  hidden,
+/// Height of the redacted secret area on the dossier card.
+const double _kSecretHeight = 160;
 
-  /// Word/role is visible on screen
-  revealed,
-
-  /// Word was revealed then hidden again; player is ready to pass
-  hiddenEligibleForNext,
-}
-
-/// Word reveal screen — each player taps to see their role & word.
+/// Word reveal screen. Each player presses and holds the dossier card to read
+/// their role and releases to hide it.
 ///
-/// Wrapped in [ConfirmQuitScope] to prevent accidental back navigation
-/// (no peeking at previous players' words).
+/// The next-player action appears only after at least one hold and release.
+/// Passing on resets the card for the next player. Wrapped in
+/// [ConfirmQuitScope] to prevent accidental back navigation.
 class RevealScreen extends ConsumerStatefulWidget {
   const RevealScreen({super.key});
 
@@ -34,11 +35,18 @@ class RevealScreen extends ConsumerStatefulWidget {
 }
 
 class _RevealScreenState extends ConsumerState<RevealScreen>
-    with WidgetsBindingObserver {
-  _RevealState _revealState = _RevealState.hidden;
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
+  /// 0 = redaction bar covering the secret, 1 = fully lifted.
+  late final AnimationController _lift = AnimationController(
+    vsync: this,
+    duration: AppDurations.redactionLift,
+  );
 
-  bool get _canAdvanceToNext =>
-      _revealState == _RevealState.hiddenEligibleForNext;
+  /// A pointer (or the screen reader toggle) is currently holding the card.
+  bool _held = false;
+
+  /// The player has held and released at least once.
+  bool _hasRead = false;
 
   @override
   void initState() {
@@ -50,20 +58,20 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _lift.dispose();
     _disableWakeLock();
     super.dispose();
   }
 
   @override
   void didChangeMetrics() {
-    // On screen rotation / resize, force the card back to hidden state
-    // to prevent sensitive information from being exposed unintentionally
-    // to bystanders during orientation changes.
-    if (_revealState == _RevealState.revealed) {
-      setState(() {
-        _revealState = _RevealState.hidden;
-      });
-    }
+    // Rotation or resize: hide immediately so bystanders see nothing.
+    if (_held) _release();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed && _held) _release();
   }
 
   Future<void> _enableWakeLock() async {
@@ -72,7 +80,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
       await WakelockPlus.enable();
     } catch (_) {
       // Wakelock not available on this platform or failed to enable.
-      // Continue without wakelock — not a critical error.
+      // Continue without wakelock. Not a critical error.
     }
   }
 
@@ -84,17 +92,28 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     }
   }
 
-  void _handleTapCard() {
+  void _press() {
+    if (_held) return;
+    HapticFeedback.mediumImpact();
+    setState(() => _held = true);
+    _animateLift(1);
+  }
+
+  void _release() {
+    if (!_held) return;
     setState(() {
-      switch (_revealState) {
-        case _RevealState.hidden:
-          _revealState = _RevealState.revealed;
-        case _RevealState.revealed:
-          _revealState = _RevealState.hiddenEligibleForNext;
-        case _RevealState.hiddenEligibleForNext:
-          break; // Locked — no re-reveal allowed
-      }
+      _held = false;
+      _hasRead = true;
     });
+    _animateLift(0);
+  }
+
+  void _animateLift(double target) {
+    if (AppMotion.reduced(context)) {
+      _lift.value = target;
+    } else {
+      _lift.animateTo(target, curve: AppMotion.lift);
+    }
   }
 
   void _handleNextPlayer() {
@@ -102,15 +121,15 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     final isLastPlayer =
         gameState.currentPlayerIndex >= gameState.players.length - 1;
 
+    ref.read(gameProvider.notifier).advanceReveal();
     if (isLastPlayer) {
-      // Transition to discussion screen
-      ref.read(gameProvider.notifier).advanceReveal();
       context.go(AppRoutes.discussion);
     } else {
-      // Advance to next player and reset reveal state
-      ref.read(gameProvider.notifier).advanceReveal();
+      // Fresh card for the next player.
+      _lift.value = 0;
       setState(() {
-        _revealState = _RevealState.hidden;
+        _held = false;
+        _hasRead = false;
       });
     }
   }
@@ -125,9 +144,13 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     // Always wrap in ConfirmQuitScope for consistent back-gesture protection
     return ConfirmQuitScope(
       child: Scaffold(
-        body: currentPlayer == null
-            ? _buildNoGameState(context)
-            : _buildGameContent(context, gameState, currentPlayer),
+        body: SafeArea(
+          child: ResponsiveFrame(
+            child: currentPlayer == null
+                ? _buildNoGameState(context)
+                : _buildGameContent(context, gameState, currentPlayer),
+          ),
+        ),
       ),
     );
   }
@@ -136,16 +159,16 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
+        children: <Widget>[
           Text(
             'Reveal',
             key: const Key('reveal.title'),
-            style: Theme.of(context).textTheme.headlineMedium,
+            style: AppText.display40,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpace.x4),
           Text(
             'No game in progress',
-            style: Theme.of(context).textTheme.bodyMedium,
+            style: AppText.body14.copyWith(color: AppColors.fog),
           ),
         ],
       ),
@@ -157,250 +180,277 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     GameState gameState,
     Player currentPlayer,
   ) {
-    final displayName = truncateDisplayName(currentPlayer.name);
+    final total = gameState.players.length;
+    final index = gameState.currentPlayerIndex;
+    final isLast = index >= total - 1;
+    final nextName =
+        isLast ? null : truncateDisplayName(gameState.players[index + 1].name);
 
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(24.0),
-        child: Column(
-          children: [
-            const Spacer(flex: 1),
-            // Handoff text
-            Text(
-              'Hand the phone to',
-              style: Theme.of(context).textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              displayName,
-              style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-              textAlign: TextAlign.center,
-            ),
-            const Spacer(flex: 1),
-            // Tap card
-            _buildTapCard(context, gameState, currentPlayer),
-            const Spacer(flex: 2),
-            // Next player button
-            if (_canAdvanceToNext)
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  key: const Key('reveal.nextPlayer'),
-                  onPressed: _handleNextPlayer,
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16.0),
-                    child: Text('Pass to Next Player'),
-                  ),
-                ),
-              ),
-          ],
+    // Short screens (small phones, landscape) scroll instead of overflowing.
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) =>
+          SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: IntrinsicHeight(
+              child: _buildColumn(
+                  context, gameState, currentPlayer, total, index, nextName)),
         ),
       ),
     );
   }
 
-  Widget _buildTapCard(
+  Widget _buildColumn(
+    BuildContext context,
+    GameState gameState,
+    Player currentPlayer,
+    int total,
+    int index,
+    String? nextName,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpace.screen,
+        AppSpace.x4,
+        AppSpace.screen,
+        AppSpace.x5,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          MonoCounter(
+            'Suspect ${index + 1} of $total',
+            size: 13,
+            color: AppColors.bone,
+          ),
+          const SizedBox(height: AppSpace.x3),
+          _ProgressSegments(total: total, current: index),
+          const Spacer(flex: 2),
+          _buildDossier(context, gameState, currentPlayer),
+          const SizedBox(height: AppSpace.x6),
+          Center(
+            child: Text(
+              'PRESS AND HOLD TO READ.\nNOBODY ELSE LOOKS.',
+              textAlign: TextAlign.center,
+              style: AppText.label12,
+            ),
+          ),
+          const Spacer(flex: 3),
+          SizedBox(
+            height: 56,
+            child: _hasRead && !_held
+                ? PrimaryButton(
+                    buttonKey: const Key('reveal.nextPlayer'),
+                    label: nextName == null
+                        ? 'Start discussion'
+                        : 'Pass to $nextName',
+                    onPressed: _handleNextPlayer,
+                  )
+                : null,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDossier(
     BuildContext context,
     GameState gameState,
     Player currentPlayer,
   ) {
-    final isRevealed = _revealState == _RevealState.revealed;
-    final isImposter = currentPlayer.isImposter;
+    final displayName = truncateDisplayName(currentPlayer.name);
+    final nameStyle = displayName.length <= 10
+        ? AppText.display72.copyWith(fontSize: 64, color: AppColors.paperInk)
+        : displayName.length <= 18
+            ? AppText.display56.copyWith(color: AppColors.paperInk)
+            : AppText.display40.copyWith(color: AppColors.paperInk);
 
-    Color borderColor = Theme.of(context).colorScheme.primary;
-    Color bgColor = Theme.of(context).colorScheme.primaryContainer;
-
-    if (isRevealed) {
-      if (isImposter) {
-        borderColor = Theme.of(context).colorScheme.error;
-        bgColor = Theme.of(context).colorScheme.errorContainer;
-      } else {
-        borderColor = Theme.of(context).colorScheme.primary;
-        bgColor = Theme.of(context).colorScheme.primaryContainer;
-      }
-    }
-
-    return GestureDetector(
-      key: const Key('reveal.tapCard'),
-      onTap: _handleTapCard,
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 250),
-        transitionBuilder: (Widget child, Animation<double> animation) {
-          return FadeTransition(
-            opacity: animation,
-            child: ScaleTransition(
-              scale: Tween<double>(begin: 0.92, end: 1.0).animate(
-                CurvedAnimation(parent: animation, curve: Curves.easeOut),
-              ),
-              child: child,
-            ),
-          );
-        },
-        child: Container(
-          key: ValueKey(isRevealed),
-          width: double.infinity,
-          padding: const EdgeInsets.all(32),
-          decoration: BoxDecoration(
-            color: bgColor,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: borderColor,
-              width: 2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.06),
-                blurRadius: 16,
-                offset: const Offset(0, 4),
-              ),
-              if (isRevealed)
-                BoxShadow(
-                  color: borderColor.withValues(alpha: 0.12),
-                  blurRadius: 24,
-                  offset: const Offset(0, 8),
+    // Hold detection: a raw Listener reacts on pointer down with no
+    // gesture-arena delay, which a long-press recognizer would add.
+    return Semantics(
+      container: true,
+      label: 'Press and hold to reveal your role',
+      hint: _held ? 'Long press again to hide' : null,
+      onLongPress: () => _held ? _release() : _press(),
+      child: Listener(
+        key: const Key('reveal.tapCard'),
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (_) => _press(),
+        onPointerUp: (_) => _release(),
+        onPointerCancel: (_) => _release(),
+        child: PaperCard(
+          rotation: -1.5,
+          tab: 'Eyes only',
+          padding: const EdgeInsets.fromLTRB(
+            AppSpace.x6,
+            AppSpace.x6,
+            AppSpace.x6,
+            AppSpace.x6,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                'SUBJECT',
+                style: AppText.label11.copyWith(
+                  color: AppColors.paperInk.withValues(alpha: 0.6),
                 ),
+              ),
+              const SizedBox(height: AppSpace.x1),
+              Text(
+                displayName,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: nameStyle,
+              ),
+              const SizedBox(height: AppSpace.x4),
+              const Divider(height: 1, thickness: 2, color: AppColors.paperInk),
+              const SizedBox(height: AppSpace.x4),
+              SizedBox(
+                height: _kSecretHeight,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: <Widget>[
+                    // The secret exists in the tree only while visible.
+                    AnimatedBuilder(
+                      animation: _lift,
+                      builder: (BuildContext context, Widget? _) {
+                        if (_lift.value == 0) return const SizedBox.shrink();
+                        return _buildSecret(gameState, currentPlayer);
+                      },
+                    ),
+                    RedactionBar.driven(
+                      progress: _lift,
+                      height: _kSecretHeight,
+                      child: Text(
+                        'HOLD TO READ',
+                        style: AppText.label12.copyWith(
+                          color: AppColors.fog,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
-          child: isRevealed
-              ? _buildRevealedContent(context, gameState, currentPlayer)
-              : _buildHiddenContent(context,
-                  isLocked: _revealState == _RevealState.hiddenEligibleForNext),
         ),
       ),
     );
   }
 
-  Widget _buildHiddenContent(BuildContext context, {bool isLocked = false}) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (isLocked) ...[
-          Icon(
-            Icons.lock_outline,
-            key: const Key('reveal.lockIcon'),
-            size: 64,
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'Hidden',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  fontWeight: FontWeight.bold,
-                ),
-            textAlign: TextAlign.center,
-          ),
-        ] else ...[
-          Icon(
-            Icons.touch_app,
-            size: 64,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'Tap to Reveal',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ],
+  Widget _buildSecret(GameState gameState, Player currentPlayer) {
+    return Semantics(
+      liveRegion: true,
+      child: currentPlayer.isImposter
+          ? _buildImposterContent(gameState)
+          : _buildCrewContent(gameState, currentPlayer),
     );
   }
 
-  Widget _buildRevealedContent(
-    BuildContext context,
-    GameState gameState,
-    Player currentPlayer,
-  ) {
-    if (currentPlayer.isImposter) {
-      return _buildImposterContent(context, gameState);
-    } else {
-      return _buildCrewmateContent(context, currentPlayer);
+  Widget _buildCrewContent(GameState gameState, Player currentPlayer) {
+    final ids = gameState.config.selectedCategoryIds;
+    // The pool merges categories, so name one only when it is unambiguous.
+    String? category;
+    if (ids.length == 1 && gameState.config.customWords.isEmpty) {
+      for (final meta in kAllCategories) {
+        if (meta.id == ids.first) category = meta.displayName;
+      }
     }
-  }
-
-  Widget _buildCrewmateContent(BuildContext context, Player currentPlayer) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
         Text(
-          'The word is:',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: Theme.of(context).colorScheme.primary,
-              ),
-          textAlign: TextAlign.center,
+          category == null ? 'THE WORD' : 'CATEGORY: $category',
+          style: AppText.label12.copyWith(
+            color: AppColors.paperInk.withValues(alpha: 0.7),
+          ),
         ),
-        const SizedBox(height: 16),
-        Text(
-          currentPlayer.assignedWord?.word ?? '',
-          key: const Key('reveal.wordText'),
-          style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 24),
-        Text(
-          'Tap again to hide',
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(context).colorScheme.primary,
-              ),
-          textAlign: TextAlign.center,
+        const SizedBox(height: AppSpace.x2),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            (currentPlayer.assignedWord?.word ?? '').toUpperCase(),
+            key: const Key('reveal.wordText'),
+            style: AppText.display72.copyWith(color: AppColors.paperInk),
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildImposterContent(BuildContext context, GameState gameState) {
+  Widget _buildImposterContent(GameState gameState) {
     final showHint =
         gameState.config.hintEnabled && gameState.secretWord.hint.isNotEmpty;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          'YOU ARE THE IMPOSTER',
-          key: const Key('reveal.imposterText'),
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).colorScheme.error,
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          const Stamp(
+            'Imposter',
+            key: Key('reveal.imposterText'),
+            fontSize: 44,
+          ),
+          if (showHint) ...<Widget>[
+            const SizedBox(height: AppSpace.x4),
+            Text(
+              'HINT',
+              style: AppText.label12.copyWith(
+                color: AppColors.paperInk.withValues(alpha: 0.7),
               ),
-          textAlign: TextAlign.center,
-        ),
-        if (showHint) ...[
-          const SizedBox(height: 24),
-          Text(
-            'Hint',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
-                ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            gameState.secretWord.hint,
-            key: const Key('reveal.hint'),
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
-                ),
-            textAlign: TextAlign.center,
-          ),
+            ),
+            const SizedBox(height: AppSpace.x1),
+            Text(
+              gameState.secretWord.hint.toUpperCase(),
+              key: const Key('reveal.hint'),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppText.display32.copyWith(color: AppColors.paperInk),
+            ),
+          ],
         ],
-        const SizedBox(height: 24),
-        Text(
-          'Tap again to hide',
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimaryContainer,
+      ),
+    );
+  }
+}
+
+/// Thin segmented progress bar. Past suspects are bone, the current one is
+/// signal red, the rest are hairline.
+class _ProgressSegments extends StatelessWidget {
+  const _ProgressSegments({required this.total, required this.current});
+
+  final int total;
+  final int current;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: 'Suspect ${current + 1} of $total',
+      excludeSemantics: true,
+      child: Row(
+        children: <Widget>[
+          for (int i = 0; i < total; i++) ...<Widget>[
+            if (i > 0) const SizedBox(width: 3),
+            Expanded(
+              child: SizedBox(
+                height: 3,
+                child: ColoredBox(
+                  color: i < current
+                      ? AppColors.bone
+                      : i == current
+                          ? AppColors.signal
+                          : AppColors.line,
+                ),
               ),
-          textAlign: TextAlign.center,
-        ),
-      ],
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

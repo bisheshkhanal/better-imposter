@@ -88,16 +88,14 @@ void main() {
   }
 
   /// Perform the full reveal cycle for one player:
-  ///   tap (hidden -> revealed) -> tap (revealed -> hiddenEligibleForNext) -> tap Next Player.
+  ///   press and hold the card -> release -> tap the next action.
   Future<void> revealAndAdvance(WidgetTester tester) async {
     final card = find.byKey(const Key('reveal.tapCard'));
 
-    // Tap 1: hidden -> revealed
-    await tester.tap(card);
+    // Press and hold, then release. This unlocks the next action.
+    final gesture = await tester.startGesture(tester.getCenter(card));
     await tester.pumpAndSettle();
-
-    // Tap 2: revealed -> hiddenEligibleForNext
-    await tester.tap(card);
+    await gesture.up();
     await tester.pumpAndSettle();
 
     // "Pass to Next Player" button should now be visible

@@ -40,8 +40,9 @@ class SettingsScreen extends StatelessWidget {
   /// Donation / tip jar URL.
   static const String donateUrl = 'https://ko-fi.com/betterimposter';
 
-  static Future<bool> _defaultUrlLauncher(Uri url) =>
-      launchUrl(url, mode: LaunchMode.platformDefault); // platformDefault works on both web and mobile
+  static Future<bool> _defaultUrlLauncher(Uri url) => launchUrl(url,
+      mode: LaunchMode
+          .platformDefault); // platformDefault works on both web and mobile
 
   Future<void> _launchUri(BuildContext context, Uri uri) async {
     try {
