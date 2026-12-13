@@ -329,7 +329,7 @@ class _Scoreboard extends StatelessWidget {
                     ),
                   ),
                   MonoCounter(
-                    '${entries[index].value} PTS',
+                    '${entries[index].value} ${entries[index].value == 1 ? 'PT' : 'PTS'}',
                     color: AppColors.paperInk,
                   ),
                 ],
