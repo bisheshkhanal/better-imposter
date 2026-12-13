@@ -43,6 +43,7 @@ migrate_working_dir/
 
 # Deploy
 .vercel/
+.env*
 
 # AI tooling state (never part of the app)
 .sisyphus/
