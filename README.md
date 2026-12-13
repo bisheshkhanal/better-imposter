@@ -1,78 +1,51 @@
-# BetterImposter
+# Better Imposter
 
-A free, offline word deduction party game. Everyone gets a secret word, except one player: the imposter. Describe your word, spot who doesn't belong, and vote them out before time runs out.
+A pass-and-play word game for 3 to 10 people sharing one phone. Everyone reads the secret word in private, except the imposter, who gets a red stamp and (optionally) one hint word. Talk it through, vote, and see whether the crew caught them.
 
-Think "Among Us" meets "Heads Up," no internet required.
+Play it at https://betterimposter.vercel.app. It works offline once loaded, with no accounts, ads or tracking.
 
-## Gameplay
+## How a round goes
 
-1. Pick a category (25 bundled, 30+ words each)
-2. Add your players and start the round
-3. Everyone sees a secret word on their turn, except the imposter, who sees nothing
-4. Players take turns giving short descriptions or hints
-5. Discuss who seemed off, then vote
-6. Catch the imposter to win. Miss, and the imposter walks.
+1. Add players, pick word files (25 categories, 30 words each) and set the rules.
+2. Pass the phone. Each player presses and holds the case file to read their role.
+3. Discuss. A random player speaks first; the optional timer never ends the round on its own.
+4. Everyone votes in turn. Ties force a re-vote, and a third tie hands the win to the imposters.
+5. If a lone imposter is caught, they get one guess at the word to steal the win.
+6. Points carry across rounds: crew win +1 each crew member, imposter win +2 each imposter, a stolen win +3.
 
-## Tech Stack
+## Stack
 
-- **Flutter 3.24+** (Dart 3.5+) for iOS, Android, and web
-- **Riverpod** (StateNotifier) for state management
-- **GoRouter** for navigation
-- **25 word categories** shipped as JSON in `assets/words/`
-- **No backend.** Fully offline, no accounts, no tracking.
-
-## Quick Start
-
-```bash
-flutter pub get
-flutter run
-```
+Flutter (iOS, Android, web), Riverpod for state, GoRouter for navigation. Word lists live in `assets/words/*.json`, one hint per word. Fonts are bundled (Barlow Condensed, Barlow, IBM Plex Mono) so nothing loads at runtime.
 
 ## Commands
 
 ```bash
-flutter pub get                        # install dependencies
-flutter analyze                        # static analysis
-flutter test                           # run unit and widget tests
-flutter test test/widget/              # widget tests only
-flutter test test/unit/                # unit tests only
-flutter build web --release            # production web build
+flutter pub get
+flutter analyze
+flutter test                                   # unit and widget tests
+flutter test tool/screenshots/screens_test.dart  # design screenshots in build/screenshots/
+tool/deploy_web.sh --prod                      # clean build, test, deploy to Vercel
 ```
 
-Integration tests run via ChromeDriver:
+Integration tests need ChromeDriver on port 4444:
 
 ```bash
-flutter drive \
-  --driver=test_driver/integration_test.dart \
-  --target=integration_test/app_flow_test.dart \
-  -d chrome
+flutter drive --driver=test_driver/integration_test.dart \
+  --target=integration_test/app_flow_test.dart -d chrome
 ```
 
-## Project Structure
+## Layout
 
 ```
-lib/
-  main.dart              # app entry point
-  app.dart               # MaterialApp + ProviderScope
-  core/
-    router/              # GoRouter config, route constants
-    theme/               # app theme
-    widgets/             # shared widgets (ConfirmQuitScope, etc.)
-  features/
-    setup/               # player entry, category selection, GameConfig
-    game/                # reveal, discussion, voting, round-end screens
-    categories/          # JSON parsing, word selection, repository
-    how_to_play/         # rules screen
-    settings/            # links, support, donation
-assets/words/            # 25 category JSON files
-test/                    # widget and unit tests
-integration_test/        # end-to-end app flow tests
+lib/core/        router, theme tokens, shared Case File widgets, app links
+lib/features/    setup, game (reveal, discussion, voting, verdict), categories, how_to_play, settings
+assets/          word files, fonts, brand images
+web/             host page, manifest, /privacy and /terms pages
+tool/            deploy script, screenshot harness, icon SVG masters
 ```
 
-## Setup & Deployment
-
-Full setup instructions (environment requirements, ChromeDriver config, Vercel deployment) are in [SETUP.md](SETUP.md).
+Contributor notes for each area are in the `AGENTS.md` files.
 
 ## License
 
-Private project. Not published to pub.dev.
+All rights reserved. Font licences are in `assets/fonts/*/OFL.txt`.
