@@ -16,7 +16,7 @@ Widget _buildTestApp({List<Override>? overrides}) {
   return ProviderScope(
     overrides: overrides ?? [],
     child: MaterialApp(
-      theme: AppTheme.dark,
+      theme: AppTheme.caseFile,
       home: const SetupScreen(enablePulseAnimation: false),
     ),
   );
@@ -96,7 +96,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -548,7 +548,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -649,7 +649,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -691,7 +691,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -735,7 +735,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -764,7 +764,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -798,7 +798,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -858,7 +858,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -897,7 +897,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -1012,7 +1012,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -1042,7 +1042,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -1074,7 +1074,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -1133,7 +1133,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -1216,7 +1216,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -1279,7 +1279,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -1308,7 +1308,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -1361,7 +1361,7 @@ void main() {
           UncontrolledProviderScope(
             container: container,
             child: MaterialApp(
-              theme: AppTheme.dark,
+              theme: AppTheme.caseFile,
               home: const SetupScreen(enablePulseAnimation: false),
             ),
           ),
@@ -1433,7 +1433,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1458,7 +1458,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1484,7 +1484,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1513,7 +1513,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1542,7 +1542,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1638,7 +1638,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1696,7 +1696,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1777,7 +1777,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1807,7 +1807,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1839,7 +1839,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1877,7 +1877,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1909,7 +1909,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const SetupScreen(enablePulseAnimation: false),
           ),
         ),
@@ -1948,7 +1948,7 @@ void main() {
       return ProviderScope(
         child: MaterialApp.router(
           routerConfig: router,
-          theme: AppTheme.dark,
+          theme: AppTheme.caseFile,
         ),
       );
     }
@@ -1994,7 +1994,7 @@ void main() {
           container: container,
           child: MaterialApp.router(
             routerConfig: router,
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
           ),
         ),
       );

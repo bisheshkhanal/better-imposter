@@ -87,7 +87,7 @@ Widget _buildTestApp({
       ),
     ],
     child: MaterialApp(
-      theme: AppTheme.dark,
+      theme: AppTheme.caseFile,
       home: const DiscussionScreen(),
     ),
   );
@@ -113,7 +113,7 @@ Widget _buildTestAppWithRouter({
       ),
     ],
     child: MaterialApp.router(
-      theme: AppTheme.dark,
+      theme: AppTheme.caseFile,
       routerConfig: GoRouter(
         initialLocation: initialLocation,
         routes: [
@@ -252,7 +252,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const DiscussionScreen(),
           ),
         ),
@@ -310,7 +310,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const DiscussionScreen(),
           ),
         ),
@@ -435,7 +435,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const DiscussionScreen(),
           ),
         ),
@@ -490,7 +490,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const DiscussionScreen(),
           ),
         ),
@@ -549,7 +549,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const DiscussionScreen(),
           ),
         ),
@@ -728,7 +728,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp.router(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             routerConfig: GoRouter(
               initialLocation: AppRoutes.discussion,
               routes: [

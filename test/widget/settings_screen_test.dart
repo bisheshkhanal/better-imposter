@@ -8,7 +8,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 /// Wraps [SettingsScreen] in a [MaterialApp] with the production theme.
 Widget _buildTestApp({UrlLauncherFn? urlLauncher}) {
   return MaterialApp(
-    theme: AppTheme.dark,
+    theme: AppTheme.caseFile,
     home: SettingsScreen(urlLauncher: urlLauncher),
   );
 }

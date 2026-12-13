@@ -95,7 +95,7 @@ Widget _buildTestAppWithRouter({
       ),
     ],
     child: MaterialApp.router(
-      theme: AppTheme.dark,
+      theme: AppTheme.caseFile,
       routerConfig: GoRouter(
         initialLocation: initialLocation,
         routes: [
@@ -190,7 +190,7 @@ Widget _buildSpyTestApp({
       setupProvider.overrideWith((ref) => spySetup),
     ],
     child: MaterialApp.router(
-      theme: AppTheme.dark,
+      theme: AppTheme.caseFile,
       routerConfig: GoRouter(
         initialLocation: AppRoutes.roundEnd,
         routes: [

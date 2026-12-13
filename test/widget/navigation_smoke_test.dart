@@ -83,7 +83,7 @@ Widget _buildTestApp({
 
   final Widget app = MaterialApp.router(
     routerConfig: router,
-    theme: AppTheme.dark,
+    theme: AppTheme.caseFile,
   );
 
   if (effectiveGameState == null) {

@@ -90,7 +90,7 @@ Widget _buildTestAppWithRouter({
       ),
     ],
     child: MaterialApp.router(
-      theme: AppTheme.dark,
+      theme: AppTheme.caseFile,
       routerConfig: GoRouter(
         initialLocation: initialLocation,
         routes: [

@@ -66,7 +66,7 @@ Widget _buildTestApp({required CategoriesRepository testRepository}) {
     ],
     child: MaterialApp.router(
       routerConfig: router,
-      theme: AppTheme.dark,
+      theme: AppTheme.caseFile,
     ),
   );
 }
@@ -135,7 +135,7 @@ void main() {
           ],
           child: MaterialApp.router(
             routerConfig: router,
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
           ),
         ),
       );

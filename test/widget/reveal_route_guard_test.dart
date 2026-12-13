@@ -22,7 +22,7 @@ Widget _buildTestApp({String initialLocation = '/'}) {
   return ProviderScope(
     child: MaterialApp.router(
       routerConfig: router,
-      theme: AppTheme.dark,
+      theme: AppTheme.caseFile,
     ),
   );
 }
@@ -120,7 +120,7 @@ void main() {
         ],
         child: MaterialApp.router(
           routerConfig: router,
-          theme: AppTheme.dark,
+          theme: AppTheme.caseFile,
         ),
       ),
     );

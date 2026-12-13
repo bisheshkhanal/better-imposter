@@ -86,7 +86,7 @@ Widget _buildTestAppWithRouter({
       ),
     ],
     child: MaterialApp.router(
-      theme: AppTheme.dark,
+      theme: AppTheme.caseFile,
       routerConfig: GoRouter(
         initialLocation: initialLocation,
         routes: [
@@ -127,7 +127,7 @@ Widget _buildTestApp({
       ),
     ],
     child: MaterialApp(
-      theme: AppTheme.dark,
+      theme: AppTheme.caseFile,
       home: const RevealScreen(),
     ),
   );
@@ -551,7 +551,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.dark,
+            theme: AppTheme.caseFile,
             home: const RevealScreen(),
           ),
         ),
