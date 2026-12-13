@@ -53,7 +53,7 @@ void main() {
         await tester.pumpWidget(_buildTestApp());
         await tester.pumpAndSettle();
 
-        expect(find.text('How to Play'), findsOneWidget);
+        expect(find.text('HOW TO PLAY'), findsOneWidget);
       });
     });
 
@@ -74,7 +74,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Must mention passing the device / tap to reveal.
-        expect(find.textContaining('reveal'), findsAtLeast(1));
+        expect(find.textContaining('Press and hold'), findsOneWidget);
       });
 
       testWidgets('explains imposter goal', (WidgetTester tester) async {
@@ -82,7 +82,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Must mention blending in or not getting caught.
-        expect(find.textContaining('blend'), findsAtLeast(1));
+        expect(find.textContaining('Imposters see no word'), findsOneWidget);
       });
 
       testWidgets('explains voting / discussion', (WidgetTester tester) async {
@@ -94,8 +94,8 @@ void main() {
         // Must mention sequential private voting.
         expect(find.textContaining('one at a time'), findsOneWidget);
         // Must mention re-voting on ties.
-        expect(find.textContaining('re-vote'), findsOneWidget);
-        expect(find.textContaining('majority'), findsOneWidget);
+        expect(find.textContaining('fresh vote'), findsOneWidget);
+        expect(find.textContaining('most votes'), findsOneWidget);
       });
 
       testWidgets('explains hints', (WidgetTester tester) async {
@@ -113,10 +113,10 @@ void main() {
         // Must mention winning.
         expect(find.textContaining('win'), findsAtLeast(1));
         // Must mention single-imposter word-guess mechanic.
-        expect(find.textContaining('one chance to guess'), findsOneWidget);
-        expect(find.textContaining('steal the win'), findsOneWidget);
+        expect(find.textContaining('one guess'), findsOneWidget);
+        expect(find.textContaining('steals the win'), findsOneWidget);
         // Must mention three-tie imposter fallback.
-        expect(find.textContaining('three tied'), findsOneWidget);
+        expect(find.textContaining('third tied vote'), findsOneWidget);
       });
     });
 

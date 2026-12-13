@@ -1,194 +1,155 @@
 import 'package:flutter/material.dart';
 
-/// How to Play screen — scannable game rules and instructions.
-///
-/// Standard secondary screen with an AppBar back button.
-/// All content is static and offline — no network dependencies.
+import 'package:better_imposter/core/theme/app_theme.dart';
+import 'package:better_imposter/core/widgets/mono_counter.dart';
+import 'package:better_imposter/core/widgets/paper_card.dart';
+import 'package:better_imposter/core/widgets/redaction_bar.dart';
+import 'package:better_imposter/core/widgets/responsive_frame.dart';
+
+/// Compact, offline rules for the Case File game flow.
 class HowToPlayScreen extends StatelessWidget {
   const HowToPlayScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'How to Play',
-          style: theme.textTheme.titleLarge,
-        ),
+        title: const Text('HOW TO PLAY', key: Key('howto.title')),
       ),
-      body: SingleChildScrollView(
-        key: const Key('howto.body'),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ── Overview ──────────────────────────────────────────
-            _SectionHeader(
-              icon: Icons.groups_rounded,
-              title: 'The Game',
-              color: colors.primary,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'BetterImposter is a party game for 3–10 players on a '
-              'single shared device. Everyone receives the same '
-              'secret word — except the imposter, who gets nothing.',
-              style: theme.textTheme.bodyLarge,
-            ),
-            const SizedBox(height: 24),
-
-            // ── Word Reveal ───────────────────────────────────────
-            _SectionHeader(
-              icon: Icons.touch_app_rounded,
-              title: 'Word Reveal',
-              color: colors.primary,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Players take turns. Tap the card to reveal your word, '
-              'memorize it, then tap again to hide it and pass the '
-              'device to the next player. The imposter will see '
-              '"You are the imposter!" instead of the secret word.',
-              style: theme.textTheme.bodyLarge,
-            ),
-            const SizedBox(height: 24),
-
-            // ── The Imposter's Goal ──────────────────────────────
-            _SectionHeader(
-              icon: Icons.person_off_rounded,
-              title: 'The Imposter',
-              color: colors.error,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'If you are the imposter, your goal is to blend in. '
-              'Listen carefully to what others say, pick up context '
-              'clues, and try to figure out the secret word — all '
-              'without getting caught.',
-              style: theme.textTheme.bodyLarge,
-            ),
-            const SizedBox(height: 24),
-
-            // ── Discussion & Voting ──────────────────────────────
-            _SectionHeader(
-              icon: Icons.how_to_vote_rounded,
-              title: 'Discussion & Voting',
-              color: colors.primary,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'After everyone has seen their word, take turns '
-              'describing it with a single clue — be subtle enough '
-              'that the imposter can\'t guess the word, but clear '
-              'enough that other players know you aren\'t faking it. '
-              'When ready, players vote one at a time in private. '
-              'If votes are tied, re-vote until a majority is reached.',
-              style: theme.textTheme.bodyLarge,
-            ),
-            const SizedBox(height: 24),
-
-            // ── Hints ────────────────────────────────────────────
-            _SectionHeader(
-              icon: Icons.lightbulb_outline_rounded,
-              title: 'Hints',
-              color: colors.tertiary,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'When hints are enabled, the imposter sees one hint word '
-              'during the reveal phase. It helps the imposter make a '
-              'plausible clue without revealing the secret word. The host '
-              'can toggle hints on or off in the setup options.',
-              style: theme.textTheme.bodyLarge,
-            ),
-            const SizedBox(height: 24),
-
-            // ── Winning ──────────────────────────────────────────
-            _SectionHeader(
-              icon: Icons.emoji_events_rounded,
-              title: 'Winning',
-              color: colors.primary,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'The crew wins if they correctly identify the imposter '
-              'by vote. If there is only one imposter and they are '
-              'caught, they get one chance to guess the secret word '
-              'and steal the win. The imposters win if a crewmate is '
-              'voted out, or by default after three tied voting rounds.',
-              style: theme.textTheme.bodyLarge,
-            ),
-            const SizedBox(height: 32),
-
-            // ── Tip ──────────────────────────────────────────────
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: colors.primaryContainer.withAlpha(80),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: colors.primary.withAlpha(40),
-                ),
+      body: ResponsiveFrame(
+        child: SingleChildScrollView(
+          key: const Key('howto.body'),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpace.screen,
+            AppSpace.x4,
+            AppSpace.screen,
+            AppSpace.x8,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text('THE CASE', style: AppText.display56),
+              const SizedBox(height: AppSpace.x2),
+              Text(
+                'A pass-and-play party game for 3 to 10 players. One phone, one secret word, at least one imposter.',
+                style: AppText.body16.copyWith(color: AppColors.fog),
               ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.tips_and_updates_rounded,
-                    color: colors.primary,
-                    size: 20,
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      'Pro tip: Keep your clues vague enough to avoid '
-                      'helping the imposter, but specific enough to '
-                      'prove you know the word!',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colors.onPrimaryContainer,
+              const SizedBox(height: AppSpace.x8),
+              const _Step(
+                number: '01',
+                title: 'Read in private',
+                text:
+                    'Pass the phone around entry order. Press and hold your card, remember your role, then release it. The crew sees the word. Imposters see no word, plus a hint if hints are on.',
+              ),
+              const SizedBox(height: AppSpace.x6),
+              const _Step(
+                number: '02',
+                title: 'Give a clue',
+                text:
+                    'A random player starts. Give a short clue, then move to the next speaker. Keep it specific enough for the crew to trust you and vague enough to hide the word.',
+              ),
+              const SizedBox(height: AppSpace.x6),
+              PaperCard(
+                tab: 'Example',
+                padding: const EdgeInsets.all(AppSpace.x5),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      'THE WORD',
+                      style: AppText.label11.copyWith(
+                        color: AppColors.paperInk.withValues(alpha: 0.6),
                       ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: AppSpace.x3),
+                    Stack(
+                      alignment: Alignment.center,
+                      children: <Widget>[
+                        Text(
+                          'ELEPHANT',
+                          style: AppText.display32.copyWith(
+                            color: AppColors.paperInk,
+                          ),
+                        ),
+                        const RedactionBar(height: 36),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpace.x3),
+                    Text(
+                      'Crew clue: “Tusks.” Imposter clue: “Huge.”',
+                      style: AppText.body14.copyWith(color: AppColors.paperInk),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
-          ],
+              const SizedBox(height: AppSpace.x8),
+              const _Step(
+                number: '03',
+                title: 'Vote in private',
+                text:
+                    'Everyone votes one at a time and cannot vote for themselves. The player with the most votes is accused. With several imposters, catching any one of them is a crew win.',
+              ),
+              const SizedBox(height: AppSpace.x6),
+              const _Step(
+                number: '04',
+                title: 'Break a tie',
+                text:
+                    'A tie starts a fresh vote. After the third tied vote, the imposters win by default.',
+              ),
+              const SizedBox(height: AppSpace.x6),
+              const _Step(
+                number: '05',
+                title: 'One last chance',
+                text:
+                    'When a single imposter is caught, they get one guess at the secret word. A correct guess steals the win. The guess is trimmed and ignores letter case.',
+              ),
+              const SizedBox(height: AppSpace.x6),
+              const _Step(
+                number: '06',
+                title: 'Count the points',
+                text:
+                    'A crew win gives every crew member 1 point. An imposter win gives every imposter 2 points. A correct single-imposter guess gives that imposter 3 points total and removes the crew award.',
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// A styled section heading with an icon.
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({
-    required this.icon,
-    required this.title,
-    required this.color,
-  });
+class _Step extends StatelessWidget {
+  const _Step({required this.number, required this.title, required this.text});
 
-  final IconData icon;
+  final String number;
   final String title;
-  final Color color;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Row(
-      children: [
-        Icon(icon, color: color, size: 22),
-        const SizedBox(width: 10),
-        Text(
-          title,
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-            color: color,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        SizedBox(
+          width: 56,
+          child: Text(
+            number,
+            style: AppText.display56.copyWith(color: AppColors.signal),
+          ),
+        ),
+        const SizedBox(width: AppSpace.x4),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 5),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(title.toUpperCase(), style: AppText.title22),
+                const SizedBox(height: AppSpace.x2),
+                Text(text,
+                    style: AppText.body16.copyWith(color: AppColors.fog)),
+              ],
+            ),
           ),
         ),
       ],
