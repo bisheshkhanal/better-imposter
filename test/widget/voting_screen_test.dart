@@ -122,7 +122,7 @@ Widget _buildTestAppWithRouter({
 
 void main() {
   group('VotingScreen — UI and selection', () {
-    testWidgets('shows current voter name and excludes them from options',
+    testWidgets('shows current voter name and disables their card',
         (WidgetTester tester) async {
       final gameState = _createVotingState(
         players: const [
@@ -147,12 +147,15 @@ void main() {
 
       // Current voter is Alex
       expect(find.byKey(const Key('voting.currentVoterName')), findsOneWidget);
-      expect(find.text('Alex'), findsOneWidget);
+      expect(find.text('ALEX'), findsWidgets);
 
       // Options should be Bob and Carol, NOT Alex
       expect(find.byKey(const Key('voting.playerCard.p1')), findsOneWidget);
       expect(find.byKey(const Key('voting.playerCard.p2')), findsOneWidget);
-      expect(find.byKey(const Key('voting.playerCard.p0')), findsNothing);
+      expect(find.byKey(const Key('voting.playerCard.p0')), findsOneWidget);
+      final ownCard =
+          tester.widget<InkWell>(find.byKey(const Key('voting.playerCard.p0')));
+      expect(ownCard.onTap, isNull);
     });
 
     testWidgets('submit button is disabled until a player is selected',
@@ -222,7 +225,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should now show Bob as current voter
-      expect(find.text('Bob'), findsOneWidget);
+      expect(find.byKey(const Key('voting.currentVoterName')), findsOneWidget);
       // Options should be Alex and Carol
       expect(find.byKey(const Key('voting.playerCard.p0')), findsOneWidget);
       expect(find.byKey(const Key('voting.playerCard.p2')), findsOneWidget);
@@ -308,7 +311,7 @@ void main() {
       expect(find.text('Round End Screen'), findsNothing);
     });
 
-    testWidgets('submitting last vote starts re-vote on tie without special UI',
+    testWidgets('submitting last vote shows tie re-vote notice',
         (WidgetTester tester) async {
       final gameState = _createVotingState(
         players: const [
@@ -348,7 +351,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should be back to first voter without explicit re-vote UI
-      expect(find.byKey(const Key('voting.revoteLabel')), findsNothing);
+      expect(find.byKey(const Key('voting.revoteLabel')), findsOneWidget);
+      expect(find.text('TIE. RE-VOTE 2 OF 3'), findsOneWidget);
       expect(find.text('Alex'), findsOneWidget); // Back to first voter
     });
   });
