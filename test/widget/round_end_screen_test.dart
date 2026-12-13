@@ -248,7 +248,7 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: state));
 
       expect(find.byKey(const Key('roundEnd.scoreboard')), findsOneWidget);
-      expect(find.text('Scoreboard · Round 3'), findsOneWidget);
+      expect(find.text('ROUND 3 LEDGER'), findsOneWidget);
       expect(find.byKey(const Key('roundEnd.score.0')), findsOneWidget);
       expect(find.byKey(const Key('roundEnd.score.2')), findsOneWidget);
       expect(
@@ -283,11 +283,11 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.text('Crew Wins!'), findsOneWidget);
+      expect(find.text('CREW WINS!'), findsOneWidget);
       expect(find.text('Crew identified the imposter!'), findsOneWidget);
-      expect(find.text('Apple'), findsOneWidget);
+      expect(find.text('APPLE'), findsOneWidget);
       expect(find.text('Bob'), findsOneWidget);
-      expect(find.text('The Imposter'), findsOneWidget);
+      expect(find.text('THE IMPOSTER'), findsOneWidget);
     });
 
     testWidgets('shows imposter win correctly', (WidgetTester tester) async {
@@ -313,11 +313,11 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.text('Imposter Wins!'), findsOneWidget);
+      expect(find.text('IMPOSTER WINS!'), findsOneWidget);
       expect(find.text('Imposter escaped detection!'), findsOneWidget);
-      expect(find.text('Apple'), findsOneWidget);
+      expect(find.text('APPLE'), findsOneWidget);
       expect(find.text('Bob'), findsOneWidget);
-      expect(find.text('The Imposter'), findsOneWidget);
+      expect(find.text('THE IMPOSTER'), findsOneWidget);
     });
 
     testWidgets('shows multiple imposters correctly',
@@ -344,7 +344,7 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.text('The Imposters'), findsOneWidget);
+      expect(find.text('THE IMPOSTERS'), findsOneWidget);
       expect(find.text('Bob, Carol'), findsOneWidget);
     });
 
@@ -373,7 +373,7 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.text('Imposter\'s Guess'), findsOneWidget);
+      expect(find.text('IMPOSTER’S GUESS'), findsOneWidget);
       expect(find.text('apple (Correct)'), findsOneWidget);
     });
 
@@ -403,7 +403,7 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.text('Imposter\'s Guess'), findsOneWidget);
+      expect(find.text('IMPOSTER’S GUESS'), findsOneWidget);
       expect(find.text('banana (Incorrect)'), findsOneWidget);
     });
   });
@@ -521,7 +521,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should show correct result
-      expect(find.text('Correct! Imposter wins!'), findsOneWidget);
+      expect(find.text('GUESSED IT'), findsOneWidget);
       expect(find.byKey(const Key('imposterGuess.continue')), findsOneWidget);
 
       // Tap continue
@@ -530,7 +530,7 @@ void main() {
 
       // Modal should be gone, main screen should show Imposter Wins
       expect(find.byKey(const Key('imposterGuess.title')), findsNothing);
-      expect(find.text('Imposter Wins!'), findsOneWidget);
+      expect(find.text('IMPOSTER WINS!'), findsOneWidget);
       expect(find.text('apple (Correct)'), findsOneWidget);
     });
 
@@ -565,7 +565,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should show incorrect result
-      expect(find.text('Wrong! Crew wins!'), findsOneWidget);
+      expect(find.text('WRONG'), findsOneWidget);
       expect(find.byKey(const Key('imposterGuess.continue')), findsOneWidget);
 
       // Tap continue
@@ -574,7 +574,7 @@ void main() {
 
       // Modal should be gone, main screen should show Crew Wins
       expect(find.byKey(const Key('imposterGuess.title')), findsNothing);
-      expect(find.text('Crew Wins!'), findsOneWidget);
+      expect(find.text('CREW WINS!'), findsOneWidget);
       expect(find.text('banana (Incorrect)'), findsOneWidget);
     });
 
@@ -637,6 +637,9 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
+      await tester
+          .ensureVisible(find.byKey(const Key('roundEnd.playAgainSameSetup')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('roundEnd.playAgainSameSetup')));
       await tester.pumpAndSettle();
 
@@ -667,6 +670,9 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
+      await tester.ensureVisible(
+          find.byKey(const Key('roundEnd.playAgainNewCategories')));
+      await tester.pumpAndSettle();
       await tester
           .tap(find.byKey(const Key('roundEnd.playAgainNewCategories')));
       await tester.pumpAndSettle();
@@ -738,6 +744,9 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
+      await tester.ensureVisible(
+          find.byKey(const Key('roundEnd.playAgainNewCategories')));
+      await tester.pumpAndSettle();
       await tester
           .tap(find.byKey(const Key('roundEnd.playAgainNewCategories')));
       await tester.pumpAndSettle();
@@ -834,6 +843,9 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
+      await tester
+          .ensureVisible(find.byKey(const Key('roundEnd.playAgainSameSetup')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('roundEnd.playAgainSameSetup')));
       await tester.pumpAndSettle();
 
@@ -857,6 +869,9 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
+      await tester
+          .ensureVisible(find.byKey(const Key('roundEnd.playAgainSameSetup')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('roundEnd.playAgainSameSetup')));
       await tester.pumpAndSettle();
 
@@ -880,6 +895,9 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
+      await tester.ensureVisible(
+          find.byKey(const Key('roundEnd.playAgainNewCategories')));
+      await tester.pumpAndSettle();
       await tester
           .tap(find.byKey(const Key('roundEnd.playAgainNewCategories')));
       await tester.pumpAndSettle();
@@ -932,6 +950,9 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap the button but do NOT pumpAndSettle — the async method is blocked
+      await tester
+          .ensureVisible(find.byKey(const Key('roundEnd.playAgainSameSetup')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('roundEnd.playAgainSameSetup')));
       await tester.pump();
 

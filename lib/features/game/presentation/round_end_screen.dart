@@ -3,15 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:better_imposter/core/router/app_routes.dart';
+import 'package:better_imposter/core/theme/app_theme.dart';
 import 'package:better_imposter/core/widgets/confirm_quit_scope.dart';
+import 'package:better_imposter/core/widgets/mono_counter.dart';
+import 'package:better_imposter/core/widgets/paper_card.dart';
+import 'package:better_imposter/core/widgets/primary_button.dart';
+import 'package:better_imposter/core/widgets/responsive_frame.dart';
+import 'package:better_imposter/core/widgets/stamp.dart';
 import 'package:better_imposter/features/game/models/game_state.dart';
 import 'package:better_imposter/features/game/providers/game_provider.dart';
 import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 
-/// Round end screen — shows results after a round concludes.
-///
-/// Wrapped in [ConfirmQuitScope] so the user must confirm before
-/// navigating away.
+/// End-of-round verdict and session scoreboard.
 class RoundEndScreen extends ConsumerStatefulWidget {
   const RoundEndScreen({super.key});
 
@@ -33,12 +36,9 @@ class _RoundEndScreenState extends ConsumerState<RoundEndScreen> {
   void _submitGuess(GameState gameState) {
     final guess = _guessController.text.trim();
     if (guess.isEmpty) return;
-
     final isCorrect =
         guess.toLowerCase() == gameState.secretWord.word.trim().toLowerCase();
-
     ref.read(gameProvider.notifier).imposterGuess(guess);
-
     setState(() {
       _isCorrect = isCorrect;
       _showResult = true;
@@ -48,370 +48,419 @@ class _RoundEndScreenState extends ConsumerState<RoundEndScreen> {
   @override
   Widget build(BuildContext context) {
     final gameState = ref.watch(gameProvider);
-
-    final bool needsGuess = gameState.winner == Winner.crew &&
+    final needsGuess = gameState.winner == Winner.crew &&
         gameState.config.imposterCount == 1 &&
         gameState.imposterGuess == null;
-
-    final bool showModal = needsGuess || _showResult;
 
     return ConfirmQuitScope(
       child: Scaffold(
         body: Stack(
-          children: [
-            _buildMainContent(context, gameState),
-            if (showModal)
-              Container(
-                color:
-                    Theme.of(context).colorScheme.scrim.withValues(alpha: 0.7),
-                alignment: Alignment.center,
-                padding: const EdgeInsets.all(24.0),
-                child: Card(
-                  elevation: 8,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(24.0),
-                    child: _showResult
-                        ? _buildResultView(context)
-                        : _buildGuessView(context, gameState),
-                  ),
-                ),
+          children: <Widget>[
+            _MainContent(gameState: gameState),
+            if (needsGuess || _showResult)
+              _LastChanceOverlay(
+                child: _showResult
+                    ? _GuessResult(
+                        correct: _isCorrect,
+                        onContinue: () => setState(() => _showResult = false),
+                      )
+                    : _GuessForm(
+                        controller: _guessController,
+                        gameState: gameState,
+                        onSubmit: () => _submitGuess(gameState),
+                      ),
               ),
           ],
         ),
       ),
     );
   }
+}
 
-  Widget _buildGuessView(BuildContext context, GameState gameState) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          'Imposter\'s Last Chance!',
-          key: const Key('imposterGuess.title'),
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).colorScheme.error,
-              ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 16),
-        Text(
-          'The crew caught you, but you get one chance to guess the secret word to steal the win.',
-          style: Theme.of(context).textTheme.bodyMedium,
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 24),
-        TextField(
-          key: const Key('imposterGuess.input'),
-          controller: _guessController,
-          decoration: const InputDecoration(
-            labelText: 'Enter secret word',
-            border: OutlineInputBorder(),
-          ),
-          textInputAction: TextInputAction.done,
-          onSubmitted: (_) => _submitGuess(gameState),
-        ),
-        const SizedBox(height: 24),
-        ElevatedButton(
-          key: const Key('imposterGuess.submit'),
-          onPressed: () => _submitGuess(gameState),
-          child: const Padding(
-            padding: EdgeInsets.symmetric(vertical: 12.0),
-            child: Text('Submit Guess'),
-          ),
-        ),
-      ],
-    );
-  }
+class _MainContent extends ConsumerWidget {
+  const _MainContent({required this.gameState});
 
-  Widget _buildResultView(BuildContext context) {
-    final color = _isCorrect
-        ? Theme.of(context).colorScheme.tertiary
-        : Theme.of(context).colorScheme.error;
-    final title = _isCorrect ? 'Correct! Imposter wins!' : 'Wrong! Crew wins!';
-    final icon = _isCorrect ? Icons.check_circle : Icons.cancel;
+  final GameState gameState;
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Icon(icon, size: 64, color: color),
-        const SizedBox(height: 16),
-        Text(
-          title,
-          key: const Key('imposterGuess.resultTitle'),
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: color,
-              ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 24),
-        ElevatedButton(
-          key: const Key('imposterGuess.continue'),
-          onPressed: () {
-            setState(() {
-              _showResult = false;
-            });
-          },
-          child: const Padding(
-            padding: EdgeInsets.symmetric(vertical: 12.0),
-            child: Text('Continue to Results'),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildMainContent(BuildContext context, GameState gameState) {
-    final bool isCrewWin = gameState.winner == Winner.crew;
-    final String titleText = isCrewWin ? 'Crew Wins!' : 'Imposter Wins!';
-    final Color titleColor = isCrewWin
-        ? Theme.of(context).colorScheme.tertiary
-        : Theme.of(context).colorScheme.error;
-
-    final List<String> imposterNames = gameState.players
-        .where((p) => p.isImposter)
-        .map((p) => p.name)
-        .toList();
-    final String imposterTitle =
-        imposterNames.length == 1 ? 'The Imposter' : 'The Imposters';
-    final String imposterContent = imposterNames.join(', ');
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isCrewWin = gameState.winner == Winner.crew;
+    final imposters = gameState.players.where((player) => player.isImposter);
+    final accused = <String, int>{};
+    for (final id in gameState.votes.values) {
+      accused[id] = (accused[id] ?? 0) + 1;
+    }
+    final topAccused = accused.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final accusedText = topAccused.isEmpty
+        ? 'No vote recorded'
+        : gameState.players
+            .firstWhere((player) => player.id == topAccused.first.key)
+            .name;
 
     return SafeArea(
-      child: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 8),
-                  Text(
-                    titleText,
-                    key: const Key('roundEnd.title'),
-                    style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: titleColor,
+      bottom: false,
+      child: ResponsiveFrame(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpace.screen,
+            AppSpace.x3,
+            AppSpace.screen,
+            AppSpace.x8,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  const Expanded(child: MonoCounter('Verdict')),
+                  MonoCounter('Round ${gameState.roundsPlayed}'),
+                ],
+              ),
+              const SizedBox(height: AppSpace.x8),
+              PaperCard(
+                rotation: -1.25,
+                tab: 'Case closed',
+                padding: const EdgeInsets.all(AppSpace.x6),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Stamp(
+                          isCrewWin ? 'Crew wins!' : 'Imposter wins!',
+                          key: const Key('roundEnd.title'),
+                          color: isCrewWin
+                              ? AppColors.mintOnPaper
+                              : AppColors.signal,
+                          fontSize: 40,
                         ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  if (gameState.winReason != null)
-                    Text(
-                      gameState.winReason!,
-                      style: Theme.of(context).textTheme.titleLarge,
-                      textAlign: TextAlign.center,
+                      ),
                     ),
-                  const SizedBox(height: 16),
-                  _buildResultCard(
-                    context,
-                    title: 'Secret Word',
-                    content: gameState.secretWord.word,
-                    icon: Icons.vpn_key,
-                  ),
-                  const SizedBox(height: 8),
-                  _buildResultCard(
-                    context,
-                    title: imposterTitle,
-                    content: imposterContent,
-                    icon: Icons.person_off,
-                    isError: !isCrewWin,
-                  ),
-                  if (gameState.imposterGuess != null) ...[
-                    const SizedBox(height: 8),
-                    Builder(
-                      builder: (context) {
-                        final bool isGuessCorrect =
-                            gameState.imposterGuess!.trim().toLowerCase() ==
-                                gameState.secretWord.word.trim().toLowerCase();
-                        final String guessResultText =
-                            isGuessCorrect ? ' (Correct)' : ' (Incorrect)';
-
-                        return _buildResultCard(
-                          context,
-                          title: 'Imposter\'s Guess',
-                          content:
-                              '${gameState.imposterGuess!}$guessResultText',
-                          icon: isGuessCorrect
-                              ? Icons.check_circle
-                              : Icons.cancel,
-                          isError: !isGuessCorrect,
-                        );
-                      },
+                    const SizedBox(height: AppSpace.x6),
+                    if (gameState.winReason != null)
+                      Text(
+                        gameState.winReason!,
+                        textAlign: TextAlign.center,
+                        style: AppText.body16.copyWith(
+                          color: AppColors.paperInk,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    const SizedBox(height: AppSpace.x6),
+                    const Divider(color: AppColors.paperInk, thickness: 2),
+                    const SizedBox(height: AppSpace.x5),
+                    _CaseLine(
+                      label: 'The word',
+                      value: gameState.secretWord.word.toUpperCase(),
+                      display: true,
                     ),
+                    const SizedBox(height: AppSpace.x4),
+                    _CaseLine(
+                      label: imposters.length == 1
+                          ? 'The imposter'
+                          : 'The imposters',
+                      value: imposters.map((player) => player.name).join(', '),
+                    ),
+                    const SizedBox(height: AppSpace.x4),
+                    _CaseLine(label: 'Accused', value: accusedText),
+                    if (gameState.imposterGuess != null) ...<Widget>[
+                      const SizedBox(height: AppSpace.x4),
+                      _CaseLine(
+                        label: 'Imposter’s guess',
+                        value:
+                            '${gameState.imposterGuess} (${gameState.imposterGuess!.trim().toLowerCase() == gameState.secretWord.word.trim().toLowerCase() ? 'Correct' : 'Incorrect'})',
+                      ),
+                    ],
                   ],
-                  const SizedBox(height: 16),
-                  _buildScoreboard(context, gameState),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    key: const Key('roundEnd.playAgainSameSetup'),
-                    onPressed: () async {
-                      try {
-                        await ref
-                            .read(gameProvider.notifier)
-                            .restartSameConfig();
-                        if (context.mounted) {
-                          context.go(AppRoutes.reveal);
-                        }
-                      } catch (error) {
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Could not start the next round. Check your word sources and try again.',
-                              ),
-                            ),
-                          );
-                        }
-                      }
-                    },
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12.0),
-                      child: Text('Play Again (Same Setup)'),
+                ),
+              ),
+              const SizedBox(height: AppSpace.x8),
+              _Scoreboard(gameState: gameState),
+              const SizedBox(height: AppSpace.x8),
+              PrimaryButton(
+                key: const Key('roundEnd.primaryAction'),
+                buttonKey: const Key('roundEnd.playAgainSameSetup'),
+                label: 'Same setup',
+                onPressed: () => _restartSameSetup(context, ref),
+              ),
+              const SizedBox(height: AppSpace.x2),
+              OutlinedButton(
+                key: const Key('roundEnd.playAgainNewCategories'),
+                onPressed: () => _changePlayers(context, ref),
+                child: const Text('CHANGE PLAYERS'),
+              ),
+              const SizedBox(height: AppSpace.x1),
+              TextButton(
+                key: const Key('roundEnd.newGame'),
+                style: TextButton.styleFrom(foregroundColor: AppColors.fog),
+                onPressed: () => _newGame(context, ref),
+                child: const Text('NEW GAME'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _restartSameSetup(BuildContext context, WidgetRef ref) async {
+    try {
+      await ref.read(gameProvider.notifier).restartSameConfig();
+      if (context.mounted) context.go(AppRoutes.reveal);
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Could not start the next round. Check your word sources and try again.',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
+  void _changePlayers(BuildContext context, WidgetRef ref) {
+    final names =
+        ref.read(gameProvider).players.map((player) => player.name).toList();
+    ref.read(gameProvider.notifier).restartSamePlayers();
+    ref.read(setupProvider.notifier).resetForSamePlayers(names);
+    context.go(AppRoutes.setup);
+  }
+
+  void _newGame(BuildContext context, WidgetRef ref) {
+    ref.read(gameProvider.notifier).restartFull();
+    ref.read(setupProvider.notifier).resetForNewGame();
+    context.go(AppRoutes.setup);
+  }
+}
+
+class _CaseLine extends StatelessWidget {
+  const _CaseLine(
+      {required this.label, required this.value, this.display = false});
+
+  final String label;
+  final String value;
+  final bool display;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          label.toUpperCase(),
+          style: AppText.label11.copyWith(
+            color: AppColors.paperInk.withValues(alpha: 0.6),
+          ),
+        ),
+        const SizedBox(height: AppSpace.x1),
+        Text(
+          value,
+          style: display
+              ? AppText.display40.copyWith(color: AppColors.paperInk)
+              : AppText.body16.copyWith(
+                  color: AppColors.paperInk,
+                  fontWeight: FontWeight.w600,
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Scoreboard extends StatelessWidget {
+  const _Scoreboard({required this.gameState});
+
+  final GameState gameState;
+
+  @override
+  Widget build(BuildContext context) {
+    final entries = gameState.sessionScores.entries.toList()
+      ..sort((a, b) {
+        final scores = b.value.compareTo(a.value);
+        return scores != 0
+            ? scores
+            : a.key.toLowerCase().compareTo(b.key.toLowerCase());
+      });
+    final leaderScore = entries.isEmpty ? 0 : entries.first.value;
+
+    return PaperCard(
+      key: const Key('roundEnd.scoreboard'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(
+            'ROUND ${gameState.roundsPlayed} LEDGER',
+            style: AppText.label13.copyWith(color: AppColors.paperInk),
+          ),
+          const SizedBox(height: AppSpace.x3),
+          for (int index = 0; index < entries.length; index++) ...<Widget>[
+            if (index > 0) const Divider(height: 1, color: AppColors.paperLine),
+            Container(
+              key: Key('roundEnd.score.$index'),
+              padding: const EdgeInsets.symmetric(vertical: AppSpace.x3),
+              decoration: entries[index].value == leaderScore
+                  ? BoxDecoration(
+                      color: AppColors.mintOnPaper.withValues(alpha: 0.08),
+                    )
+                  : null,
+              child: Row(
+                children: <Widget>[
+                  SizedBox(
+                    width: 28,
+                    child: Text(
+                      '${index + 1}'.padLeft(2, '0'),
+                      style:
+                          AppText.label11.copyWith(color: AppColors.paperInk),
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  OutlinedButton(
-                    key: const Key('roundEnd.playAgainNewCategories'),
-                    onPressed: () {
-                      final playerNames = ref
-                          .read(gameProvider)
-                          .players
-                          .map((p) => p.name)
-                          .toList();
-                      ref.read(gameProvider.notifier).restartSamePlayers();
-                      ref
-                          .read(setupProvider.notifier)
-                          .resetForSamePlayers(playerNames);
-                      context.go(AppRoutes.setup);
-                    },
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12.0),
-                      child: Text('Play Again (New Categories)'),
+                  Expanded(
+                    child: Text(
+                      entries[index].key,
+                      style: AppText.body16.copyWith(
+                        color: AppColors.paperInk,
+                        fontWeight: entries[index].value == leaderScore
+                            ? FontWeight.w600
+                            : FontWeight.w400,
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  TextButton(
-                    key: const Key('roundEnd.newGame'),
-                    onPressed: () {
-                      ref.read(gameProvider.notifier).restartFull();
-                      ref.read(setupProvider.notifier).resetForNewGame();
-                      context.go(AppRoutes.setup);
-                    },
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12.0),
-                      child: Text('New Game'),
-                    ),
+                  MonoCounter(
+                    '${entries[index].value} PTS',
+                    color: AppColors.paperInk,
                   ),
                 ],
               ),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildScoreboard(BuildContext context, GameState gameState) {
-    final entries = gameState.sessionScores.entries.toList()
-      ..sort((MapEntry<String, int> a, MapEntry<String, int> b) {
-        final int scoreComparison = b.value.compareTo(a.value);
-        return scoreComparison != 0
-            ? scoreComparison
-            : a.key.toLowerCase().compareTo(b.key.toLowerCase());
-      });
-    return Card(
-      key: const Key('roundEnd.scoreboard'),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              'Scoreboard · Round ${gameState.roundsPlayed}',
-              style: Theme.of(context).textTheme.titleLarge,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            for (int index = 0; index < entries.length; index++)
-              Padding(
-                key: Key('roundEnd.score.$index'),
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Row(
-                  children: [
-                    Text('${index + 1}.'),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text(entries[index].key)),
-                    Text('${entries[index].value}'),
-                  ],
-                ),
-              ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _LastChanceOverlay extends StatelessWidget {
+  const _LastChanceOverlay({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: AppColors.ink.withValues(alpha: 0.9),
+      child: SafeArea(
+        child: Center(
+          child: ResponsiveFrame(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(AppSpace.screen),
+              child: Container(
+                padding: const EdgeInsets.all(AppSpace.x6),
+                decoration: BoxDecoration(
+                  color: AppColors.ink2,
+                  borderRadius: AppRadii.cardBorder,
+                  border: Border.all(color: AppColors.line),
+                ),
+                child: child,
+              ),
+            ),
+          ),
         ),
       ),
     );
   }
+}
 
-  Widget _buildResultCard(
-    BuildContext context, {
-    required String title,
-    required String content,
-    required IconData icon,
-    bool isError = false,
-  }) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final color = isError ? colorScheme.error : colorScheme.primary;
+class _GuessForm extends StatelessWidget {
+  const _GuessForm({
+    required this.controller,
+    required this.gameState,
+    required this.onSubmit,
+  });
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: color.withValues(alpha: 0.3),
-          width: 1,
+  final TextEditingController controller;
+  final GameState gameState;
+  final VoidCallback onSubmit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        const MonoCounter('Single attempt', color: AppColors.signal),
+        const SizedBox(height: AppSpace.x2),
+        Text(
+          'LAST CHANCE',
+          key: const Key('imposterGuess.title'),
+          style: AppText.display40,
+          textAlign: TextAlign.center,
         ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
+        const SizedBox(height: AppSpace.x4),
+        Text(
+          'The crew caught the imposter. Guess the word to steal the win.',
+          style: AppText.body16.copyWith(color: AppColors.fog),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: AppSpace.x5),
+        TextField(
+          key: const Key('imposterGuess.input'),
+          controller: controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.done,
+          decoration: const InputDecoration(labelText: 'Secret word'),
+          onSubmitted: (_) => onSubmit(),
+        ),
+        const SizedBox(height: AppSpace.x5),
+        PrimaryButton(
+          buttonKey: const Key('imposterGuess.submit'),
+          label: 'Submit guess',
+          onPressed: onSubmit,
+        ),
+      ],
+    );
+  }
+}
+
+class _GuessResult extends StatelessWidget {
+  const _GuessResult({required this.correct, required this.onContinue});
+
+  final bool correct;
+  final VoidCallback onContinue;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Stamp(
+              correct ? 'Guessed it' : 'Wrong',
+              key: const Key('imposterGuess.resultTitle'),
+              fontSize: 38,
+              color: correct ? AppColors.signal : AppColors.mint,
             ),
-            child: Icon(icon, color: color),
           ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  content,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: AppSpace.x8),
+        Text(
+          correct ? 'The imposter steals the win.' : 'The crew keeps the win.',
+          style: AppText.body16.copyWith(color: AppColors.fog),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: AppSpace.x5),
+        PrimaryButton(
+          buttonKey: const Key('imposterGuess.continue'),
+          label: 'Continue to verdict',
+          onPressed: onContinue,
+        ),
+      ],
     );
   }
 }
