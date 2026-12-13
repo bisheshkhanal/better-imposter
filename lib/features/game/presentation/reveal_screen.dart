@@ -225,7 +225,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
           ),
           const SizedBox(height: AppSpace.x3),
           _ProgressSegments(total: total, current: index),
-          const Spacer(flex: 2),
+          const Spacer(flex: 1),
           _buildDossier(context, gameState, currentPlayer),
           const SizedBox(height: AppSpace.x6),
           Center(
@@ -235,7 +235,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
               style: AppText.label12,
             ),
           ),
-          const Spacer(flex: 3),
+          const Spacer(flex: 1),
           SizedBox(
             height: 56,
             child: _hasRead && !_held
@@ -258,7 +258,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
     GameState gameState,
     Player currentPlayer,
   ) {
-    final displayName = truncateDisplayName(currentPlayer.name);
+    final displayName = truncateDisplayName(currentPlayer.name).toUpperCase();
     final nameStyle = displayName.length <= 10
         ? AppText.display72.copyWith(fontSize: 64, color: AppColors.paperInk)
         : displayName.length <= 18
@@ -323,11 +323,14 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
                     RedactionBar.driven(
                       progress: _lift,
                       height: _kSecretHeight,
-                      child: Text(
-                        'HOLD TO READ',
-                        style: AppText.label12.copyWith(
-                          color: AppColors.fog,
-                        ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          const Icon(Icons.fingerprint,
+                              size: 32, color: AppColors.fog),
+                          const SizedBox(height: AppSpace.x2),
+                          Text('HOLD TO READ', style: AppText.label12),
+                        ],
                       ),
                     ),
                   ],
@@ -363,7 +366,7 @@ class _RevealScreenState extends ConsumerState<RevealScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          category == null ? 'THE WORD' : 'CATEGORY: $category',
+          category == null ? 'THE WORD' : 'CATEGORY: ${category.toUpperCase()}',
           style: AppText.label12.copyWith(
             color: AppColors.paperInk.withValues(alpha: 0.7),
           ),

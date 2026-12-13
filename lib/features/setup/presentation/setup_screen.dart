@@ -519,8 +519,7 @@ class _Header extends StatelessWidget {
       children: <Widget>[
         Row(
           children: <Widget>[
-            const Expanded(
-                child: MonoCounter('Case file \u00b7 001 / Briefing')),
+            const Expanded(child: MonoCounter('Case 001 / Briefing')),
             IconButton(
               key: const Key('setup.howToPlayButton'),
               icon: const Icon(Icons.help_outline),
@@ -543,21 +542,23 @@ class _Header extends StatelessWidget {
           child: FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  'BETTER\nIMPOSTER',
-                  key: const Key('setup.title'),
-                  style: AppText.display72.copyWith(
-                    fontSize: 80,
-                    height: 0.92,
+            // The bar is as wide as the widest word, like a redacted line.
+            child: IntrinsicWidth(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Text(
+                    'BETTER\nIMPOSTER',
+                    key: const Key('setup.title'),
+                    style: AppText.display72.copyWith(height: 0.92),
                   ),
-                ),
-                const SizedBox(height: AppSpace.x3),
-                // Redaction bars standing in for the case's blacked-out text.
-                Container(width: 232, height: 10, color: AppColors.signal),
-              ],
+                  const SizedBox(height: AppSpace.x3),
+                  const SizedBox(
+                    height: 10,
+                    child: ColoredBox(color: AppColors.signal),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -622,7 +623,7 @@ class _SuspectRow extends StatelessWidget {
                   focusedBorder: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: AppSpace.x2,
-                    vertical: AppSpace.x4,
+                    vertical: AppSpace.x3,
                   ),
                 ),
                 onChanged: onChanged,
@@ -782,7 +783,12 @@ class _BottomBar extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpace.x2),
                 ],
-                Center(child: MonoCounter(summary, color: AppColors.fog)),
+                Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: MonoCounter(summary, color: AppColors.fog),
+                  ),
+                ),
                 const SizedBox(height: AppSpace.x2),
                 PrimaryButton(
                   buttonKey: const Key('setup.startGame'),

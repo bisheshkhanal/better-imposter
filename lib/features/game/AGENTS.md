@@ -8,7 +8,7 @@ Scope: local delta from the repo root `AGENTS.md`.
 ## WHERE TO LOOK
 - `providers/game_provider.dart` — phase machine, timer lifecycle, seen-word tracking, injected randomness/repository seams.
 - `models/game_state.dart` and `models/player.dart` — immutable runtime state.
-- `presentation/reveal_screen.dart` — tap-to-reveal state machine and handoff to discussion.
+- `presentation/reveal_screen.dart` — hold-to-reveal dossier card (press shows, release hides, next action unlocks after one hold and release) and handoff to discussion.
 - `presentation/discussion_screen.dart` — turn advancement, timer pause/resume, confirmed reveal-word action.
 - `presentation/voting_screen.dart` — imposter voting UI, Riverpod state-driven vote collection.
 - `presentation/round_end_screen.dart` — end-of-round UI boundary.

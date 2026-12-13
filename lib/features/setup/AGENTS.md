@@ -15,7 +15,8 @@ Scope: local delta from the repo root `AGENTS.md`.
 - `kAllCategories` is the synchronous display manifest for all 25 bundled categories; keep its ids aligned with `assets/words/*.json` and `CategoriesRepository`.
 - `canStartGame()` is the quick gate; `buildGameConfig()` is the final contract.
 - Long names are stored in full but truncated for display with `truncateDisplayName(...)`.
-- Test wrappers usually pump `SetupScreen(enablePulseAnimation: false)` to avoid animation noise.
+- Test wrappers usually pump `SetupScreen(enablePulseAnimation: false)`. The flag is a no-op now (no looping animation) and stays for compatibility.
+- The timer duration is a chip group (`options.timerDuration`) with `options.timerPreset.<seconds>` and `options.timerPreset.custom` chips. The page is a `SingleChildScrollView` plus sticky bottom bar, so tests that tap controls near the top still call `ensureVisible` first.
 - `SetupState.copyWith` takes callbacks for the nullable error strings (`validationError`, `categoryError`, `optionsError`). Omitting the argument means "unchanged"; clear with `() => null`, set with `() => 'msg'`.
 - `hasValidPlayers()` and `canStartGame()` are separate on purpose. Start is disabled only for invalid players; tapping Start with no categories and too few custom words sets `optionsError` via `validateAndSetOptionsError()`.
 - `kMaxPlayers` caps setup at 10 players. Both the UI action and provider enforce the cap.

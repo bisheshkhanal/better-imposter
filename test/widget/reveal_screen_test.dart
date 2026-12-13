@@ -179,7 +179,7 @@ void main() {
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('Alice'), findsWidgets);
+      expect(find.textContaining('ALICE'), findsWidgets);
     });
 
     testWidgets('shows second player name after advancing',
@@ -206,7 +206,7 @@ void main() {
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('Bob'), findsWidgets);
+      expect(find.textContaining('BOB'), findsWidgets);
     });
   });
 
@@ -566,7 +566,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Bob's card: hidden, no next action until Bob holds and releases.
-      expect(find.textContaining('Bob'), findsWidgets);
+      expect(find.textContaining('BOB'), findsWidgets);
       expect(find.byKey(const Key('reveal.imposterText')), findsNothing);
       expect(find.byKey(const Key('reveal.nextPlayer')), findsNothing);
     });

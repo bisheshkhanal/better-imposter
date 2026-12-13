@@ -60,8 +60,8 @@ Read the nearest child file when working in these areas:
 | `Player` | immutable class | `lib/features/game/models/player.dart` | Per-player state: id, name, imposter flag, assigned word |
 | `AppRoutes` | static constants | `lib/core/router/app_routes.dart` | Canonical route paths (`/`, `/reveal`, `/discussion`, `/voting`, `/round-end`, `/settings`, `/how-to-play`) |
 | `appRouter` | `GoRouter` singleton | `lib/core/router/app_router.dart` | Global router; initial location `/`; voting route has Riverpod redirect guard |
-| `buildAppRoutes(...)` | function | `lib/core/router/app_router.dart` | Route graph factory; `enableSetupPulseAnimation` flag for tests |
-| `AppTheme.dark` | `ThemeData` | `lib/core/theme/app_theme.dart` | Dark neon/cyberpunk theme (only theme) |
+| `buildAppRoutes(...)` | function | `lib/core/router/app_router.dart` | Route graph factory; `enableSetupPulseAnimation` flag is kept for compatibility and is a no-op |
+| `AppTheme.caseFile` | `ThemeData` | `lib/core/theme/app_theme.dart` | "Case File" theme: ink background, bone text, paper cards, one red (only theme) |
 | `ConfirmQuitScope` | widget | `lib/core/widgets/confirm_quit_scope.dart` | Centralized back-nav handler for all gameplay screens |
 | `kAllCategories` | `List<CategoryMeta>` | `lib/features/setup/providers/setup_provider.dart` | Synchronous display manifest for all 25 bundled categories |
 
@@ -81,10 +81,18 @@ Read the nearest child file when working in these areas:
 - Do not add child `AGENTS.md` files that merely repeat root content; child files should be delta-only.
 
 ## UNIQUE STYLES
-- Current UI implementation is dark neon/cyberpunk via `AppTheme.dark`; older PRD theme text still mentions a lighter aesthetic, so confirm intent before restyling.
-- `buildAppRoutes(enableSetupPulseAnimation: ...)` exists so tests can disable setup animation without forking the route tree.
+- Current UI is the dark "Case File" design (`AppTheme.caseFile`): ink scaffold, cream paper cards, redaction bars, red stamps. Older PRD theme text still mentions a lighter aesthetic, so confirm intent before restyling.
+- `buildAppRoutes(enableSetupPulseAnimation: ...)` and `SetupScreen(enablePulseAnimation: ...)` remain for call-site compatibility. The Case File design has no looping animation, so both flags do nothing.
 - Gameplay back navigation is centralized through `ConfirmQuitScope`, not screen-specific back handlers.
 - Integration tests keep `gameProvider` alive and reset the singleton router before each run.
+
+## DESIGN SYSTEM
+- Tokens live in `lib/core/theme/`: `AppColors` (ink, ink2, ink3, line, bone, fog, paper, paperLine, paperInk, signal, signalDim, amber, mint), `AppText` (display, title, body, button, mono label styles), `AppSpace`, `AppRadii`, `AppDurations`, `AppMotion`. `app_theme.dart` re-exports them and builds `AppTheme.caseFile`. Never hardcode hex colours or font names in features.
+- Fonts are bundled TTFs under `assets/fonts/<family>/` (BarlowCondensed for display, Barlow for body and buttons, IBMPlexMono for labels and digits), each with its OFL.txt. The app must work offline, so there is no runtime font fetching and no `google_fonts`.
+- Shared widgets in `lib/core/widgets/`, one per file: `SectionLabel`, `PaperCard`, `RedactionBar`, `Stamp`, `PrimaryButton`, `SecondaryButton`, `SuspectChip`, `MonoCounter`, `ResponsiveFrame` (max width 480). Reach for these before writing a new one-off widget.
+- Motion: page transitions are fade plus 16px slide, 220ms (`CaseFilePageTransitionsBuilder`). Redaction lift 160ms, stamp slam 200ms with `HapticFeedback.heavyImpact`. Selections use `HapticFeedback.selectionClick`, reveal press uses `mediumImpact`. No looping or decorative animation except the discussion timer. Check `AppMotion.reduced(context)` and jump to the end state when it is true.
+- Reveal is hold-to-read: the secret is built only while the card is held, so it never sits in the widget tree when hidden. Tests use `tester.startGesture` on `reveal.tapCard`.
+- Screenshot harness for design review: `flutter test tool/screenshots/screens_test.dart` writes PNGs to `build/screenshots/`. It lives outside `test/` so `flutter test` skips it, and it loads the bundled fonts for real.
 
 ## COMMANDS
 ```bash
@@ -93,6 +101,7 @@ flutter analyze
 flutter test
 flutter test test/widget/
 flutter test test/unit/
+flutter test tool/screenshots/screens_test.dart   # design review PNGs in build/screenshots/
 flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_flow_test.dart -d chrome
 flutter build web --release
 ```
