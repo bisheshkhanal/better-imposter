@@ -140,7 +140,8 @@ class AppTheme {
         style: IconButton.styleFrom(
           foregroundColor: AppColors.bone,
           disabledForegroundColor: AppColors.line,
-          shape: const RoundedRectangleBorder(borderRadius: AppRadii.cardBorder),
+          shape:
+              const RoundedRectangleBorder(borderRadius: AppRadii.cardBorder),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -182,8 +183,8 @@ class AppTheme {
           disabledForegroundColor: AppColors.fog,
           padding: buttonPadding,
           minimumSize: const Size(0, 52),
-          shape: const RoundedRectangleBorder(
-              borderRadius: AppRadii.cardBorder),
+          shape:
+              const RoundedRectangleBorder(borderRadius: AppRadii.cardBorder),
           textStyle: AppText.button,
         ),
       ),
@@ -196,8 +197,8 @@ class AppTheme {
           disabledForegroundColor: AppColors.fog,
           padding: buttonPadding,
           minimumSize: const Size(0, 52),
-          shape: const RoundedRectangleBorder(
-              borderRadius: AppRadii.cardBorder),
+          shape:
+              const RoundedRectangleBorder(borderRadius: AppRadii.cardBorder),
           textStyle: AppText.button,
         ),
       ),
@@ -208,8 +209,8 @@ class AppTheme {
           side: hairline,
           padding: buttonPadding,
           minimumSize: const Size(0, 52),
-          shape: const RoundedRectangleBorder(
-              borderRadius: AppRadii.cardBorder),
+          shape:
+              const RoundedRectangleBorder(borderRadius: AppRadii.cardBorder),
           textStyle: AppText.button,
         ),
       ),
@@ -219,8 +220,8 @@ class AppTheme {
           disabledForegroundColor: AppColors.line,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           minimumSize: const Size(0, 44),
-          shape: const RoundedRectangleBorder(
-              borderRadius: AppRadii.cardBorder),
+          shape:
+              const RoundedRectangleBorder(borderRadius: AppRadii.cardBorder),
           textStyle: AppText.button.copyWith(fontSize: 14),
         ),
       ),
@@ -284,7 +285,8 @@ class AppTheme {
         elevation: 0,
         showDragHandle: false,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.card)),
+          borderRadius:
+              BorderRadius.vertical(top: Radius.circular(AppRadii.card)),
           side: hairline,
         ),
       ),

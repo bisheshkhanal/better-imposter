@@ -31,8 +31,10 @@ class AppRadii {
   /// Chips.
   static const double chip = 2;
 
-  static const BorderRadius cardBorder = BorderRadius.all(Radius.circular(card));
-  static const BorderRadius chipBorder = BorderRadius.all(Radius.circular(chip));
+  static const BorderRadius cardBorder =
+      BorderRadius.all(Radius.circular(card));
+  static const BorderRadius chipBorder =
+      BorderRadius.all(Radius.circular(chip));
 }
 
 /// Motion durations and curves. Honour reduced motion via
