@@ -74,6 +74,10 @@ void main() {
           findsNothing,
         );
 
+        await tester.ensureVisible(find.byKey(const Key('setup.addPlayer')));
+
+        await tester.pump();
+
         await tester.tap(find.byKey(const Key('setup.addPlayer')));
         await tester.pumpAndSettle();
 
@@ -118,8 +122,14 @@ void main() {
         await tester.pumpWidget(_buildTestApp());
         await tester.pumpAndSettle();
 
+        await tester.ensureVisible(find.byKey(const Key('setup.addPlayer')));
+
+        await tester.pump();
+
         await tester.tap(find.byKey(const Key('setup.addPlayer')));
         await tester.pumpAndSettle();
+        await tester.ensureVisible(find.byKey(const Key('setup.addPlayer')));
+        await tester.pump();
         await tester.tap(find.byKey(const Key('setup.addPlayer')));
         await tester.pumpAndSettle();
 
@@ -169,6 +179,8 @@ void main() {
         await tester.pumpAndSettle();
 
         // Add a 4th player
+        await tester.ensureVisible(find.byKey(const Key('setup.addPlayer')));
+        await tester.pump();
         await tester.tap(find.byKey(const Key('setup.addPlayer')));
         await tester.pumpAndSettle();
 
@@ -185,6 +197,8 @@ void main() {
         await tester.pumpAndSettle();
 
         // Add a 4th player first
+        await tester.ensureVisible(find.byKey(const Key('setup.addPlayer')));
+        await tester.pump();
         await tester.tap(find.byKey(const Key('setup.addPlayer')));
         await tester.pumpAndSettle();
 
@@ -194,6 +208,9 @@ void main() {
         );
 
         // Remove the last player
+        await tester
+            .ensureVisible(find.byKey(const Key('setup.removePlayer.3')));
+        await tester.pump();
         await tester.tap(find.byKey(const Key('setup.removePlayer.3')));
         await tester.pumpAndSettle();
 
@@ -208,6 +225,9 @@ void main() {
         await tester.pumpAndSettle();
 
         // Try tapping remove on disabled button (3 players)
+        await tester
+            .ensureVisible(find.byKey(const Key('setup.removePlayer.0')));
+        await tester.pump();
         await tester.tap(find.byKey(const Key('setup.removePlayer.0')));
         await tester.pumpAndSettle();
 
@@ -235,6 +255,9 @@ void main() {
         await tester.pumpAndSettle();
 
         // Leave all fields empty and tap validate/start
+        await tester
+            .ensureVisible(find.byKey(const Key('setup.validatePlayers')));
+        await tester.pump();
         await tester.tap(find.byKey(const Key('setup.validatePlayers')));
         await tester.pumpAndSettle();
 
@@ -263,6 +286,11 @@ void main() {
           'Bob',
         );
         await tester.pumpAndSettle();
+
+        await tester
+            .ensureVisible(find.byKey(const Key('setup.validatePlayers')));
+
+        await tester.pump();
 
         await tester.tap(find.byKey(const Key('setup.validatePlayers')));
         await tester.pumpAndSettle();
@@ -295,6 +323,11 @@ void main() {
         );
         await tester.pumpAndSettle();
 
+        await tester
+            .ensureVisible(find.byKey(const Key('setup.validatePlayers')));
+
+        await tester.pump();
+
         await tester.tap(find.byKey(const Key('setup.validatePlayers')));
         await tester.pumpAndSettle();
 
@@ -322,6 +355,11 @@ void main() {
           'Bob',
         );
         await tester.pumpAndSettle();
+
+        await tester
+            .ensureVisible(find.byKey(const Key('setup.validatePlayers')));
+
+        await tester.pump();
 
         await tester.tap(find.byKey(const Key('setup.validatePlayers')));
         await tester.pumpAndSettle();
@@ -353,6 +391,11 @@ void main() {
         );
         await tester.pumpAndSettle();
 
+        await tester
+            .ensureVisible(find.byKey(const Key('setup.validatePlayers')));
+
+        await tester.pump();
+
         await tester.tap(find.byKey(const Key('setup.validatePlayers')));
         await tester.pumpAndSettle();
 
@@ -368,6 +411,9 @@ void main() {
         await tester.pumpAndSettle();
 
         // Trigger error
+        await tester
+            .ensureVisible(find.byKey(const Key('setup.validatePlayers')));
+        await tester.pump();
         await tester.tap(find.byKey(const Key('setup.validatePlayers')));
         await tester.pumpAndSettle();
         expect(
@@ -410,6 +456,9 @@ void main() {
         await tester.pumpAndSettle();
 
         // Validate and confirm no error = names stored correctly
+        await tester
+            .ensureVisible(find.byKey(const Key('setup.validatePlayers')));
+        await tester.pump();
         await tester.tap(find.byKey(const Key('setup.validatePlayers')));
         await tester.pumpAndSettle();
 
@@ -586,6 +635,11 @@ void main() {
         'C' * 50,
       );
       await tester.pumpAndSettle();
+
+      await tester
+          .ensureVisible(find.byKey(const Key('setup.validatePlayers')));
+
+      await tester.pump();
 
       await tester.tap(find.byKey(const Key('setup.validatePlayers')));
       await tester.pumpAndSettle();
@@ -1189,7 +1243,7 @@ void main() {
           final removeBtn = tester.widget<IconButton>(
             find.byKey(const Key('setup.removePlayer.0')),
           );
-          expect(removeBtn.tooltip, 'Remove player');
+          expect(removeBtn.tooltip, 'Remove suspect');
         });
       });
     });
@@ -1325,14 +1379,17 @@ void main() {
         );
         await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const Key('options.timerDuration')));
-        await tester.pumpAndSettle();
-
-        // Should show preset options: 1, 2, 3, 5 minutes
-        expect(find.textContaining('1'), findsWidgets);
-        expect(find.textContaining('2'), findsWidgets);
-        expect(find.textContaining('3'), findsWidgets);
-        expect(find.textContaining('5'), findsWidgets);
+        // One chip per preset (1, 2, 3, 5, 10 minutes) plus Custom.
+        for (final seconds in <int>[60, 120, 180, 300, 600]) {
+          expect(
+            find.byKey(Key('options.timerPreset.$seconds')),
+            findsOneWidget,
+          );
+        }
+        expect(
+          find.byKey(const Key('options.timerPreset.custom')),
+          findsOneWidget,
+        );
       });
     });
 
@@ -1744,27 +1801,26 @@ void main() {
 
   // ── Pass 3: custom timer ──────────────────────────────────────────
   group('Pass 3: custom timer', () {
-    /// Helper: scrolls to the timer dropdown, opens it, and taps
-    /// the item with [itemText] from the popup overlay.
+    /// Helper: scrolls to the timer chip group and taps the chip whose
+    /// label matches [itemText] ('1 min', '2 min', ..., 'Custom...').
     Future<void> selectDropdownItem(
       WidgetTester tester,
       String itemText,
     ) async {
-      final dropdown = find.byKey(const Key('options.timerDuration'));
-      // Scroll until visible, then drag more to bring it well into the viewport.
+      final group = find.byKey(const Key('options.timerDuration'));
       await tester.scrollUntilVisible(
-        dropdown,
+        group,
         500,
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
-      await tester.ensureVisible(dropdown);
+      final suffix = itemText == 'Custom...'
+          ? 'custom'
+          : '${int.parse(itemText.split(' ').first) * 60}';
+      final chip = find.byKey(Key('options.timerPreset.$suffix'));
+      await tester.ensureVisible(chip);
       await tester.pumpAndSettle();
-      // Open the dropdown popup.
-      await tester.tap(dropdown);
-      await tester.pumpAndSettle();
-      // Tap the desired item text in the popup overlay.
-      await tester.tap(find.text(itemText).last);
+      await tester.tap(chip);
       await tester.pumpAndSettle();
     }
 

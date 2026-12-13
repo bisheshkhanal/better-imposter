@@ -904,6 +904,8 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
+      await tester.ensureVisible(find.byKey(const Key('roundEnd.newGame')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('roundEnd.newGame')));
       await tester.pumpAndSettle();
 

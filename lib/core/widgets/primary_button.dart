@@ -13,6 +13,7 @@ class PrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.busy = false,
+    this.buttonKey,
   });
 
   final String label;
@@ -20,11 +21,16 @@ class PrimaryButton extends StatelessWidget {
   final IconData? icon;
   final bool busy;
 
+  /// Key applied to the inner [ElevatedButton], so tests can read its
+  /// `onPressed` state. [key] stays on the wrapper.
+  final Key? buttonKey;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
+        key: buttonKey,
         onPressed: busy ? null : onPressed,
         child: busy
             ? const SizedBox(
@@ -46,17 +52,22 @@ class SecondaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.buttonKey,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
 
+  /// Key applied to the inner [OutlinedButton].
+  final Key? buttonKey;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: OutlinedButton(
+        key: buttonKey,
         onPressed: onPressed,
         child: _ButtonLabel(label: label, icon: icon),
       ),
@@ -72,13 +83,11 @@ class _ButtonLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Flexible(
-      child: Text(
-        label.toUpperCase(),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textAlign: TextAlign.center,
-      ),
+    final text = Text(
+      label.toUpperCase(),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
     );
     if (icon == null) return text;
     return Row(
@@ -86,7 +95,7 @@ class _ButtonLabel extends StatelessWidget {
       children: <Widget>[
         Icon(icon, size: 20),
         const SizedBox(width: AppSpace.x2),
-        text,
+        Flexible(child: text),
       ],
     );
   }

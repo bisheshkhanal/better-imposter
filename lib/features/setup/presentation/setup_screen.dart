@@ -1,40 +1,45 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:better_imposter/core/router/app_routes.dart';
+import 'package:better_imposter/core/theme/app_theme.dart';
+import 'package:better_imposter/core/widgets/mono_counter.dart';
+import 'package:better_imposter/core/widgets/primary_button.dart';
+import 'package:better_imposter/core/widgets/responsive_frame.dart';
+import 'package:better_imposter/core/widgets/section_label.dart';
+import 'package:better_imposter/core/widgets/suspect_chip.dart';
 import 'package:better_imposter/features/game/providers/game_provider.dart';
 import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 
-/// Timer duration presets shown in the dropdown.
-const Set<int> _kTimerPresets = <int>{60, 120, 180, 300, 600};
+/// Timer duration presets shown as chips.
+const List<int> _kTimerPresets = <int>[60, 120, 180, 300, 600];
 
-/// Setup screen — the home screen of BetterImposter.
+/// Setup screen ("Briefing"), the home screen of Better Imposter.
 ///
-/// Players configure the game here: enter names, choose categories,
-/// set options, and start the game. TASK-4 implements the player entry
-/// section; TASK-5 and TASK-6 will add categories and options.
+/// Players configure the round here: suspects, files (categories), rules and
+/// custom words, then start from the sticky bottom bar.
 class SetupScreen extends ConsumerStatefulWidget {
   const SetupScreen({
     super.key,
     this.enablePulseAnimation = true,
   });
 
+  /// Kept for API compatibility with routes and tests. The Case File design
+  /// has no looping animation, so this flag is a no-op.
   final bool enablePulseAnimation;
 
   @override
   ConsumerState<SetupScreen> createState() => _SetupScreenState();
 }
 
-class _SetupScreenState extends ConsumerState<SetupScreen>
-    with SingleTickerProviderStateMixin {
+class _SetupScreenState extends ConsumerState<SetupScreen> {
   /// One [TextEditingController] per player field, kept in sync with
   /// provider state.
   final List<TextEditingController> _controllers = <TextEditingController>[];
   bool _isStarting = false;
   List<String>? _lastSyncedNames;
-  late final AnimationController _pulseController;
-  late final Animation<double> _scaleAnimation;
   bool _customTimerSelected = false;
   String? _customTimerError;
   late final TextEditingController _customTimerController;
@@ -43,22 +48,11 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
   void initState() {
     super.initState();
     _customTimerController = TextEditingController();
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    );
-    if (widget.enablePulseAnimation) {
-      _pulseController.repeat(reverse: true);
-    }
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 1.03).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
-    );
   }
 
   @override
   void dispose() {
     _customTimerController.dispose();
-    _pulseController.dispose();
     for (final c in _controllers) {
       c.dispose();
     }
@@ -67,19 +61,16 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
 
   /// Ensure we have one controller per player in state.
   void _syncControllers(List<String> playerNames) {
-    // Step 1: match controller count by adding/removing from the end.
     while (_controllers.length < playerNames.length) {
       final index = _controllers.length;
       _controllers.add(
         TextEditingController(text: playerNames[index]),
       );
     }
-    // Remove extras
     while (_controllers.length > playerNames.length) {
       _controllers.removeLast().dispose();
     }
 
-    // Step 2: only sync controller content when the incoming names changed.
     final last = _lastSyncedNames;
     final changed = last == null || !_listEquals(last, playerNames);
     if (changed) {
@@ -100,562 +91,600 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
     return true;
   }
 
+  Future<void> _startGame() async {
+    final notifier = ref.read(setupProvider.notifier);
+    notifier.validateAndSetOptionsError();
+    if (!notifier.canStartGame()) return;
+    final config = notifier.buildGameConfig();
+    setState(() => _isStarting = true);
+    try {
+      await ref.read(gameProvider.notifier).startGame(config);
+      if (mounted) {
+        context.go(AppRoutes.reveal);
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Could not start the game. Check your word sources and try again.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isStarting = false);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final state = ref.watch(setupProvider);
     final notifier = ref.read(setupProvider.notifier);
 
-    // Sync controller count with state
     _syncControllers(state.playerNames);
 
     final canRemove = state.playerNames.length > kMinPlayers;
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final namedCount =
+        state.playerNames.where((String n) => n.trim().isNotEmpty).length;
+    final fileCount = state.selectedCategoryIds.length;
+    final allSelected = fileCount == kAllCategories.length;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'BetterImposter',
-          key: const Key('setup.title'),
-          style: theme.textTheme.titleLarge,
-        ),
-        actions: <Widget>[
-          IconButton(
-            key: const Key('setup.howToPlayButton'),
-            icon: const Icon(Icons.help_outline),
-            tooltip: 'How to play',
-            onPressed: () => context.push(AppRoutes.howToPlay),
-          ),
-          IconButton(
-            key: const Key('setup.settingsButton'),
-            icon: const Icon(Icons.settings_outlined),
-            tooltip: 'Settings',
-            onPressed: () => context.push(AppRoutes.settings),
-          ),
-        ],
-      ),
-      body: GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        behavior: HitTestBehavior.translucent,
-        child: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+      body: SafeArea(
+        bottom: false,
+        child: Column(
           children: <Widget>[
-            // Section header
-            const _SectionLabel(title: 'Players'),
-            const SizedBox(height: 4),
-            Text(
-              'Add at least $kMinPlayers players to start',
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // Player name fields
-            ...List<Widget>.generate(state.playerNames.length, (int index) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: _PlayerTextField(
-                        key: ValueKey('player_field_$index'),
-                        controller: _controllers[index],
-                        index: index,
-                        onChanged: (String value) {
-                          notifier.updatePlayerName(index, value);
-                        },
-                      ),
+            Expanded(
+              child: GestureDetector(
+                onTap: () => FocusScope.of(context).unfocus(),
+                behavior: HitTestBehavior.translucent,
+                child: ResponsiveFrame(
+                  // A Column in a scroll view (not a lazy ListView) keeps every
+                  // control in the tree, which the 25 file chips and tests
+                  // rely on.
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpace.screen,
+                      AppSpace.x2,
+                      AppSpace.screen,
+                      AppSpace.x8,
                     ),
-                    const SizedBox(width: 8),
-                    IconButton(
-                      key: Key('setup.removePlayer.$index'),
-                      icon: Icon(
-                        Icons.close_sharp,
-                        color: canRemove
-                            ? theme.colorScheme.error
-                            : theme.colorScheme.onSurface
-                                .withValues(alpha: 0.25),
-                      ),
-                      onPressed:
-                          canRemove ? () => notifier.removePlayer(index) : null,
-                      tooltip: 'Remove player',
-                    ),
-                  ],
-                ),
-              );
-            }),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        const _Header(),
+                        const SizedBox(height: AppSpace.x8),
 
-            // Add player button
-            Row(
-              children: [
-                TextButton.icon(
-                  key: const Key('setup.addPlayer'),
-                  icon: const Icon(Icons.person_add_outlined),
-                  label: const Text('Add Player'),
-                  onPressed: state.playerNames.length < kMaxPlayers
-                      ? () => notifier.addPlayer()
-                      : null,
-                ),
-                const Spacer(),
-                TextButton(
-                  key: const Key('setup.clearPlayers'),
-                  onPressed: notifier.clearPlayers,
-                  child: const Text('Clear Players'),
-                ),
-              ],
-            ),
-
-            // Validation error
-            if (state.validationError != null) ...<Widget>[
-              const SizedBox(height: 8),
-              Text(
-                state.validationError!,
-                key: const Key('setup.players.error'),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.error,
-                ),
-              ),
-            ],
-
-            const SizedBox(height: 24),
-
-            // Validate button (used by tests; in production this
-            // will be part of "Start Game" flow in TASK-6)
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                key: const Key('setup.validatePlayers'),
-                onPressed: () {
-                  notifier.validatePlayers();
-                },
-                child: const Text('Validate Players'),
-              ),
-            ),
-
-            const SizedBox(height: 32),
-
-            // ── Category selection section ────────────────────
-            const _SectionLabel(title: 'Categories'),
-            const SizedBox(height: 4),
-            Text(
-              'Pick the word categories for this game',
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // "All Categories" toggle
-            _CategoryChip(
-              key: const Key('categories.all'),
-              label: 'All Categories',
-              emoji: '🌟',
-              selected:
-                  state.selectedCategoryIds.length == kAllCategories.length,
-              onTap: () => notifier.toggleAllCategories(),
-            ),
-            const SizedBox(height: 12),
-
-            // Category grid
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: <Widget>[
-                for (final cat in kAllCategories)
-                  _CategoryChip(
-                    key: Key('categories.card.${cat.id}'),
-                    label: cat.displayName,
-                    emoji: cat.emoji,
-                    selected: state.selectedCategoryIds.contains(cat.id),
-                    onTap: () => notifier.toggleCategory(cat.id),
-                  ),
-              ],
-            ),
-
-            // Category validation error
-            if (state.categoryError != null) ...<Widget>[
-              const SizedBox(height: 8),
-              Text(
-                state.categoryError!,
-                key: const Key('categories.error'),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.error,
-                ),
-              ),
-            ],
-
-            const SizedBox(height: 24),
-
-            // Validate categories button
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                key: const Key('setup.validateCategories'),
-                onPressed: () {
-                  notifier.validateCategories();
-                },
-                child: const Text('Validate Categories'),
-              ),
-            ),
-
-            const SizedBox(height: 32),
-
-            // ── Game options section ─────────────────────────────────
-            const _SectionLabel(title: 'Game Options'),
-            const SizedBox(height: 16),
-
-            // Imposter count
-            _OptionRow(
-              label: 'Number of Imposters',
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  IconButton(
-                    key: const Key('options.imposterCount.decrement'),
-                    icon: const Icon(Icons.remove_circle_outline),
-                    tooltip: 'Fewer imposters',
-                    onPressed: state.imposterCount > 1
-                        ? () =>
-                            notifier.setImposterCount(state.imposterCount - 1)
-                        : null,
-                  ),
-                  Container(
-                    key: const Key('options.imposterCount'),
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Text(
-                      '${state.imposterCount}',
-                      style: theme.textTheme.titleLarge,
-                    ),
-                  ),
-                  IconButton(
-                    key: const Key('options.imposterCount.increment'),
-                    icon: const Icon(Icons.add_circle_outline),
-                    tooltip: 'More imposters',
-                    onPressed: state.imposterCount < state.maxImposterCount
-                        ? () =>
-                            notifier.setImposterCount(state.imposterCount + 1)
-                        : null,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // Hints toggle
-            _OptionRow(
-              label: 'Show Hints to Imposter',
-              child: Switch(
-                key: const Key('options.hintsToggle'),
-                value: state.hintEnabled,
-                onChanged: (bool value) => notifier.setHintEnabled(value),
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // Timer toggle
-            _OptionRow(
-              label: 'Discussion Timer',
-              child: Switch(
-                key: const Key('options.timerToggle'),
-                value: state.timerEnabled,
-                onChanged: (bool value) => notifier.setTimerEnabled(value),
-              ),
-            ),
-
-            // Timer duration (only visible when timer enabled)
-            if (state.timerEnabled) ...<Widget>[
-              const SizedBox(height: 12),
-              _OptionRow(
-                label: 'Timer Duration',
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: theme.colorScheme.outline),
-                    borderRadius: BorderRadius.circular(8),
-                    color: theme.colorScheme.surface,
-                  ),
-                  child: DropdownButton<int>(
-                    key: const Key('options.timerDuration'),
-                    value: (_customTimerSelected ||
-                            !_kTimerPresets.contains(state.timerSeconds))
-                        ? -1
-                        : state.timerSeconds,
-                    items: const <DropdownMenuItem<int>>[
-                      DropdownMenuItem(value: 60, child: Text('1 min')),
-                      DropdownMenuItem(value: 120, child: Text('2 min')),
-                      DropdownMenuItem(value: 180, child: Text('3 min')),
-                      DropdownMenuItem(value: 300, child: Text('5 min')),
-                      DropdownMenuItem(value: 600, child: Text('10 min')),
-                      DropdownMenuItem(value: -1, child: Text('Custom...')),
-                    ],
-                    onChanged: (int? value) {
-                      if (value == null) return;
-                      if (value == -1) {
-                        setState(() {
-                          _customTimerSelected = true;
-                          _customTimerController.text =
-                              state.timerSeconds.toString();
-                        });
-                      } else {
-                        setState(() {
-                          _customTimerSelected = false;
-                          _customTimerError = null;
-                        });
-                        notifier.setTimerSeconds(value);
-                      }
-                    },
-                    dropdownColor: theme.colorScheme.surface,
-                    style: theme.textTheme.bodyLarge,
-                    underline: const SizedBox.shrink(),
-                  ),
-                ),
-              ),
-              if (_customTimerSelected)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      TextField(
-                        key: const Key('options.timerCustomInput'),
-                        controller: _customTimerController,
-                        keyboardType: TextInputType.number,
-                        decoration: InputDecoration(
-                          labelText: 'Custom timer (seconds)',
-                          border: const OutlineInputBorder(),
-                          helperText:
-                              'Between $kMinTimerSeconds and $kMaxTimerSeconds seconds',
+                        // 01 Suspects
+                        SectionLabel(
+                          'Suspects',
+                          index: '01',
+                          meta: '${state.playerNames.length}/$kMaxPlayers',
                         ),
-                        onChanged: (String value) {
-                          final parsed = int.tryParse(value);
-                          if (parsed == null ||
-                              parsed < kMinTimerSeconds ||
-                              parsed > kMaxTimerSeconds) {
-                            setState(() {
-                              _customTimerError =
-                                  'Enter a number between $kMinTimerSeconds and $kMaxTimerSeconds';
-                            });
-                          } else {
-                            setState(() {
-                              _customTimerError = null;
-                            });
-                            notifier.setTimerSeconds(parsed);
-                          }
-                        },
-                      ),
-                      if (_customTimerError != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text(
-                            _customTimerError!,
-                            key: const Key('options.timerCustomError'),
-                            style: TextStyle(
-                                color: Theme.of(context).colorScheme.error),
+                        const SizedBox(height: AppSpace.x3),
+                        ...List<Widget>.generate(state.playerNames.length,
+                            (int index) {
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: AppSpace.x2),
+                            child: _SuspectRow(
+                              key: ValueKey('player_field_$index'),
+                              controller: _controllers[index],
+                              index: index,
+                              canRemove: canRemove,
+                              onChanged: (String value) =>
+                                  notifier.updatePlayerName(index, value),
+                              onRemove: () => notifier.removePlayer(index),
+                            ),
+                          );
+                        }),
+                        Wrap(
+                          spacing: AppSpace.x1,
+                          runSpacing: 0,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: <Widget>[
+                            TextButton.icon(
+                              key: const Key('setup.addPlayer'),
+                              icon: const Icon(Icons.add, size: 18),
+                              label: const Text('ADD SUSPECT'),
+                              onPressed: state.playerNames.length < kMaxPlayers
+                                  ? () => notifier.addPlayer()
+                                  : null,
+                            ),
+                            TextButton(
+                              key: const Key('setup.validatePlayers'),
+                              style: _quietAction,
+                              onPressed: notifier.validatePlayers,
+                              child: const Text('CHECK NAMES'),
+                            ),
+                            TextButton(
+                              key: const Key('setup.clearPlayers'),
+                              style: _quietAction,
+                              onPressed: notifier.clearPlayers,
+                              child: const Text('CLEAR'),
+                            ),
+                          ],
+                        ),
+                        if (state.validationError != null)
+                          _ErrorText(
+                            state.validationError!,
+                            key: const Key('setup.players.error'),
+                          ),
+
+                        const SizedBox(height: AppSpace.x8),
+
+                        // 02 Files
+                        SectionLabel(
+                          'Files',
+                          index: '02',
+                          meta: '$fileCount selected',
+                        ),
+                        const SizedBox(height: AppSpace.x3),
+                        Wrap(
+                          spacing: AppSpace.x2,
+                          runSpacing: AppSpace.x2,
+                          children: <Widget>[
+                            SuspectChip(
+                              key: const Key('categories.all'),
+                              label: 'All files',
+                              selected: allSelected,
+                              onTap: () => notifier.toggleAllCategories(),
+                            ),
+                            for (final cat in kAllCategories)
+                              SuspectChip(
+                                key: Key('categories.card.${cat.id}'),
+                                label: cat.displayName,
+                                selected:
+                                    state.selectedCategoryIds.contains(cat.id),
+                                onTap: () => notifier.toggleCategory(cat.id),
+                              ),
+                          ],
+                        ),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton(
+                            key: const Key('setup.validateCategories'),
+                            style: _quietAction,
+                            onPressed: notifier.validateCategories,
+                            child: const Text('CHECK FILES'),
                           ),
                         ),
-                    ],
+                        if (state.categoryError != null)
+                          _ErrorText(
+                            state.categoryError!,
+                            key: const Key('categories.error'),
+                          ),
+
+                        const SizedBox(height: AppSpace.x8),
+
+                        // 03 Rules
+                        const SectionLabel('Rules', index: '03'),
+                        const SizedBox(height: AppSpace.x3),
+                        _buildRules(context, state, notifier),
+
+                        const SizedBox(height: AppSpace.x8),
+
+                        // 04 Your own words
+                        SectionLabel(
+                          'Your own words',
+                          index: '04',
+                          meta: 'Optional',
+                        ),
+                        const SizedBox(height: AppSpace.x3),
+                        Text(
+                          'Add words to the pool. Need at least $kMinCustomWords if no files are selected.',
+                          style: AppText.body14.copyWith(color: AppColors.fog),
+                        ),
+                        const SizedBox(height: AppSpace.x3),
+                        TextField(
+                          key: const Key('options.customWords.input'),
+                          minLines: 3,
+                          maxLines: 5,
+                          style: AppText.body16,
+                          textCapitalization: TextCapitalization.none,
+                          decoration: const InputDecoration(
+                            hintText: 'apple, banana, cherry\nor one per line',
+                          ),
+                          onChanged: (String value) =>
+                              notifier.setCustomWordsRaw(value),
+                        ),
+                        const SizedBox(height: AppSpace.x2),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: MonoCounter(
+                            '${state.customWords.length} words entered'
+                            '${state.customWords.length < kMinCustomWords && state.selectedCategoryIds.isEmpty ? ' (need $kMinCustomWords+)' : ''}',
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-            ],
-
-            const SizedBox(height: 24),
-
-            // ── Custom words section ────────────────────────────────
-            Text(
-              'Custom Words (Optional)',
-              style: theme.textTheme.titleMedium,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'Add your own words to the pool. Need at least 5 if not using categories.',
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
             ),
-            const SizedBox(height: 8),
-            TextField(
-              key: const Key('options.customWords.input'),
-              maxLines: 4,
-              decoration: InputDecoration(
-                hintText: 'apple, banana, cherry...\nor one per line',
-                border: const OutlineInputBorder(),
-                contentPadding: const EdgeInsets.all(12),
-                helperText:
-                    '${state.customWords.length} words entered${state.customWords.length < 5 && state.selectedCategoryIds.isEmpty ? ' (need 5+)' : ''}',
-              ),
-              onChanged: (String value) => notifier.setCustomWordsRaw(value),
-            ),
-
-            const SizedBox(height: 32),
-
-            // ── Start Game button ────────────────────────────────────────
-            SizedBox(
-              width: double.infinity,
-              child: ScaleTransition(
-                scale: _scaleAnimation,
-                child: ElevatedButton(
-                  key: const Key('setup.startGame'),
-                  onPressed: (_isStarting || !notifier.hasValidPlayers())
-                      ? null
-                      : () async {
-                          notifier.validateAndSetOptionsError();
-                          if (!notifier.canStartGame()) return;
-                          final config = notifier.buildGameConfig();
-                          setState(() => _isStarting = true);
-                          try {
-                            await ref
-                                .read(gameProvider.notifier)
-                                .startGame(config);
-                            if (context.mounted) {
-                              context.go(AppRoutes.reveal);
-                            }
-                          } catch (error) {
-                            if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Could not start the game. Check your word sources and try again.',
-                                  ),
-                                ),
-                              );
-                            }
-                          } finally {
-                            if (mounted) {
-                              setState(() => _isStarting = false);
-                            }
-                          }
-                        },
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 18),
-                  ),
-                  child: const Text('Start Game'),
-                ),
-              ),
-            ),
-
-            if (state.optionsError != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text(
-                  state.optionsError!,
-                  key: const Key('setup.optionsError'),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                  textAlign: TextAlign.center,
-                ),
+            if (!keyboardOpen)
+              _BottomBar(
+                summary:
+                    '$namedCount ${namedCount == 1 ? 'suspect' : 'suspects'}'
+                    ' \u00b7 $fileCount ${fileCount == 1 ? 'file' : 'files'}'
+                    ' \u00b7 ${state.imposterCount} '
+                    '${state.imposterCount == 1 ? 'imposter' : 'imposters'}',
+                optionsError: state.optionsError,
+                busy: _isStarting,
+                onStart: (_isStarting || !notifier.hasValidPlayers())
+                    ? null
+                    : _startGame,
               ),
           ],
         ),
       ),
     );
   }
+
+  static final ButtonStyle _quietAction = TextButton.styleFrom(
+    foregroundColor: AppColors.fog,
+    textStyle: AppText.label12.copyWith(fontWeight: FontWeight.w600),
+  );
+
+  Widget _buildRules(
+    BuildContext context,
+    SetupState state,
+    SetupNotifier notifier,
+  ) {
+    final rows = <Widget>[
+      // Imposter count
+      _RuleRow(
+        title: 'Imposters',
+        subtitle: 'Up to ${state.maxImposterCount} for this crew',
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            _StepButton(
+              buttonKey: const Key('options.imposterCount.decrement'),
+              icon: Icons.remove,
+              tooltip: 'Fewer imposters',
+              onPressed: state.imposterCount > 1
+                  ? () {
+                      HapticFeedback.selectionClick();
+                      notifier.setImposterCount(state.imposterCount - 1);
+                    }
+                  : null,
+            ),
+            SizedBox(
+              width: 48,
+              child: Text(
+                '${state.imposterCount}',
+                key: const Key('options.imposterCount'),
+                textAlign: TextAlign.center,
+                style: AppText.display40,
+              ),
+            ),
+            _StepButton(
+              buttonKey: const Key('options.imposterCount.increment'),
+              icon: Icons.add,
+              tooltip: 'More imposters',
+              onPressed: state.imposterCount < state.maxImposterCount
+                  ? () {
+                      HapticFeedback.selectionClick();
+                      notifier.setImposterCount(state.imposterCount + 1);
+                    }
+                  : null,
+            ),
+          ],
+        ),
+      ),
+      // Hints
+      _RuleRow(
+        title: 'Hint for the imposter',
+        subtitle: 'One clue word on their card',
+        trailing: Switch(
+          key: const Key('options.hintsToggle'),
+          value: state.hintEnabled,
+          onChanged: (bool value) {
+            HapticFeedback.selectionClick();
+            notifier.setHintEnabled(value);
+          },
+        ),
+      ),
+      // Timer
+      _RuleRow(
+        title: 'Discussion timer',
+        subtitle: state.timerEnabled
+            ? 'Discussion keeps going at zero'
+            : 'Off. Talk as long as you like',
+        trailing: Switch(
+          key: const Key('options.timerToggle'),
+          value: state.timerEnabled,
+          onChanged: (bool value) {
+            HapticFeedback.selectionClick();
+            notifier.setTimerEnabled(value);
+          },
+        ),
+      ),
+    ];
+
+    final customActive =
+        _customTimerSelected || !_kTimerPresets.contains(state.timerSeconds);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.ink2,
+        borderRadius: AppRadii.cardBorder,
+        border: Border.all(color: AppColors.line),
+      ),
+      child: Column(
+        children: <Widget>[
+          for (int i = 0; i < rows.length; i++) ...<Widget>[
+            if (i > 0) const Divider(height: 1),
+            rows[i],
+          ],
+          if (state.timerEnabled) ...<Widget>[
+            const Divider(height: 1),
+            Padding(
+              padding: const EdgeInsets.all(AppSpace.x4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  const MonoCounter('Duration'),
+                  const SizedBox(height: AppSpace.x3),
+                  Wrap(
+                    key: const Key('options.timerDuration'),
+                    spacing: AppSpace.x2,
+                    runSpacing: AppSpace.x2,
+                    children: <Widget>[
+                      for (final preset in _kTimerPresets)
+                        SuspectChip(
+                          key: Key('options.timerPreset.$preset'),
+                          label: '${preset ~/ 60} min',
+                          selected:
+                              !customActive && state.timerSeconds == preset,
+                          onTap: () {
+                            setState(() {
+                              _customTimerSelected = false;
+                              _customTimerError = null;
+                            });
+                            notifier.setTimerSeconds(preset);
+                          },
+                        ),
+                      SuspectChip(
+                        key: const Key('options.timerPreset.custom'),
+                        label: 'Custom',
+                        selected: customActive,
+                        onTap: () {
+                          setState(() {
+                            _customTimerSelected = true;
+                            _customTimerController.text =
+                                state.timerSeconds.toString();
+                          });
+                        },
+                      ),
+                    ],
+                  ),
+                  if (_customTimerSelected) ...<Widget>[
+                    const SizedBox(height: AppSpace.x3),
+                    TextField(
+                      key: const Key('options.timerCustomInput'),
+                      controller: _customTimerController,
+                      keyboardType: TextInputType.number,
+                      style: AppText.body16,
+                      decoration: InputDecoration(
+                        labelText: 'Custom timer (seconds)',
+                        helperText:
+                            'Between $kMinTimerSeconds and $kMaxTimerSeconds seconds',
+                      ),
+                      onChanged: (String value) {
+                        final parsed = int.tryParse(value);
+                        if (parsed == null ||
+                            parsed < kMinTimerSeconds ||
+                            parsed > kMaxTimerSeconds) {
+                          setState(() {
+                            _customTimerError =
+                                'Enter a number between $kMinTimerSeconds and $kMaxTimerSeconds';
+                          });
+                        } else {
+                          setState(() {
+                            _customTimerError = null;
+                          });
+                          notifier.setTimerSeconds(parsed);
+                        }
+                      },
+                    ),
+                    if (_customTimerError != null)
+                      _ErrorText(
+                        _customTimerError!,
+                        key: const Key('options.timerCustomError'),
+                      ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
-class _PlayerTextField extends StatefulWidget {
-  const _PlayerTextField({
+/// Wordmark header with the nav icons.
+class _Header extends StatelessWidget {
+  const _Header();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            const Expanded(
+                child: MonoCounter('Case file \u00b7 001 / Briefing')),
+            IconButton(
+              key: const Key('setup.howToPlayButton'),
+              icon: const Icon(Icons.help_outline),
+              tooltip: 'How to play',
+              onPressed: () => context.push(AppRoutes.howToPlay),
+            ),
+            IconButton(
+              key: const Key('setup.settingsButton'),
+              icon: const Icon(Icons.settings_outlined),
+              tooltip: 'Settings',
+              onPressed: () => context.push(AppRoutes.settings),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpace.x4),
+        Semantics(
+          header: true,
+          label: 'Better Imposter',
+          excludeSemantics: true,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'BETTER\nIMPOSTER',
+                  key: const Key('setup.title'),
+                  style: AppText.display72.copyWith(
+                    fontSize: 80,
+                    height: 0.92,
+                  ),
+                ),
+                const SizedBox(height: AppSpace.x3),
+                // Redaction bars standing in for the case's blacked-out text.
+                Container(width: 232, height: 10, color: AppColors.signal),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpace.x4),
+        Text(
+          'One of you does not know the word. Find them.',
+          style: AppText.body16.copyWith(color: AppColors.fog),
+        ),
+      ],
+    );
+  }
+}
+
+class _SuspectRow extends StatelessWidget {
+  const _SuspectRow({
     super.key,
     required this.controller,
     required this.index,
+    required this.canRemove,
     required this.onChanged,
+    required this.onRemove,
   });
 
   final TextEditingController controller;
   final int index;
+  final bool canRemove;
   final ValueChanged<String> onChanged;
-
-  @override
-  State<_PlayerTextField> createState() => _PlayerTextFieldState();
-}
-
-class _PlayerTextFieldState extends State<_PlayerTextField> {
-  final FocusNode _focusNode = FocusNode();
-
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    _focusNode.dispose();
-    super.dispose();
-  }
+  final VoidCallback onRemove;
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      key: Key('setup.playerNameField.${widget.index}'),
-      controller: widget.controller,
-      focusNode: _focusNode,
-      style: Theme.of(context).textTheme.bodyLarge,
-      decoration: InputDecoration(
-        labelText: 'Player ${widget.index + 1}',
-        border: const OutlineInputBorder(),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 14,
-        ),
+    final label = 'S-${(index + 1).toString().padLeft(2, '0')}';
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.ink2,
+        borderRadius: AppRadii.cardBorder,
+        border: Border.all(color: AppColors.line),
       ),
-      textInputAction: TextInputAction.next,
-      onChanged: widget.onChanged,
+      child: Row(
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(left: AppSpace.x4),
+            child: SizedBox(
+              width: 40,
+              child: MonoCounter(label, color: AppColors.signal),
+            ),
+          ),
+          Expanded(
+            child: Semantics(
+              label: 'Suspect ${index + 1} name',
+              child: TextField(
+                key: Key('setup.playerNameField.$index'),
+                controller: controller,
+                style: AppText.body16.copyWith(fontWeight: FontWeight.w500),
+                textInputAction: TextInputAction.next,
+                textCapitalization: TextCapitalization.words,
+                decoration: const InputDecoration(
+                  hintText: 'Name',
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: AppSpace.x2,
+                    vertical: AppSpace.x4,
+                  ),
+                ),
+                onChanged: onChanged,
+              ),
+            ),
+          ),
+          IconButton(
+            key: Key('setup.removePlayer.$index'),
+            icon: Icon(
+              Icons.close,
+              size: 20,
+              color: canRemove ? AppColors.fog : AppColors.line,
+            ),
+            onPressed: canRemove ? onRemove : null,
+            tooltip: 'Remove suspect',
+          ),
+        ],
+      ),
     );
   }
 }
 
-/// A tappable chip used for category selection.
-class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({
-    super.key,
-    required this.label,
-    required this.emoji,
-    required this.selected,
-    required this.onTap,
+class _RuleRow extends StatelessWidget {
+  const _RuleRow({
+    required this.title,
+    required this.subtitle,
+    required this.trailing,
   });
 
-  final String label;
-  final String emoji;
-  final bool selected;
-  final VoidCallback onTap;
+  final String title;
+  final String subtitle;
+  final Widget trailing;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: selected ? scheme.primary : scheme.surface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: selected ? scheme.primary : scheme.outline,
-            width: 1.5,
-          ),
-        ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpace.x4,
+        vertical: AppSpace.x3,
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
         child: Row(
-          mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Text(emoji, style: theme.textTheme.titleLarge),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                label,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-                  color: selected ? scheme.onPrimary : scheme.onSurface,
-                ),
-                overflow: TextOverflow.ellipsis,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    title,
+                    style: AppText.body16.copyWith(fontWeight: FontWeight.w500),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: AppText.body14.copyWith(color: AppColors.fog),
+                  ),
+                ],
               ),
             ),
-            if (selected) ...<Widget>[
-              const SizedBox(width: 4),
-              Icon(Icons.check, size: 16, color: scheme.onPrimary),
-            ],
+            const SizedBox(width: AppSpace.x3),
+            trailing,
           ],
         ),
       ),
@@ -663,60 +692,109 @@ class _CategoryChip extends StatelessWidget {
   }
 }
 
-/// A row with a label and a trailing widget for game options.
-class _OptionRow extends StatelessWidget {
-  const _OptionRow({
-    required this.label,
-    required this.child,
+class _StepButton extends StatelessWidget {
+  const _StepButton({
+    required this.buttonKey,
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
   });
 
-  final String label;
-  final Widget child;
+  final Key buttonKey;
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: <Widget>[
-        Expanded(
-          child: Text(
-            label,
-            style: theme.textTheme.bodyLarge,
-          ),
+    return IconButton(
+      key: buttonKey,
+      icon: Icon(icon, size: 20),
+      tooltip: tooltip,
+      onPressed: onPressed,
+      style: IconButton.styleFrom(
+        minimumSize: const Size(44, 44),
+        side: BorderSide(
+          color: onPressed == null ? AppColors.ink3 : AppColors.line,
         ),
-        child,
-      ],
+      ),
     );
   }
 }
 
-class _SectionLabel extends StatelessWidget {
-  const _SectionLabel({required this.title});
-  final String title;
+class _ErrorText extends StatelessWidget {
+  const _ErrorText(this.message, {super.key});
+
+  final String message;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title.toUpperCase(),
-          style: theme.textTheme.labelSmall?.copyWith(
-            color: theme.colorScheme.primary,
-            letterSpacing: 1.2,
-            fontWeight: FontWeight.w700,
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpace.x2),
+      child: Text(
+        message,
+        style: AppText.body14.copyWith(color: AppColors.signal),
+      ),
+    );
+  }
+}
+
+/// Sticky bottom bar: mono summary plus the Start button.
+class _BottomBar extends StatelessWidget {
+  const _BottomBar({
+    required this.summary,
+    required this.optionsError,
+    required this.busy,
+    required this.onStart,
+  });
+
+  final String summary;
+  final String? optionsError;
+  final bool busy;
+  final VoidCallback? onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: AppColors.ink,
+        border: Border(top: BorderSide(color: AppColors.line)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: ResponsiveFrame(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpace.screen,
+              AppSpace.x3,
+              AppSpace.screen,
+              AppSpace.x3,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                if (optionsError != null) ...<Widget>[
+                  Text(
+                    optionsError!,
+                    key: const Key('setup.optionsError'),
+                    style: AppText.body14.copyWith(color: AppColors.signal),
+                  ),
+                  const SizedBox(height: AppSpace.x2),
+                ],
+                Center(child: MonoCounter(summary, color: AppColors.fog)),
+                const SizedBox(height: AppSpace.x2),
+                PrimaryButton(
+                  buttonKey: const Key('setup.startGame'),
+                  label: 'Start round',
+                  busy: busy,
+                  onPressed: onStart,
+                ),
+              ],
+            ),
           ),
         ),
-        const SizedBox(height: 6),
-        Divider(
-          color: theme.colorScheme.outline,
-          thickness: 1,
-          height: 1,
-        ),
-      ],
+      ),
     );
   }
 }

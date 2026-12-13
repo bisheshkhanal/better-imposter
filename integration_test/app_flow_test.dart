@@ -307,13 +307,9 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      // 5. Set timer to 60 seconds (shortest available) via dropdown
-      final durationDropdown = find.byKey(const Key('options.timerDuration'));
-      await scrollToVisible(tester, durationDropdown);
-      await tester.tap(durationDropdown);
-      await tester.pumpAndSettle();
-      // Tap the "1 min" (60s) option in the dropdown
-      final oneMinOption = find.text('1 min').last;
+      // 5. Set timer to 60 seconds (shortest available) via preset chip
+      final oneMinOption = find.byKey(const Key('options.timerPreset.60'));
+      await scrollToVisible(tester, oneMinOption);
       await tester.tap(oneMinOption);
       await tester.pumpAndSettle();
 
