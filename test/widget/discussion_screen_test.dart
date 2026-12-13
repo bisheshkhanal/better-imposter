@@ -169,9 +169,9 @@ void main() {
 
       // Should show turn label with player name
       expect(find.byKey(const Key('discussion.turnLabel')), findsOneWidget);
-      expect(find.textContaining('Turn 1'), findsOneWidget);
-      expect(find.textContaining('Alex'), findsOneWidget);
-      expect(find.textContaining('goes first'), findsOneWidget);
+      expect(find.textContaining('TURN 1'), findsOneWidget);
+      expect(find.text('ALEX'), findsWidgets);
+      expect(find.text('FIRST UP'), findsOneWidget);
     });
 
     testWidgets('shows turn 3 with third player name',
@@ -204,8 +204,8 @@ void main() {
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('Turn 3'), findsOneWidget);
-      expect(find.textContaining('Carol'), findsOneWidget);
+      expect(find.textContaining('TURN 3'), findsOneWidget);
+      expect(find.text('CAROL'), findsWidgets);
     });
   });
 
@@ -394,7 +394,7 @@ void main() {
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining("Time's Up"), findsOneWidget);
+      expect(find.text("TIME'S UP"), findsOneWidget);
     });
 
     testWidgets('game does NOT end automatically when timer hits zero',
@@ -508,7 +508,7 @@ void main() {
       // Provider state should now show paused
       expect(container.read(gameProvider).isTimerPaused, isTrue);
       // UI should show pause icon
-      expect(find.byIcon(Icons.pause), findsOneWidget);
+      expect(find.byTooltip('Resume timer'), findsOneWidget);
     });
 
     testWidgets('tapping paused timer resumes it in provider',
@@ -568,7 +568,7 @@ void main() {
       // Provider state should show resumed
       expect(container.read(gameProvider).isTimerPaused, isFalse);
       // UI should show play icon (resumed)
-      expect(find.byIcon(Icons.play_arrow), findsOneWidget);
+      expect(find.byTooltip('Pause timer'), findsOneWidget);
     });
   });
 
@@ -619,7 +619,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Confirmation dialog should appear
-      expect(find.text('Reveal Secret Word?'), findsOneWidget);
+      expect(find.text('REVEAL THE WORD?'), findsOneWidget);
     });
 
     testWidgets('canceling reveal dialog does not show word',
@@ -677,7 +677,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Secret word should now be visible
-      expect(find.text('Apple'), findsOneWidget);
+      expect(find.text('APPLE'), findsOneWidget);
     });
   });
 
@@ -753,7 +753,7 @@ void main() {
 
       // Start voting button should exist
       expect(find.byKey(const Key('discussion.startVoting')), findsOneWidget);
-      expect(find.text('Start Voting'), findsOneWidget);
+      expect(find.text('START THE VOTE'), findsOneWidget);
 
       // Tap start voting button
       await tester.tap(find.byKey(const Key('discussion.startVoting')));
