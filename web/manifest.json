@@ -1,12 +1,12 @@
 {
-    "name": "BetterImposter",
+    "name": "Better Imposter",
     "short_name": "Imposter",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#F8FAFC",
-    "theme_color": "#6366F1",
-    "description": "A free, offline word deduction party game. Find the imposter before they discover the secret word!",
-    "orientation": "portrait-primary",
+    "background_color": "#0E0D0B",
+    "theme_color": "#0E0D0B",
+    "description": "An offline, pass-and-play imposter word game. No ads, no accounts.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

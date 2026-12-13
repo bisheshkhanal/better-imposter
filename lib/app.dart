@@ -9,7 +9,7 @@ class BetterImposterApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'BetterImposter',
+      title: 'Better Imposter',
       routerConfig: appRouter,
       theme: AppTheme.caseFile,
       debugShowCheckedModeBanner: false,

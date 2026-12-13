@@ -1,4 +1,4 @@
-package com.example.better_imposter
+package app.betterimposter
 
 import io.flutter.embedding.android.FlutterActivity
 
