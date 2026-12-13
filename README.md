@@ -2,7 +2,7 @@
 
 A pass-and-play word game for 3 to 10 people sharing one phone. Everyone reads the secret word in private, except the imposter, who gets a red stamp and (optionally) one hint word. Talk it through, vote, and see whether the crew caught them.
 
-Play it at https://betterimposter.vercel.app. It works offline once loaded, with no accounts, ads or tracking.
+Play it at https://betterimposter.vercel.app. The phone apps run fully offline. The web version needs a connection to load. Neither has accounts, ads or tracking.
 
 ## How a round goes
 
