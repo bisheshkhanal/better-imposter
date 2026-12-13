@@ -791,7 +791,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should show quit dialog
-      expect(find.text('Quit Game?'), findsOneWidget);
+      expect(find.text('QUIT THE CASE?'), findsOneWidget);
     });
 
     testWidgets('cancel stays on discussion screen',

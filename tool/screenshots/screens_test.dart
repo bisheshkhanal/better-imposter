@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:better_imposter/core/theme/app_theme.dart';
+import 'package:better_imposter/core/widgets/confirm_quit_scope.dart';
 import 'package:better_imposter/features/categories/data/categories_repository.dart';
 import 'package:better_imposter/features/categories/models/word_entry.dart';
 import 'package:better_imposter/features/game/models/game_state.dart';
@@ -111,7 +112,10 @@ GameState _state({
   required GamePhase phase,
   int currentPlayerIndex = 0,
   int currentTurnIndex = 0,
+  int firstTurnIndex = 0,
   int remainingSeconds = 94,
+  bool isTimerPaused = false,
+  int voteRound = 1,
   Map<String, String> votes = const <String, String>{},
   int currentVoterIndex = 0,
   Winner? winner,
@@ -127,8 +131,11 @@ GameState _state({
     currentPlayerIndex: currentPlayerIndex,
     phase: phase,
     currentTurnIndex: currentTurnIndex,
+    firstTurnIndex: firstTurnIndex,
     remainingSeconds: remainingSeconds,
+    isTimerPaused: isTimerPaused,
     votes: votes,
+    voteRound: voteRound,
     currentVoterIndex: currentVoterIndex,
     winner: winner,
     winReason: winReason,
@@ -285,14 +292,69 @@ void main() {
       await g.up();
     }),
     _Shot('discussion', const DiscussionScreen(),
-        game: _state(phase: GamePhase.discussion, currentTurnIndex: 2)),
+        game: _state(
+            phase: GamePhase.discussion,
+            currentTurnIndex: 2,
+            firstTurnIndex: 2)),
+    _Shot('discussion_under_30', const DiscussionScreen(),
+        game: _state(
+            phase: GamePhase.discussion,
+            currentTurnIndex: 2,
+            firstTurnIndex: 2,
+            remainingSeconds: 19)),
+    _Shot('discussion_at_0', const DiscussionScreen(),
+        game: _state(
+            phase: GamePhase.discussion,
+            currentTurnIndex: 2,
+            firstTurnIndex: 2,
+            remainingSeconds: 0)),
+    _Shot('discussion_320', const DiscussionScreen(),
+        size: _smallPhone,
+        game: _state(
+            phase: GamePhase.discussion,
+            currentTurnIndex: 2,
+            firstTurnIndex: 2,
+            remainingSeconds: 19)),
     _Shot('voting', const VotingScreen(),
+        game: _state(phase: GamePhase.voting, currentVoterIndex: 1)),
+    _Shot('voting_selection', const VotingScreen(),
+        game: _state(phase: GamePhase.voting, currentVoterIndex: 1),
+        act: (t) async {
+      await t.tap(find.byKey(const Key('voting.playerCard.p2')));
+    }),
+    _Shot('voting_tie', const VotingScreen(),
+        game: _state(
+            phase: GamePhase.voting, currentVoterIndex: 0, voteRound: 2)),
+    _Shot('voting_320', const VotingScreen(),
+        size: _smallPhone,
         game: _state(phase: GamePhase.voting, currentVoterIndex: 1)),
     _Shot('round_end', const RoundEndScreen(),
         game: _state(
           phase: GamePhase.ended,
+          winner: Winner.imposter,
+          winReason: 'Imposter escaped detection',
+          votes: const <String, String>{
+            'p0': 'p3',
+            'p1': 'p0',
+            'p2': 'p3',
+            'p3': 'p0',
+            'p4': 'p3',
+          },
+          scores: const <String, int>{
+            'Maya': 3,
+            'Priya': 2,
+            'Tomas': 3,
+            'Lena': 3,
+            'Jonas': 6,
+          },
+          roundsPlayed: 3,
+        )),
+    _Shot('round_end_crew', const RoundEndScreen(),
+        game: _state(
+          phase: GamePhase.ended,
           winner: Winner.crew,
-          winReason: 'Imposter caught',
+          winReason: 'Crew identified the imposter',
+          imposterGuess: 'banana',
           votes: const <String, String>{
             'p0': 'p1',
             'p1': 'p2',
@@ -305,10 +367,32 @@ void main() {
             'Priya': 2,
             'Tomas': 3,
             'Lena': 3,
-            'Jonas': 0,
+            'Jonas': 1,
           },
           roundsPlayed: 3,
         )),
+    _Shot('last_chance', const RoundEndScreen(),
+        game: _state(
+          phase: GamePhase.ended,
+          winner: Winner.crew,
+          winReason: 'Crew identified the imposter',
+          roundsPlayed: 3,
+        )),
+    _Shot('round_end_320', const RoundEndScreen(),
+        size: _smallPhone,
+        game: _state(
+          phase: GamePhase.ended,
+          winner: Winner.imposter,
+          winReason: 'Imposter escaped detection',
+          roundsPlayed: 3,
+          scores: const <String, int>{'Maya': 3, 'Jonas': 2},
+        )),
+    _Shot('quit_dialog', const DiscussionScreen(),
+        game: _state(phase: GamePhase.discussion, currentTurnIndex: 2),
+        act: (t) async {
+      showConfirmQuitDialog(t.element(find.byType(Scaffold)));
+      await t.pump();
+    }),
     _Shot('how_to_play', const HowToPlayScreen()),
     _Shot('settings', const SettingsScreen()),
   ];

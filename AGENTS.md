@@ -30,7 +30,7 @@ BetterImposter is a single-package Flutter app for iOS, Android, and web. Riverp
 | Game flow | `lib/features/game/` | reveal/discussion state machine, timer, seen-word tracking |
 | Category/data layer | `lib/features/categories/` | JSON parsing, schema enforcement, random word selection |
 | How to Play | `lib/features/how_to_play/presentation/` | static rules screen, no network deps |
-| Settings | `lib/features/settings/presentation/` | legal links, support, donation; uses `url_launcher` |
+| Settings | `lib/features/settings/presentation/` | rules, legal, feedback and source links; uses `lib/core/config/app_links.dart` and `url_launcher` |
 | Dataset edits | `assets/words/` | filename/id contract, hint quality, global uniqueness |
 | Widget + unit tests | `test/` | heavy `Key(...)` usage; some files mix widget and plain tests |
 | Integration flow | `integration_test/` | router reset + Riverpod keep-alive pattern |

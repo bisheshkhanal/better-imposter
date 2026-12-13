@@ -21,10 +21,13 @@ Future<bool?> showConfirmQuitDialog(BuildContext context) {
         style: AppText.body16.copyWith(color: AppColors.fog),
       ),
       actions: <Widget>[
-        TextButton(
-          key: const Key('confirmQuit.cancel'),
-          onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: const Text('KEEP PLAYING'),
+        SizedBox(
+          width: double.infinity,
+          child: TextButton(
+            key: const Key('confirmQuit.cancel'),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('KEEP PLAYING'),
+          ),
         ),
         PrimaryButton(
           buttonKey: const Key('confirmQuit.quit'),

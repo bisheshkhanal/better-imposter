@@ -142,7 +142,19 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
                             'Turn ${gameState.currentTurnIndex + 1} / ${gameState.players.length}',
                             color: AppColors.fog,
                           ),
-                          const SizedBox(height: AppSpace.x6),
+                          const SizedBox(height: AppSpace.x5),
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton.icon(
+                              key: const Key('discussion.revealWord'),
+                              onPressed: () =>
+                                  _showRevealConfirmation(context, gameState),
+                              icon: const Icon(Icons.visibility_outlined,
+                                  size: 18),
+                              label: const Text('REVEAL WORD'),
+                            ),
+                          ),
+                          const SizedBox(height: AppSpace.x5),
                           const SectionLabel('Turn order'),
                           const SizedBox(height: AppSpace.x3),
                           _TurnOrder(gameState: gameState),
@@ -174,17 +186,6 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen> {
                             ),
                             const SizedBox(height: AppSpace.x4),
                           ],
-                          Align(
-                            alignment: Alignment.center,
-                            child: TextButton.icon(
-                              key: const Key('discussion.revealWord'),
-                              onPressed: () =>
-                                  _showRevealConfirmation(context, gameState),
-                              icon: const Icon(Icons.visibility_outlined,
-                                  size: 18),
-                              label: const Text('REVEAL WORD'),
-                            ),
-                          ),
                         ],
                       ),
                     ),

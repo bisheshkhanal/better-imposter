@@ -388,7 +388,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should show quit dialog
-      expect(find.text('Quit Game?'), findsOneWidget);
+      expect(find.text('QUIT THE CASE?'), findsOneWidget);
     });
 
     testWidgets('confirm quit navigates to setup', (WidgetTester tester) async {

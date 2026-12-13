@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:better_imposter/core/theme/app_theme.dart';
-import 'package:better_imposter/core/widgets/mono_counter.dart';
 import 'package:better_imposter/core/widgets/paper_card.dart';
 import 'package:better_imposter/core/widgets/redaction_bar.dart';
 import 'package:better_imposter/core/widgets/responsive_frame.dart';
