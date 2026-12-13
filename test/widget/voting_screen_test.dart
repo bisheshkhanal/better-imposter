@@ -229,7 +229,10 @@ void main() {
       // Options should be Alex and Carol
       expect(find.byKey(const Key('voting.playerCard.p0')), findsOneWidget);
       expect(find.byKey(const Key('voting.playerCard.p2')), findsOneWidget);
-      expect(find.byKey(const Key('voting.playerCard.p1')), findsNothing);
+      expect(find.byKey(const Key('voting.playerCard.p1')), findsOneWidget);
+      final ownCard =
+          tester.widget<InkWell>(find.byKey(const Key('voting.playerCard.p1')));
+      expect(ownCard.onTap, isNull);
     });
 
     testWidgets('submitting last vote navigates to round end if majority',
@@ -353,7 +356,7 @@ void main() {
       // Should be back to first voter without explicit re-vote UI
       expect(find.byKey(const Key('voting.revoteLabel')), findsOneWidget);
       expect(find.text('TIE. RE-VOTE 2 OF 3'), findsOneWidget);
-      expect(find.text('Alex'), findsOneWidget); // Back to first voter
+      expect(find.text('ALEX'), findsWidgets); // Back to first voter
     });
   });
 
