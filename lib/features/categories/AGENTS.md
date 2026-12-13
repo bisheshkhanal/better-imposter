@@ -6,10 +6,10 @@ Scope: local delta from the repo root `AGENTS.md`.
 `lib/features/categories/` owns dataset loading, schema validation, and random word selection from the bundled JSON assets.
 
 ## WHERE TO LOOK
-- `data/categories_repository.dart` — asset path contract, parsing, global uniqueness validation, and random selection.
-- `models/category.dart` — category JSON contract.
-- `models/word_entry.dart` — word + single-hint contract.
-- `test/unit/features/categories/` — the authoritative checks for schema quality and dataset constraints.
+- `data/categories_repository.dart`: asset path contract, parsing, global uniqueness validation, and random selection.
+- `models/category.dart`: category JSON contract.
+- `models/word_entry.dart`: word + single-hint contract.
+- `test/unit/features/categories/`: the authoritative checks for schema quality and dataset constraints.
 
 ## CONVENTIONS
 - Asset filenames map directly to ids: `assets/words/<id>.json`.

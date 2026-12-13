@@ -1,0 +1,6 @@
+# Deploys upload the prebuilt web app only. Build first: tool/deploy_web.sh
+/*
+!/build
+/build/*
+!/build/web
+!/vercel.json

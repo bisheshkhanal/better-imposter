@@ -1,11 +1,10 @@
 # PROJECT KNOWLEDGE BASE
 
-**Generated:** 2026-04-11
-**Commit:** 1965b09
-**Branch:** main
+**Updated:** 2026-12-12
+**Live:** https://betterimposter.vercel.app
 
 ## OVERVIEW
-BetterImposter is a single-package Flutter app for iOS, Android, and web. Riverpod owns setup/game state, GoRouter owns navigation, and the shipped word corpus lives in `assets/words/*.json`.
+Better Imposter (code name BetterImposter, app id `app.betterimposter`) is a single-package Flutter app for iOS, Android, and web. Riverpod owns setup/game state, GoRouter owns navigation, and the shipped word corpus lives in `assets/words/*.json`.
 
 ## STRUCTURE
 ```text
@@ -18,7 +17,8 @@ BetterImposter is a single-package Flutter app for iOS, Android, and web. Riverp
 ├── android/ ios/ web/   # platform shells and web host assets
 ├── PRD.md               # strongest product + constraint source
 ├── SETUP.md             # local run/build/deploy guide
-└── vercel.json          # web deploy + SPA rewrite config
+├── tool/                # deploy_web.sh, screenshot harness, brand SVG masters
+└── vercel.json          # static deploy config for prebuilt build/web
 ```
 
 ## WHERE TO LOOK
@@ -104,10 +104,15 @@ flutter test test/unit/
 flutter test tool/screenshots/screens_test.dart   # design review PNGs in build/screenshots/
 flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_flow_test.dart -d chrome
 flutter build web --release
+tool/deploy_web.sh --prod   # clean build, analyze, test, deploy to Vercel
 ```
 
 ## NOTES
 - No CI workflow files are committed; `SETUP.md` only contains an example GitHub Actions workflow.
-- `vercel.json` is the real deploy config: web build output is `build/web` and all routes rewrite to `index.html`.
-- `analysis_options.yaml` only includes `flutter_lints`; local suppressions currently exist in `lib/core/theme/app_theme.dart` and `test/widget/navigation_smoke_test.dart`.
+- Web deploys are prebuilt: Vercel's image has no Flutter SDK, so `tool/deploy_web.sh` builds locally and `.vercelignore` uploads only `build/web`. The Vercel project is `betterimposter` (not git-connected). Unset any stale `VERCEL_TOKEN` env var before using the CLI.
+- Always `flutter clean` before a release web build. A cached `web_plugin_registrant.dart` once shipped without `shared_preferences` and the app hung on the splash screen in release only.
+- `vercel.json` rewrites unknown paths to the app; real files win, so `web/privacy/index.html` and `web/terms/index.html` serve the legal pages at `/privacy` and `/terms`.
+- Categories load per file (one fetch each on web). `CategoriesRepository` caches them and `preload()` runs when setup first builds.
+- Android release signing reads `android/key.properties` (gitignored) and falls back to debug keys when it is missing.
+- `analysis_options.yaml` only includes `flutter_lints`; the only local suppressions are in `test/widget/navigation_smoke_test.dart`.
 - `SETUP.md` documents the current Chrome-based `flutter drive` flow and requires ChromeDriver on port 4444; `PRD.md` is stale on this point when it says web integration_test is unsupported.

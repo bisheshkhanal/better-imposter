@@ -6,11 +6,11 @@ Scope: local delta from the repo root `AGENTS.md`.
 `test/` holds widget tests plus unit tests that mostly mirror feature boundaries under `lib/`.
 
 ## WHERE TO LOOK
-- `test/widget/` — screen-level widget tests and route smoke coverage.
-- `test/unit/features/categories/` — asset/schema/repository tests.
-- `test/unit/features/game/providers/` — timer, phase, and fairness logic.
-- `test/unit/features/setup/` — option and validation rules.
-- `test/widget_test.dart` — minimal app-pumps smoke test.
+- `test/widget/`: screen-level widget tests and route smoke coverage.
+- `test/unit/features/categories/`: asset/schema/repository tests.
+- `test/unit/features/game/providers/`: timer, phase, and fairness logic.
+- `test/unit/features/setup/`: option and validation rules.
+- `test/widget_test.dart`: minimal app-pumps smoke test.
 
 ## CONVENTIONS
 - File names end in `_test.dart`.

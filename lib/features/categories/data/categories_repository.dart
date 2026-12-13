@@ -48,12 +48,35 @@ class CategoriesRepository {
   final CategoryAssetLoader _assetLoader;
   final Random _random;
 
-  Future<Category> loadCategory(String id) async {
+  /// Parsed categories by id. Failed loads are evicted so they can retry.
+  final Map<String, Future<Category>> _cache = <String, Future<Category>>{};
+
+  /// Loads and caches every bundled category in parallel, ignoring failures.
+  ///
+  /// Called once at app start so the first Start round is instant on web,
+  /// where each category file is a separate network request.
+  Future<void> preload() async {
+    await Future.wait(
+      _categoryIds.map(
+        (String id) => loadCategory(id).then<void>((_) {}, onError: (_) {}),
+      ),
+    );
+  }
+
+  Future<Category> loadCategory(String id) {
     if (id.trim().isEmpty) {
       throw ArgumentError.value(id, 'id', 'Category id cannot be empty.');
     }
-
     final String normalizedId = id.trim();
+    final Future<Category> pending =
+        _cache.putIfAbsent(normalizedId, () => _parseCategory(normalizedId));
+    pending.then<void>((_) {}, onError: (Object _) {
+      _cache.remove(normalizedId);
+    });
+    return pending;
+  }
+
+  Future<Category> _parseCategory(String normalizedId) async {
     final String assetPath = _assetPathForId(normalizedId);
 
     try {

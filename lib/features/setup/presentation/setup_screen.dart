@@ -48,6 +48,9 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
   void initState() {
     super.initState();
     _customTimerController = TextEditingController();
+    // Create the game provider now so its repository starts preloading the
+    // word files while players type names.
+    ref.read(gameProvider);
   }
 
   @override

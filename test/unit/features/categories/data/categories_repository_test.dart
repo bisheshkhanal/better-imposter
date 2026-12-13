@@ -57,6 +57,38 @@ void main() {
       expect(category.words.single.word, 'Espresso');
     });
 
+    test('loadCategory caches results and retries after a failure', () async {
+      int calls = 0;
+      bool fail = true;
+      final CategoriesRepository repository = CategoriesRepository(
+        categoryIds: const <String>['foods_drinks'],
+        assetLoader: (_) async {
+          calls++;
+          if (fail) throw Exception('offline');
+          return jsonEncode(<String, dynamic>{
+            'id': 'foods_drinks',
+            'displayName': 'Foods & Drinks',
+            'words': <Map<String, dynamic>>[
+              <String, dynamic>{'word': 'Espresso', 'hint': 'crema'},
+            ],
+          });
+        },
+      );
+
+      await repository.preload();
+      expect(calls, 1);
+      await expectLater(
+        repository.loadCategory('foods_drinks'),
+        throwsA(isA<FormatException>()),
+      );
+      expect(calls, 2, reason: 'failed loads are evicted and retried');
+
+      fail = false;
+      await repository.loadCategory('foods_drinks');
+      await repository.loadCategory('foods_drinks');
+      expect(calls, 3, reason: 'successful loads are cached');
+    });
+
     test('loadCategory throws descriptive error for malformed JSON', () async {
       final CategoriesRepository repository = CategoriesRepository(
         categoryIds: const <String>['foods_drinks'],

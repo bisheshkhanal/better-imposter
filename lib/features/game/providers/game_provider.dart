@@ -17,9 +17,10 @@ final gameProvider = StateNotifierProvider<GameProvider, GameState>(
   (ref) {
     // Default repository for production use.
     // Tests should override this provider with a test repository.
-    return GameProvider(
-      categoriesRepository: CategoriesRepository(),
-    );
+    final CategoriesRepository repository = CategoriesRepository();
+    // Warm the category cache in the background so Start round is instant.
+    unawaited(repository.preload());
+    return GameProvider(categoriesRepository: repository);
   },
 );
 
@@ -374,14 +375,13 @@ class GameProvider extends StateNotifier<GameState> {
         .map((String id) => id.trim())
         .where((String id) => id.isNotEmpty)
         .toSet();
-    final List<WordEntry> pool = <WordEntry>[];
-
-    for (final String categoryId in uniqueCategoryIds) {
-      final Category category = await _categoriesRepository.loadCategory(
-        categoryId,
-      );
-      pool.addAll(category.words);
-    }
+    // Load selected categories in parallel; on web each one is a network fetch.
+    final List<Category> categories = await Future.wait(
+      uniqueCategoryIds.map(_categoriesRepository.loadCategory),
+    );
+    final List<WordEntry> pool = <WordEntry>[
+      for (final Category category in categories) ...category.words,
+    ];
 
     final Set<String> categoryWordKeys = pool.map(_normalizeWord).toSet();
     final Set<String> seenCustomKeys = <String>{};

@@ -6,9 +6,9 @@ Scope: local delta from the repo root `AGENTS.md`.
 `lib/features/setup/` owns pre-game input: players, categories, options, and `GameConfig` creation.
 
 ## WHERE TO LOOK
-- `providers/setup_provider.dart` — source of truth for limits, category metadata, validation, and `buildGameConfig()`.
-- `presentation/setup_screen.dart` — UI wiring, stable widget keys, and the handoff into `gameProvider.startGame(...)`.
-- `models/game_config.dart` — setup output contract consumed by the game layer.
+- `providers/setup_provider.dart`: source of truth for limits, category metadata, validation, and `buildGameConfig()`.
+- `presentation/setup_screen.dart`: UI wiring, stable widget keys, and the handoff into `gameProvider.startGame(...)`.
+- `models/game_config.dart`: setup output contract consumed by the game layer.
 
 ## CONVENTIONS
 - Keep validation rules in `SetupNotifier`; widgets should render errors, not invent new validation logic.
