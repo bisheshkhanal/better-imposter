@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:better_imposter/core/router/app_routes.dart';
+import 'package:better_imposter/core/theme/app_theme.dart';
+import 'package:better_imposter/core/widgets/primary_button.dart';
 import 'package:better_imposter/features/game/providers/game_provider.dart';
 import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 
@@ -13,31 +15,21 @@ Future<bool?> showConfirmQuitDialog(BuildContext context) {
   return showDialog<bool>(
     context: context,
     builder: (BuildContext dialogContext) => AlertDialog(
-      backgroundColor: Theme.of(dialogContext).colorScheme.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
-      title: Text(
-        'Quit Game?',
-        style: Theme.of(dialogContext).textTheme.headlineSmall,
-      ),
+      title: Text('QUIT THE CASE?', style: AppText.display32),
       content: Text(
-        'Your current game progress will be lost.',
-        style: Theme.of(dialogContext).textTheme.bodyMedium,
+        'Round progress and the current verdict will be lost.',
+        style: AppText.body16.copyWith(color: AppColors.fog),
       ),
       actions: <Widget>[
         TextButton(
           key: const Key('confirmQuit.cancel'),
           onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: const Text('Cancel'),
+          child: const Text('KEEP PLAYING'),
         ),
-        TextButton(
-          key: const Key('confirmQuit.quit'),
-          style: TextButton.styleFrom(
-            foregroundColor: Theme.of(dialogContext).colorScheme.error,
-          ),
+        PrimaryButton(
+          buttonKey: const Key('confirmQuit.quit'),
+          label: 'Quit',
           onPressed: () => Navigator.of(dialogContext).pop(true),
-          child: const Text('Quit'),
         ),
       ],
     ),
