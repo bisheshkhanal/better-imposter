@@ -17,7 +17,7 @@ void main() {
   setUp(() {
     PackageInfo.setMockInitialValues(
       appName: 'BetterImposter',
-      packageName: 'com.betterimposter.app',
+      packageName: 'app.betterimposter',
       version: '1.0.0',
       buildNumber: '1',
       buildSignature: '',
