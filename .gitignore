@@ -16,6 +16,10 @@ $RECYCLE.BIN/
 *.log
 coverage/
 
+# Duplicates iCloud makes of generated folders
+/build */
+/.flutter-plugins-dependencies *
+
 # Flutter / Dart
 .dart_tool/
 .flutter-plugins

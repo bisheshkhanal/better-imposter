@@ -2032,4 +2032,48 @@ void main() {
       expect(provider.state.secretWord.word, 'Alpha');
     });
   });
+
+  test('countdown catches up after the OS suspends the app', () {
+    fakeAsync((FakeAsync async) {
+      final GameProvider provider = GameProvider(
+        categoriesRepository: _buildRepository(
+          wordsByCategory: <String, List<String>>{
+            'alpha': <String>['Alpha'],
+          },
+        ),
+        random: Random(1),
+      );
+      provider.startGame(
+        _config(
+          playerNames: <String>['A', 'B'],
+          timerEnabled: true,
+          timerSeconds: 120,
+        ),
+      );
+      async.flushMicrotasks();
+      provider.advanceReveal();
+      provider.advanceReveal();
+
+      async.elapse(const Duration(seconds: 10));
+      expect(provider.state.remainingSeconds, 110);
+
+      // Time passes without any timer firing, as on a locked phone.
+      async.elapseBlocking(const Duration(seconds: 60));
+      async.elapse(const Duration(seconds: 1));
+      expect(provider.state.remainingSeconds, 49);
+
+      // Time spent paused does not count.
+      provider.pauseTimer();
+      async.elapseBlocking(const Duration(seconds: 60));
+      provider.resumeTimer();
+      async.elapse(const Duration(seconds: 1));
+      expect(provider.state.remainingSeconds, 48);
+
+      async.elapseBlocking(const Duration(minutes: 5));
+      async.elapse(const Duration(seconds: 1));
+      expect(provider.state.remainingSeconds, 0);
+      expect(provider.state.phase, GamePhase.discussion);
+      provider.dispose();
+    });
+  });
 }

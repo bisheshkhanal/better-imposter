@@ -86,7 +86,7 @@ Widget _buildTestAppWithRouter({
       ),
     ],
     child: MaterialApp.router(
-      theme: AppTheme.caseFile,
+      theme: AppTheme.offCentre,
       routerConfig: GoRouter(
         initialLocation: initialLocation,
         routes: [
@@ -127,7 +127,7 @@ Widget _buildTestApp({
       ),
     ],
     child: MaterialApp(
-      theme: AppTheme.caseFile,
+      theme: AppTheme.offCentre,
       home: const RevealScreen(),
     ),
   );
@@ -304,7 +304,7 @@ void main() {
       await _holdCard(tester);
 
       expect(find.byKey(const Key('reveal.hint')), findsOneWidget);
-      expect(find.text('HINT'), findsOneWidget);
+      expect(find.text('Hint:'), findsOneWidget);
       expect(find.text('TRUNK'), findsOneWidget);
     });
 
@@ -650,7 +650,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.caseFile,
+            theme: AppTheme.offCentre,
             home: const RevealScreen(),
           ),
         ),
@@ -722,7 +722,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should show quit dialog
-      expect(find.text('QUIT THE CASE?'), findsOneWidget);
+      expect(find.text('LEAVE THIS GAME?'), findsOneWidget);
     });
 
     testWidgets('cancel stays on reveal screen', (WidgetTester tester) async {

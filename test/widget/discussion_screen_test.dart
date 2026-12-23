@@ -87,7 +87,7 @@ Widget _buildTestApp({
       ),
     ],
     child: MaterialApp(
-      theme: AppTheme.caseFile,
+      theme: AppTheme.offCentre,
       home: const DiscussionScreen(),
     ),
   );
@@ -113,7 +113,7 @@ Widget _buildTestAppWithRouter({
       ),
     ],
     child: MaterialApp.router(
-      theme: AppTheme.caseFile,
+      theme: AppTheme.offCentre,
       routerConfig: GoRouter(
         initialLocation: initialLocation,
         routes: [
@@ -169,9 +169,9 @@ void main() {
 
       // Should show turn label with player name
       expect(find.byKey(const Key('discussion.turnLabel')), findsOneWidget);
-      expect(find.textContaining('TURN 1'), findsOneWidget);
+      expect(find.textContaining('Speaker 1'), findsOneWidget);
       expect(find.text('ALEX'), findsWidgets);
-      expect(find.text('FIRST UP'), findsOneWidget);
+      expect(find.text('Goes first'), findsOneWidget);
     });
 
     testWidgets('shows turn 3 with third player name',
@@ -204,7 +204,7 @@ void main() {
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('TURN 3'), findsOneWidget);
+      expect(find.textContaining('Speaker 3'), findsOneWidget);
       expect(find.text('CAROL'), findsWidgets);
     });
   });
@@ -252,7 +252,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.caseFile,
+            theme: AppTheme.offCentre,
             home: const DiscussionScreen(),
           ),
         ),
@@ -310,7 +310,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.caseFile,
+            theme: AppTheme.offCentre,
             home: const DiscussionScreen(),
           ),
         ),
@@ -394,7 +394,7 @@ void main() {
       await tester.pumpWidget(_buildTestApp(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.text("TIME'S UP"), findsOneWidget);
+      expect(find.text('TIME’S UP'), findsOneWidget);
     });
 
     testWidgets('game does NOT end automatically when timer hits zero',
@@ -435,7 +435,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.caseFile,
+            theme: AppTheme.offCentre,
             home: const DiscussionScreen(),
           ),
         ),
@@ -490,7 +490,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.caseFile,
+            theme: AppTheme.offCentre,
             home: const DiscussionScreen(),
           ),
         ),
@@ -549,7 +549,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: AppTheme.caseFile,
+            theme: AppTheme.offCentre,
             home: const DiscussionScreen(),
           ),
         ),
@@ -594,7 +594,7 @@ void main() {
       expect(find.byKey(const Key('discussion.revealWord')), findsOneWidget);
 
       // Secret word should NOT be visible yet
-      expect(find.text('Apple'), findsNothing);
+      expect(find.text('APPLE'), findsNothing);
     });
 
     testWidgets('reveal word requires confirmation dialog',
@@ -615,11 +615,13 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap reveal word button
+      await tester
+          .ensureVisible(find.byKey(const Key('discussion.revealWord')));
       await tester.tap(find.byKey(const Key('discussion.revealWord')));
       await tester.pumpAndSettle();
 
       // Confirmation dialog should appear
-      expect(find.text('REVEAL THE WORD?'), findsOneWidget);
+      expect(find.text('SHOW THE WORD?'), findsOneWidget);
     });
 
     testWidgets('canceling reveal dialog does not show word',
@@ -640,6 +642,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap reveal word button
+      await tester
+          .ensureVisible(find.byKey(const Key('discussion.revealWord')));
       await tester.tap(find.byKey(const Key('discussion.revealWord')));
       await tester.pumpAndSettle();
 
@@ -648,7 +652,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Secret word should still not be visible
-      expect(find.text('Apple'), findsNothing);
+      expect(find.text('APPLE'), findsNothing);
     });
 
     testWidgets('confirming reveal dialog shows secret word',
@@ -669,6 +673,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap reveal word button
+      await tester
+          .ensureVisible(find.byKey(const Key('discussion.revealWord')));
       await tester.tap(find.byKey(const Key('discussion.revealWord')));
       await tester.pumpAndSettle();
 
@@ -728,7 +734,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp.router(
-            theme: AppTheme.caseFile,
+            theme: AppTheme.offCentre,
             routerConfig: GoRouter(
               initialLocation: AppRoutes.discussion,
               routes: [
@@ -791,7 +797,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should show quit dialog
-      expect(find.text('QUIT THE CASE?'), findsOneWidget);
+      expect(find.text('LEAVE THIS GAME?'), findsOneWidget);
     });
 
     testWidgets('cancel stays on discussion screen',

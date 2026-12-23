@@ -83,7 +83,7 @@ Widget _buildTestApp({
 
   final Widget app = MaterialApp.router(
     routerConfig: router,
-    theme: AppTheme.caseFile,
+    theme: AppTheme.offCentre,
   );
 
   if (effectiveGameState == null) {
@@ -325,9 +325,10 @@ void main() {
       await tester.tap(find.text('Show Dialog'));
       await tester.pumpAndSettle();
 
-      expect(find.text('QUIT THE CASE?'), findsOneWidget);
+      expect(find.text('LEAVE THIS GAME?'), findsOneWidget);
       expect(
-        find.text('Round progress and the current verdict will be lost.'),
+        find.text(
+            'This round and all scores will be lost. Your players and settings stay.'),
         findsOneWidget,
       );
       expect(find.byKey(const Key('confirmQuit.cancel')), findsOneWidget);
@@ -355,7 +356,7 @@ void main() {
       await tester.tap(find.byKey(const Key('confirmQuit.cancel')));
       await tester.pumpAndSettle();
 
-      expect(find.text('QUIT THE CASE?'), findsNothing);
+      expect(find.text('LEAVE THIS GAME?'), findsNothing);
     });
   });
 
@@ -379,7 +380,7 @@ void main() {
           await tester.pumpAndSettle();
 
           // Confirm dialog should appear
-          expect(find.text('QUIT THE CASE?'), findsOneWidget);
+          expect(find.text('LEAVE THIS GAME?'), findsOneWidget);
         },
       );
 
@@ -402,7 +403,7 @@ void main() {
           await tester.pumpAndSettle();
 
           // Dialog dismissed, still on game screen
-          expect(find.text('QUIT THE CASE?'), findsNothing);
+          expect(find.text('LEAVE THIS GAME?'), findsNothing);
           expect(find.byType(ConfirmQuitScope), findsOneWidget);
         },
       );
@@ -426,7 +427,7 @@ void main() {
           await tester.pumpAndSettle();
 
           // Should be at setup screen now (no ConfirmQuitScope)
-          expect(find.text('QUIT THE CASE?'), findsNothing);
+          expect(find.text('LEAVE THIS GAME?'), findsNothing);
           expect(find.byKey(const Key('setup.title')), findsOneWidget);
           expect(find.byType(ConfirmQuitScope), findsNothing);
         },
@@ -449,7 +450,7 @@ void main() {
         await widgetsBinding.handlePopRoute();
         await tester.pumpAndSettle();
 
-        expect(find.text('QUIT THE CASE?'), findsOneWidget);
+        expect(find.text('LEAVE THIS GAME?'), findsOneWidget);
       },
     );
 
@@ -472,7 +473,7 @@ void main() {
         await tester.tap(find.byKey(const Key('confirmQuit.cancel')));
         await tester.pumpAndSettle();
 
-        expect(find.text('QUIT THE CASE?'), findsNothing);
+        expect(find.text('LEAVE THIS GAME?'), findsNothing);
         expect(find.byType(ConfirmQuitScope), findsOneWidget);
       },
     );
@@ -496,7 +497,7 @@ void main() {
         await tester.tap(find.byKey(const Key('confirmQuit.quit')));
         await tester.pumpAndSettle();
 
-        expect(find.text('QUIT THE CASE?'), findsNothing);
+        expect(find.text('LEAVE THIS GAME?'), findsNothing);
         expect(find.byKey(const Key('setup.title')), findsOneWidget);
         expect(find.byType(ConfirmQuitScope), findsNothing);
       },
@@ -518,7 +519,7 @@ void main() {
         await widgetsBinding.handlePopRoute();
         await tester.pumpAndSettle();
 
-        expect(find.text('QUIT THE CASE?'), findsOneWidget);
+        expect(find.text('LEAVE THIS GAME?'), findsOneWidget);
       },
     );
 
@@ -541,7 +542,7 @@ void main() {
         await tester.tap(find.byKey(const Key('confirmQuit.cancel')));
         await tester.pumpAndSettle();
 
-        expect(find.text('QUIT THE CASE?'), findsNothing);
+        expect(find.text('LEAVE THIS GAME?'), findsNothing);
         expect(find.byType(ConfirmQuitScope), findsOneWidget);
       },
     );
@@ -565,7 +566,7 @@ void main() {
         await tester.tap(find.byKey(const Key('confirmQuit.quit')));
         await tester.pumpAndSettle();
 
-        expect(find.text('QUIT THE CASE?'), findsNothing);
+        expect(find.text('LEAVE THIS GAME?'), findsNothing);
         expect(find.byKey(const Key('setup.title')), findsOneWidget);
         expect(find.byType(ConfirmQuitScope), findsNothing);
       },

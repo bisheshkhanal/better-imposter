@@ -35,10 +35,14 @@ void main() {
       // Fields 0, 1, 2 pre-exist (kMinPlayers=3 defaults); add from index 3+
       if (i >= 3) {
         final addBtn = find.byKey(const Key('setup.addPlayer'));
+        await tester.ensureVisible(addBtn);
+        await tester.pumpAndSettle();
         await tester.tap(addBtn);
         await tester.pumpAndSettle();
       }
       final field = find.byKey(Key('setup.playerNameField.$i'));
+      await tester.ensureVisible(field);
+      await tester.pumpAndSettle();
       await tester.tap(field);
       await tester.pumpAndSettle();
       await tester.enterText(field, names[i]);
@@ -73,8 +77,14 @@ void main() {
 
   /// Scroll to and tap the "Start Game" button, then wait for game to load.
   Future<void> tapStartGame(WidgetTester tester) async {
+    // The start bar stays hidden until the phone's keyboard has slid away.
     final startBtn = find.byKey(const Key('setup.startGame'));
-    await scrollToVisible(tester, startBtn);
+    for (var i = 0; i < 50 && startBtn.evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(startBtn, findsOneWidget,
+        reason: 'Start bar should return once the keyboard closes');
+    await tester.pumpAndSettle();
     // Verify button is enabled before tapping
     final btn = tester.widget<ElevatedButton>(startBtn);
     expect(
@@ -117,6 +127,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(field, words);
     await tester.pumpAndSettle();
+    // Closing the keyboard brings the start bar back.
+    final done = find.byKey(const Key('options.customWords.done'));
+    if (done.evaluate().isNotEmpty) {
+      await tester.ensureVisible(done);
+      await tester.pumpAndSettle();
+      await tester.tap(done);
+      await tester.pumpAndSettle();
+    }
   }
 
   /// Vote for a player and submit the vote.
@@ -146,6 +164,28 @@ void main() {
     if (allVotesSubmitted.evaluate().isNotEmpty) {
       // Wait for the navigation delay
       await tester.pumpAndSettle(const Duration(seconds: 3));
+    }
+  }
+
+  /// Everyone votes for [targetId], by default an innocent player so the round
+  /// ends without the imposter's last chance. Nobody can vote for themselves,
+  /// so the target votes for the first other player instead.
+  Future<void> everyoneVotesFor(
+    WidgetTester tester, {
+    String? targetId,
+  }) async {
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(BetterImposterApp)),
+    );
+    final players = container.read(gameProvider).players;
+    final target = targetId ?? players.firstWhere((p) => !p.isImposter).id;
+    for (final voter in players) {
+      await voteAndAdvance(
+        tester,
+        voter.id == target
+            ? players.firstWhere((p) => p.id != target).id
+            : target,
+      );
     }
   }
 
@@ -210,6 +250,7 @@ void main() {
 
       // 8. Tap "Reveal Word" -> confirm dialog appears
       final revealWordBtn = find.byKey(const Key('discussion.revealWord'));
+      await tester.ensureVisible(revealWordBtn);
       await tester.tap(revealWordBtn);
       await tester.pumpAndSettle();
 
@@ -221,7 +262,7 @@ void main() {
 
       // 10. The secret word is now revealed on screen
       expect(
-        find.text('Secret Word:'),
+        find.text('The word is'),
         findsOneWidget,
         reason: 'Secret word should be revealed after confirming',
       );
@@ -421,32 +462,8 @@ void main() {
         reason: 'Should be on voting screen with current voter displayed',
       );
 
-      // 9. All 4 players vote (each votes for player at index 0 to guarantee majority)
-      // We need to collect player IDs from the game state to vote correctly
-      // Since we don't have direct access, we'll vote for the first available player card
-      // Each voter sees 3 other players, so we just pick the first card each time
-      for (var i = 0; i < 4; i++) {
-        // Find the first player card (any player card key starts with 'voting.playerCard.')
-        final playerCards = find.byWidgetPredicate(
-          (widget) =>
-              widget.key is ValueKey<String> &&
-              (widget.key! as ValueKey<String>)
-                  .value
-                  .startsWith('voting.playerCard.'),
-        );
-        expect(playerCards, findsWidgets,
-            reason:
-                'At least one player card should be visible for voter ${i + 1}');
-
-        // Get the first player card's ID from its key
-        final firstCard = playerCards.first;
-        final widget = tester.widget(firstCard);
-        final key = widget.key! as ValueKey<String>;
-        final targetPlayerId = key.value.replaceFirst('voting.playerCard.', '');
-
-        // Vote for this player
-        await voteAndAdvance(tester, targetPlayerId);
-      }
+      // 9. All 4 players vote, with a clear majority against an innocent player
+      await everyoneVotesFor(tester);
 
       // 10. RoundEndScreen should be visible after all votes
       expect(
@@ -492,20 +509,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // 7. All 3 players vote
-      for (var i = 0; i < 3; i++) {
-        final playerCards = find.byWidgetPredicate(
-          (widget) =>
-              widget.key is ValueKey<String> &&
-              (widget.key! as ValueKey<String>)
-                  .value
-                  .startsWith('voting.playerCard.'),
-        );
-        final firstCard = playerCards.first;
-        final widget = tester.widget(firstCard);
-        final key = widget.key! as ValueKey<String>;
-        final targetPlayerId = key.value.replaceFirst('voting.playerCard.', '');
-        await voteAndAdvance(tester, targetPlayerId);
-      }
+      await everyoneVotesFor(tester);
 
       // 8. Verify we're on round end screen
       expect(
@@ -517,6 +521,8 @@ void main() {
       // 9. Tap "Play Again (Same Setup)" button
       final playAgainBtn = find.byKey(const Key('roundEnd.playAgainSameSetup'));
       expect(playAgainBtn, findsOneWidget);
+      await tester.ensureVisible(playAgainBtn);
+      await tester.pumpAndSettle();
       await tester.tap(playAgainBtn);
       await tester.pumpAndSettle(const Duration(seconds: 2));
 
@@ -557,20 +563,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // 7. All 3 players vote
-      for (var i = 0; i < 3; i++) {
-        final playerCards = find.byWidgetPredicate(
-          (widget) =>
-              widget.key is ValueKey<String> &&
-              (widget.key! as ValueKey<String>)
-                  .value
-                  .startsWith('voting.playerCard.'),
-        );
-        final firstCard = playerCards.first;
-        final widget = tester.widget(firstCard);
-        final key = widget.key! as ValueKey<String>;
-        final targetPlayerId = key.value.replaceFirst('voting.playerCard.', '');
-        await voteAndAdvance(tester, targetPlayerId);
-      }
+      await everyoneVotesFor(tester);
 
       // 8. Verify we're on round end screen
       expect(
@@ -583,6 +576,8 @@ void main() {
       final playAgainBtn =
           find.byKey(const Key('roundEnd.playAgainNewCategories'));
       expect(playAgainBtn, findsOneWidget);
+      await tester.ensureVisible(playAgainBtn);
+      await tester.pumpAndSettle();
       await tester.tap(playAgainBtn);
       await tester.pumpAndSettle(const Duration(seconds: 2));
 
@@ -624,20 +619,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // 7. All 3 players vote
-      for (var i = 0; i < 3; i++) {
-        final playerCards = find.byWidgetPredicate(
-          (widget) =>
-              widget.key is ValueKey<String> &&
-              (widget.key! as ValueKey<String>)
-                  .value
-                  .startsWith('voting.playerCard.'),
-        );
-        final firstCard = playerCards.first;
-        final widget = tester.widget(firstCard);
-        final key = widget.key! as ValueKey<String>;
-        final targetPlayerId = key.value.replaceFirst('voting.playerCard.', '');
-        await voteAndAdvance(tester, targetPlayerId);
-      }
+      await everyoneVotesFor(tester);
 
       // 8. Verify we're on round end screen
       expect(
@@ -649,6 +631,8 @@ void main() {
       // 9. Tap "New Game" button
       final newGameBtn = find.byKey(const Key('roundEnd.newGame'));
       expect(newGameBtn, findsOneWidget);
+      await tester.ensureVisible(newGameBtn);
+      await tester.pumpAndSettle();
       await tester.tap(newGameBtn);
       await tester.pumpAndSettle(const Duration(seconds: 2));
 
@@ -700,19 +684,13 @@ void main() {
       final imposterId = imposter.id;
       final secretWord = gameState.secretWord.word;
 
-      // 8. All 3 players vote for the imposter (guarantees crew win)
-      for (var i = 0; i < 3; i++) {
-        await voteAndAdvance(tester, imposterId);
-      }
+      // 8. Everyone accuses the imposter (guarantees crew win)
+      await everyoneVotesFor(tester, targetId: imposterId);
 
-      // 9. RoundEndScreen should be visible with crew win
-      expect(
-        find.byKey(const Key('roundEnd.title')),
-        findsOneWidget,
-        reason: 'Should be on round end screen after all votes submitted',
-      );
+      // 9. The last chance comes first; the result stays hidden until then
+      expect(find.byKey(const Key('roundEnd.title')), findsNothing);
 
-      // 10. Verify the imposter guess modal appears (single imposter + crew win)
+      // 10. The caught imposter gets one guess (single imposter + crew win)
       final guessModalTitle = find.byKey(const Key('imposterGuess.title'));
       expect(
         guessModalTitle,
@@ -743,7 +721,7 @@ void main() {
         reason: 'Result view should be shown after submitting guess',
       );
       expect(
-        find.text('Correct! Imposter wins!'),
+        find.text('NAILED IT'),
         findsOneWidget,
         reason: 'Result should show imposter wins when guess is correct',
       );
@@ -756,7 +734,7 @@ void main() {
 
       // 15. Verify the main round end screen now shows imposter wins
       expect(
-        find.text('Imposter Wins!'),
+        find.text('IMPOSTER WINS!'),
         findsOneWidget,
         reason:
             'Round end screen should show imposter wins after correct guess',
@@ -827,23 +805,7 @@ void main() {
       );
 
       // 11. Round 2: All vote for the same player to break the tie
-      for (var i = 0; i < 4; i++) {
-        final playerCards = find.byWidgetPredicate(
-          (widget) =>
-              widget.key is ValueKey<String> &&
-              (widget.key! as ValueKey<String>)
-                  .value
-                  .startsWith('voting.playerCard.'),
-        );
-        expect(playerCards, findsWidgets,
-            reason:
-                'At least one player card should be visible for voter ${i + 1} in re-vote');
-        final firstCard = playerCards.first;
-        final widget = tester.widget(firstCard);
-        final key = widget.key! as ValueKey<String>;
-        final targetPlayerId = key.value.replaceFirst('voting.playerCard.', '');
-        await voteAndAdvance(tester, targetPlayerId);
-      }
+      await everyoneVotesFor(tester);
 
       // 12. RoundEndScreen should be visible after re-vote resolves
       expect(
@@ -897,19 +859,13 @@ void main() {
       final imposter = gameState.players.firstWhere((p) => p.isImposter);
       final imposterId = imposter.id;
 
-      // 8. All 3 players vote for the imposter (guarantees crew win)
-      for (var i = 0; i < 3; i++) {
-        await voteAndAdvance(tester, imposterId);
-      }
+      // 8. Everyone accuses the imposter (guarantees crew win)
+      await everyoneVotesFor(tester, targetId: imposterId);
 
-      // 9. RoundEndScreen should be visible with crew win
-      expect(
-        find.byKey(const Key('roundEnd.title')),
-        findsOneWidget,
-        reason: 'Should be on round end screen after all votes submitted',
-      );
+      // 9. The last chance comes first; the result stays hidden until then
+      expect(find.byKey(const Key('roundEnd.title')), findsNothing);
 
-      // 10. Verify the imposter guess modal appears (single imposter + crew win)
+      // 10. The caught imposter gets one guess (single imposter + crew win)
       final guessModalTitle = find.byKey(const Key('imposterGuess.title'));
       expect(
         guessModalTitle,
@@ -940,7 +896,7 @@ void main() {
         reason: 'Result view should be shown after submitting guess',
       );
       expect(
-        find.text('Wrong! Crew wins!'),
+        find.text('WRONG'),
         findsOneWidget,
         reason: 'Result should show crew wins when guess is incorrect',
       );
@@ -953,7 +909,7 @@ void main() {
 
       // 15. Verify the main round end screen shows crew wins (preserved)
       expect(
-        find.text('Crew Wins!'),
+        find.text('CREW WINS!'),
         findsOneWidget,
         reason: 'Round end screen should show crew wins after incorrect guess',
       );

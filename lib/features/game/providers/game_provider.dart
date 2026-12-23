@@ -7,6 +7,7 @@ import 'package:better_imposter/features/categories/models/word_entry.dart';
 import 'package:better_imposter/features/game/models/game_state.dart';
 import 'package:better_imposter/features/game/models/player.dart';
 import 'package:better_imposter/features/setup/models/game_config.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Riverpod provider for game state.
@@ -36,6 +37,11 @@ class GameProvider extends StateNotifier<GameState> {
   final Random _random;
   final Set<String> _seenWords = <String>{};
   Timer? _discussionTimer;
+
+  /// Wall-clock time the countdown ends. Null while paused or stopped.
+  /// The OS suspends Dart timers in the background, so counting ticks would
+  /// lose the time a phone spent locked.
+  DateTime? _timerDeadline;
   bool _isDisposed = false;
   bool _isStarting = false;
 
@@ -129,6 +135,7 @@ class GameProvider extends StateNotifier<GameState> {
     if (!state.config.timerEnabled || state.isTimerPaused) {
       return;
     }
+    _timerDeadline = null;
     state = state.copyWith(isTimerPaused: true);
   }
 
@@ -136,6 +143,7 @@ class GameProvider extends StateNotifier<GameState> {
     if (!state.config.timerEnabled || !state.isTimerPaused) {
       return;
     }
+    _setTimerDeadline();
     state = state.copyWith(isTimerPaused: false);
   }
 
@@ -241,7 +249,7 @@ class GameProvider extends StateNotifier<GameState> {
 
   /// Allows the imposter to guess the secret word after crew wins.
   /// Only valid in single-imposter games when the crew has already won.
-  /// If the guess matches (case-insensitive, trimmed), the imposter steals the win.
+  /// If the guess matches [GameState.isSecretWord], the imposter steals the win.
   void imposterGuess(String guess) {
     if (state.imposterGuess != null) return;
 
@@ -264,11 +272,7 @@ class GameProvider extends StateNotifier<GameState> {
     // Store the guess attempt
     state = state.copyWith(imposterGuess: trimmedGuess);
 
-    // Check if guess matches the secret word (case-insensitive)
-    final String normalizedGuess = trimmedGuess.toLowerCase();
-    final String normalizedWord = state.secretWord.word.trim().toLowerCase();
-
-    if (normalizedGuess == normalizedWord) {
+    if (state.isSecretWord(trimmedGuess)) {
       final Map<String, int> adjustedScores =
           Map<String, int>.from(state.sessionScores);
       for (final Player player in state.players) {
@@ -441,30 +445,38 @@ class GameProvider extends StateNotifier<GameState> {
       return;
     }
 
+    _setTimerDeadline();
     _discussionTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (state.phase != GamePhase.discussion) {
         _stopTimer();
         return;
       }
 
-      // Skip countdown if timer is paused
-      if (state.isTimerPaused) {
+      final DateTime? deadline = _timerDeadline;
+      if (state.isTimerPaused || deadline == null) {
         return;
       }
 
-      final int nextValue = state.remainingSeconds - 1;
-      if (nextValue <= 0) {
-        state = state.copyWith(remainingSeconds: 0);
-        _stopTimer();
-        return;
+      // Rounding absorbs tick jitter. The clamp keeps the countdown from
+      // running backwards if the device clock is changed.
+      final int nextValue =
+          (deadline.difference(clock.now()).inMilliseconds / 1000)
+              .round()
+              .clamp(0, state.remainingSeconds);
+      if (nextValue != state.remainingSeconds) {
+        state = state.copyWith(remainingSeconds: nextValue);
       }
-
-      state = state.copyWith(remainingSeconds: nextValue);
+      if (nextValue == 0) _stopTimer();
     });
+  }
+
+  void _setTimerDeadline() {
+    _timerDeadline = clock.now().add(Duration(seconds: state.remainingSeconds));
   }
 
   void _stopTimer() {
     _discussionTimer?.cancel();
     _discussionTimer = null;
+    _timerDeadline = null;
   }
 }

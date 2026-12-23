@@ -1,115 +1,121 @@
 import 'package:flutter/material.dart';
 
+import 'package:better_imposter/core/art/rings.dart';
+import 'package:better_imposter/core/art/token.dart';
 import 'package:better_imposter/core/theme/app_theme.dart';
-import 'package:better_imposter/core/widgets/paper_card.dart';
-import 'package:better_imposter/core/widgets/redaction_bar.dart';
+import 'package:better_imposter/core/widgets/field_scaffold.dart';
 import 'package:better_imposter/core/widgets/responsive_frame.dart';
 
-/// Compact, offline rules for the Case File game flow.
+/// Offline rules. Each step is printed on the field its screen uses, so the
+/// page also teaches the colours: dark means private.
 class HowToPlayScreen extends StatelessWidget {
   const HowToPlayScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return FieldScaffold(
+      field: AppField.home,
       appBar: AppBar(
         title: const Text('HOW TO PLAY', key: Key('howto.title')),
       ),
-      body: ResponsiveFrame(
-        child: SingleChildScrollView(
-          key: const Key('howto.body'),
-          padding: const EdgeInsets.fromLTRB(
-            AppSpace.screen,
-            AppSpace.x4,
-            AppSpace.screen,
-            AppSpace.x8,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Text('THE CASE', style: AppText.display56),
-              const SizedBox(height: AppSpace.x2),
-              Text(
-                'A pass-and-play party game for 3 to 10 players. One phone, one secret word, at least one imposter.',
-                style: AppText.body16.copyWith(color: AppColors.fog),
+      child: SingleChildScrollView(
+        key: const Key('howto.body'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            const _Band(
+              field: AppField.home,
+              title: 'One of you is faking it',
+              text:
+                  'A party game for 3 to 10 players and one phone. Everyone gets the same secret word, except the imposter, who gets nothing and has to bluff.',
+              picture: _OddOneOut(),
+            ),
+            const _Band(
+              field: AppField.hidden,
+              title: '1. Read in private',
+              text:
+                  'Pass the phone around. Press and hold your disc, remember what it says, then let go. The crew sees the word. Imposters see no word, just a hint if hints are on. Dark screens are private, so nobody else looks.',
+              picture: _TwoDiscs(),
+            ),
+            _Band(
+              field: AppField.talk,
+              title: '2. Give a clue',
+              text:
+                  'A random player starts. Say one short clue about the word, then move to the next speaker. Too vague and you look guilty. Too clear and you hand the imposter the word.',
+              picture: Column(
+                children: <Widget>[
+                  Text('ELEPHANT', style: AppText.title24),
+                  const SizedBox(height: AppSpace.x3),
+                  const _Clue(seat: 2, text: '“Tusks.”', note: 'crew'),
+                  const SizedBox(height: AppSpace.x2),
+                  const _Clue(seat: 4, text: '“Um… huge?”', note: 'imposter'),
+                ],
               ),
-              const SizedBox(height: AppSpace.x8),
-              const _Step(
-                number: '01',
-                title: 'Read in private',
-                text:
-                    'Pass the phone around entry order. Press and hold your card, remember your role, then release it. The crew sees the word. Imposters see no word, plus a hint if hints are on.',
-              ),
-              const SizedBox(height: AppSpace.x6),
-              const _Step(
-                number: '02',
-                title: 'Give a clue',
-                text:
-                    'A random player starts. Give a short clue, then move to the next speaker. Keep it specific enough for the crew to trust you and vague enough to hide the word.',
-              ),
-              const SizedBox(height: AppSpace.x6),
-              PaperCard(
-                tab: 'Example',
-                padding: const EdgeInsets.all(AppSpace.x5),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      'THE WORD',
-                      style: AppText.label11.copyWith(
-                        color: AppColors.paperInk.withValues(alpha: 0.6),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpace.x3),
-                    Stack(
-                      alignment: Alignment.center,
-                      children: <Widget>[
-                        Text(
-                          'ELEPHANT',
-                          style: AppText.display32.copyWith(
-                            color: AppColors.paperInk,
-                          ),
-                        ),
-                        const RedactionBar(height: 36),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpace.x3),
-                    Text(
-                      'Crew clue: “Tusks.” Imposter clue: “Huge.”',
-                      style: AppText.body14.copyWith(color: AppColors.paperInk),
-                    ),
-                  ],
+            ),
+            const _Band(
+              field: AppField.hidden,
+              title: '3. Vote in private',
+              text:
+                  'You vote one at a time, and never for yourself. Whoever gets the most votes is accused. With several imposters, catching any one of them wins it for the crew.\n\nA tie starts a fresh vote. After the third tied vote, the imposters win.',
+              picture: _Votes(),
+            ),
+            const _Band(
+              field: AppField.alarm,
+              title: '4. Last chance',
+              text:
+                  'When a single imposter is caught, they get one guess at the word. Capitals, spaces and punctuation don’t matter. A correct guess steals the win.',
+              picture: RingMark(size: 104),
+            ),
+            const _Band(
+              field: AppField.won,
+              title: '5. Keep score',
+              text: 'Points carry over from round to round.',
+              picture: _Points(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Band extends StatelessWidget {
+  const _Band({
+    required this.field,
+    required this.title,
+    required this.text,
+    required this.picture,
+  });
+
+  final AppField field;
+  final String title;
+  final String text;
+  final Widget picture;
+
+  @override
+  Widget build(BuildContext context) {
+    return FieldTheme(
+      field: field,
+      child: ColoredBox(
+        color: field.ground,
+        child: ResponsiveFrame(
+          shrinkWrap: true,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSpace.screen, vertical: AppSpace.x8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Center(child: picture),
+                const SizedBox(height: AppSpace.x5),
+                Semantics(
+                  header: true,
+                  child: Text(title.toUpperCase(), style: AppText.title24),
                 ),
-              ),
-              const SizedBox(height: AppSpace.x8),
-              const _Step(
-                number: '03',
-                title: 'Vote in private',
-                text:
-                    'Everyone votes one at a time and cannot vote for themselves. The player with the most votes is accused. With several imposters, catching any one of them is a crew win.',
-              ),
-              const SizedBox(height: AppSpace.x6),
-              const _Step(
-                number: '04',
-                title: 'Break a tie',
-                text:
-                    'A tie starts a fresh vote. After the third tied vote, the imposters win by default.',
-              ),
-              const SizedBox(height: AppSpace.x6),
-              const _Step(
-                number: '05',
-                title: 'One last chance',
-                text:
-                    'When a single imposter is caught, they get one guess at the secret word. A correct guess steals the win. The guess is trimmed and ignores letter case.',
-              ),
-              const SizedBox(height: AppSpace.x6),
-              const _Step(
-                number: '06',
-                title: 'Count the points',
-                text:
-                    'A crew win gives every crew member 1 point. An imposter win gives every imposter 2 points. A correct single-imposter guess gives that imposter 3 points total and removes the crew award.',
-              ),
-            ],
+                const SizedBox(height: AppSpace.x2),
+                Text(text, style: AppText.body17),
+              ],
+            ),
           ),
         ),
       ),
@@ -117,40 +123,148 @@ class HowToPlayScreen extends StatelessWidget {
   }
 }
 
-class _Step extends StatelessWidget {
-  const _Step({required this.number, required this.title, required this.text});
+/// A row of crew marks with one that does not line up.
+class _OddOneOut extends StatelessWidget {
+  const _OddOneOut();
 
-  final String number;
-  final String title;
+  @override
+  Widget build(BuildContext context) {
+    return FittedBox(
+      child: Row(
+        children: <Widget>[
+          for (int i = 0; i < 5; i++)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: RingMark(size: 58, imposter: i == 3),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TwoDiscs extends StatelessWidget {
+  const _TwoDiscs();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget open(String lead, String word) => Container(
+          width: 148,
+          height: 148,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: AppColors.butter,
+            shape: BoxShape.circle,
+            border: Border.all(color: AppColors.chalk, width: 6),
+          ),
+          child: FittedBox(
+            child: Column(
+              children: <Widget>[
+                Text(lead,
+                    style: AppText.strong15.copyWith(color: AppColors.ink)),
+                Text(word,
+                    style: AppText.title24.copyWith(color: AppColors.ink)),
+              ],
+            ),
+          ),
+        );
+    return FittedBox(
+      child: Row(
+        children: <Widget>[
+          open('The word is', 'ELEPHANT'),
+          const SizedBox(width: AppSpace.x4),
+          open('You are the', 'IMPOSTER'),
+        ],
+      ),
+    );
+  }
+}
+
+class _Clue extends StatelessWidget {
+  const _Clue({required this.seat, required this.text, required this.note});
+
+  final int seat;
   final String text;
+  final String note;
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        SizedBox(
-          width: 56,
-          child: Text(
-            number,
-            style: AppText.display56.copyWith(color: AppColors.signal),
-          ),
-        ),
-        const SizedBox(width: AppSpace.x4),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 5),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(title.toUpperCase(), style: AppText.title22),
-                const SizedBox(height: AppSpace.x2),
-                Text(text,
-                    style: AppText.body16.copyWith(color: AppColors.fog)),
-              ],
+        Token(seat: seat, size: 44),
+        const SizedBox(width: AppSpace.x3),
+        Flexible(child: Text(text, style: AppText.strong17)),
+        const SizedBox(width: AppSpace.x2),
+        Text(note),
+      ],
+    );
+  }
+}
+
+class _Votes extends StatelessWidget {
+  const _Votes();
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: <Widget>[
+          for (final (int seat, int votes) in const <(int, int)>[
+            (0, 1),
+            (4, 3),
+            (7, 0),
+          ])
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Column(
+                children: <Widget>[
+                  for (int i = 0; i < votes; i++)
+                    Container(
+                      width: 14,
+                      height: 14,
+                      margin: const EdgeInsets.only(bottom: 5),
+                      decoration: const BoxDecoration(
+                        color: AppColors.butter,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  Token(seat: seat, size: 60),
+                ],
+              ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Points extends StatelessWidget {
+  const _Points();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget row(String who, String points) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(
+            children: <Widget>[
+              Expanded(child: Text(who, style: AppText.strong17)),
+              const SizedBox(width: AppSpace.x3),
+              Text(points, style: AppText.display34),
+            ],
           ),
-        ),
+        );
+    return Column(
+      children: <Widget>[
+        row('Crew wins: each crew member', '+1'),
+        const Divider(),
+        row('Imposter wins: each imposter', '+2'),
+        const Divider(),
+        row('Win stolen with a guess: the imposter, and nothing for the crew',
+            '+3'),
       ],
     );
   }

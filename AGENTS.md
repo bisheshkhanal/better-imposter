@@ -1,6 +1,6 @@
 # PROJECT KNOWLEDGE BASE
 
-**Updated:** 2026-12-12
+**Updated:** 2026-12-22
 **Live:** https://betterimposter.vercel.app
 
 ## OVERVIEW
@@ -15,9 +15,12 @@ Better Imposter (code name BetterImposter, app id `app.betterimposter`) is a sin
 ├── integration_test/    # end-to-end app flow tests
 ├── test_driver/         # flutter drive entrypoint
 ├── android/ ios/ web/   # platform shells and web host assets
+├── docs/                # MOBILE_RELEASE.md: App Store and Play release guide
+├── .github/workflows/   # CI: tests, web, Android and iOS release builds
 ├── PRD.md               # strongest product + constraint source
 ├── SETUP.md             # local run/build/deploy guide
-├── tool/                # deploy_web.sh, screenshot harness, brand SVG masters
+├── store/play/          # Google Play listing text and graphics
+├── tool/                # deploy_web.sh, screenshot harness, brand image renderer
 └── vercel.json          # static deploy config for prebuilt build/web
 ```
 
@@ -27,6 +30,7 @@ Better Imposter (code name BetterImposter, app id `app.betterimposter`) is a sin
 | App boot | `lib/main.dart`, `lib/app.dart` | `ProviderScope` → `BetterImposterApp` → `MaterialApp.router` |
 | Route wiring | `lib/core/router/` | `AppRoutes` constants + `buildAppRoutes(...)` |
 | Setup flow | `lib/features/setup/` | player validation, category selection, `GameConfig` building |
+| Look and feel | `lib/core/theme/`, `lib/core/art/`, `lib/core/widgets/` | fields, painted art, shared widgets; see DESIGN SYSTEM |
 | Game flow | `lib/features/game/` | reveal/discussion state machine, timer, seen-word tracking |
 | Category/data layer | `lib/features/categories/` | JSON parsing, schema enforcement, random word selection |
 | How to Play | `lib/features/how_to_play/presentation/` | static rules screen, no network deps |
@@ -61,8 +65,12 @@ Read the nearest child file when working in these areas:
 | `AppRoutes` | static constants | `lib/core/router/app_routes.dart` | Canonical route paths (`/`, `/reveal`, `/discussion`, `/voting`, `/round-end`, `/settings`, `/how-to-play`) |
 | `appRouter` | `GoRouter` singleton | `lib/core/router/app_router.dart` | Global router; initial location `/`; voting route has Riverpod redirect guard |
 | `buildAppRoutes(...)` | function | `lib/core/router/app_router.dart` | Route graph factory; `enableSetupPulseAnimation` flag is kept for compatibility and is a no-op |
-| `AppTheme.caseFile` | `ThemeData` | `lib/core/theme/app_theme.dart` | "Case File" theme: ink background, bone text, paper cards, one red (only theme) |
-| `ConfirmQuitScope` | widget | `lib/core/widgets/confirm_quit_scope.dart` | Centralized back-nav handler for all gameplay screens |
+| `AppTheme.offCentre` / `forField(...)` | `ThemeData` | `lib/core/theme/app_theme.dart` | The only theme, built per colour field |
+| `AppField` | immutable class | `lib/core/theme/app_colors.dart` | One poster ground plus every colour allowed on it: `home`, `hidden`, `talk`, `alarm`, `won`, `sheet` |
+| `Token` / `RingMark` / `RingBackdrop` | widgets | `lib/core/art/` | Painted art: player discs, crew and imposter marks, background rings |
+| `SecretDisc` | widget | `lib/features/game/presentation/widgets/secret_disc.dart` | The hold-to-read disc; carries the secrecy rules |
+| `ConfirmQuitScope` / `QuitButton` | widgets | `lib/core/widgets/confirm_quit_scope.dart` | Back-nav handler and visible quit action for gameplay screens (iPhones have no system back) |
+| `KeepAwake` | widget | `lib/core/widgets/keep_awake.dart` | Ref-counted wakelock for reveal, discussion and voting |
 | `kAllCategories` | `List<CategoryMeta>` | `lib/features/setup/providers/setup_provider.dart` | Synchronous display manifest for all 25 bundled categories |
 
 ## CONVENTIONS
@@ -81,18 +89,22 @@ Read the nearest child file when working in these areas:
 - Do not add child `AGENTS.md` files that merely repeat root content; child files should be delta-only.
 
 ## UNIQUE STYLES
-- Current UI is the dark "Case File" design (`AppTheme.caseFile`): ink scaffold, cream paper cards, redaction bars, red stamps. Older PRD theme text still mentions a lighter aesthetic, so confirm intent before restyling.
-- `buildAppRoutes(enableSetupPulseAnimation: ...)` and `SetupScreen(enablePulseAnimation: ...)` remain for call-site compatibility. The Case File design has no looping animation, so both flags do nothing.
+- The UI is the "Off-Centre" poster design (`AppTheme.offCentre`): flat colour fields, patterned player discs, and concentric rings that slip out of line for the imposter. Older PRD theme text describes earlier looks, so do not restyle from it.
+- `buildAppRoutes(enableSetupPulseAnimation: ...)` and `SetupScreen(enablePulseAnimation: ...)` remain for call-site compatibility. Nothing loops on Setup, so both flags do nothing.
 - Gameplay back navigation is centralized through `ConfirmQuitScope`, not screen-specific back handlers.
 - Integration tests keep `gameProvider` alive and reset the singleton router before each run.
 
 ## DESIGN SYSTEM
-- Tokens live in `lib/core/theme/`: `AppColors` (ink, ink2, ink3, line, bone, fog, paper, paperLine, paperInk, signal, signalDim, amber, mint), `AppText` (display, title, body, button, mono label styles), `AppSpace`, `AppRadii`, `AppDurations`, `AppMotion`. `app_theme.dart` re-exports them and builds `AppTheme.caseFile`. Never hardcode hex colours or font names in features.
-- Fonts are bundled TTFs under `assets/fonts/<family>/` (BarlowCondensed for display, Barlow for body and buttons, IBMPlexMono for labels and digits), each with its OFL.txt. The app must work offline, so there is no runtime font fetching and no `google_fonts`.
-- Shared widgets in `lib/core/widgets/`, one per file: `SectionLabel`, `PaperCard`, `RedactionBar`, `Stamp`, `PrimaryButton`, `SecondaryButton`, `SuspectChip`, `MonoCounter`, `ResponsiveFrame` (max width 480). Reach for these before writing a new one-off widget.
-- Motion: page transitions are fade plus 16px slide, 220ms (`CaseFilePageTransitionsBuilder`). Redaction lift 160ms, stamp slam 200ms with `HapticFeedback.heavyImpact`. Selections use `HapticFeedback.selectionClick`, reveal press uses `mediumImpact`. No looping or decorative animation except the discussion timer. Check `AppMotion.reduced(context)` and jump to the end state when it is true.
-- Reveal is hold-to-read: the secret is built only while the card is held, so it never sits in the widget tree when hidden. Tests use `tester.startGesture` on `reveal.tapCard`.
-- Screenshot harness for design review: `flutter test tool/screenshots/screens_test.dart` writes PNGs to `build/screenshots/`. It lives outside `test/` so `flutter test` skips it, and it loads the bundled fonts for real.
+- One idea runs through everything: rings that share a centre mean crew, rings that slip off centre mean imposter. It is the O in the wordmark, the app icon, the art behind the secret, the background rings and the verdict. Draw it only with `paintRings` / `RingMark` in `lib/core/art/rings.dart`, and use it for nothing else.
+- Colour is by field, and fields carry meaning. `AppField.hidden` (dark) means the phone is private: reveal and voting. Bright fields belong to the whole table: `home` cobalt, `talk` pink, `alarm` tomato (last 30 seconds, last chance, imposter win), `won` butter (crew win), `sheet` for dialogs. Do not put a private screen on a bright field or the reverse.
+- Wrap screens in `FieldScaffold(field: ...)`. Shared widgets read `AppField.of(context)`, so features never hardcode hex colours or font names. `test/unit/core/theme/app_field_test.dart` enforces 4.5:1 text and 3:1 controls; add new fields there.
+- Players are tokens: ten discs in `kTokens`, one per seat, each with its own pattern so nobody relies on colour. The seat index comes from entry order and says nothing about roles.
+- Type: Bowlby One for display, always in capitals (its lower case clogs at small sizes), and Atkinson Hyperlegible for everything else, 15px minimum. Both are bundled TTFs under `assets/fonts/<family>/` with their OFL.txt. The app must work offline, so there is no runtime font fetching and no `google_fonts`.
+- Shared widgets in `lib/core/widgets/`, one per file: `FieldScaffold`, `ActionBar` (sticky bottom bar), `PrimaryButton`, `SecondaryButton`, `PillChip`, `Panel`, `SectionHeader`, `PhaseHeader`, `FitName` (big player names that never overflow), `Wordmark`, `ResponsiveFrame` (max width 480). Setup splits into poster and form from 900px wide.
+- Reveal is hold-to-read: the secret is built only while the disc is held. Crew and imposter must match in layout, colour, brightness, timing and haptics; only the words and the near-invisible rings differ. `test/widget/reveal_secrecy_test.dart` compares the two screens.
+- Motion: page transitions 220ms, disc opening 180ms, vote count 3.2s, token flip 900ms with one `heavyImpact`. Nothing loops except the discussion timer. Check `AppMotion.reduced(context)` and jump to the end state when it is true.
+- Icons, splash and link preview are rendered from the app's own painters: `flutter test tool/brand/render_test.dart`, then `dart run flutter_launcher_icons` and `dart run flutter_native_splash:create`. Afterwards restore `ios/Runner.xcodeproj/project.pbxproj` (the icon tool corrupts `ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS`) and `web/favicon.png` (it overwrites the simplified one).
+- Screenshot harness for design review: `flutter test tool/screenshots/screens_test.dart` writes PNGs to `build/screenshots/`. It lives outside `test/` so `flutter test` skips it, and it loads the bundled fonts for real. `test/widget/layout_stress_test.dart` covers every screen at small, landscape, web and large-text sizes with ten long names.
 
 ## COMMANDS
 ```bash
@@ -102,13 +114,18 @@ flutter test
 flutter test test/widget/
 flutter test test/unit/
 flutter test tool/screenshots/screens_test.dart   # design review PNGs in build/screenshots/
+flutter test tool/brand/render_test.dart          # icon, splash, favicon and og.png masters
 flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_flow_test.dart -d chrome
+flutter test integration_test/app_flow_test.dart -d emulator-5554   # same flows on Android
 flutter build web --release
 tool/deploy_web.sh --prod   # clean build, analyze, test, deploy to Vercel
 ```
 
 ## NOTES
-- No CI workflow files are committed; `SETUP.md` only contains an example GitHub Actions workflow.
+- `.github/workflows/ci.yml` runs analyze and tests, then compiles release builds for web, Android (debug-signed) and iOS (unsigned). It does not deploy. Its Flutter version is pinned; bump it with the local SDK.
+- Android Gradle, AGP and Kotlin versions follow the template of the Flutter version in use. Check them after every Flutter upgrade, since Flutter refuses versions below its minimum.
+- iOS uses the UIScene lifecycle (`UIApplicationSceneManifest` plus `FlutterImplicitEngineDelegate`). Apps built with Xcode 27 do not launch without it.
+- `android:allowBackup` is false because the privacy policy says player names never leave the device.
 - Web deploys are prebuilt: Vercel's image has no Flutter SDK, so `tool/deploy_web.sh` builds locally and `.vercelignore` uploads only `build/web`. The Vercel project is `betterimposter` (not git-connected). Unset any stale `VERCEL_TOKEN` env var before using the CLI.
 - Always `flutter clean` before a release web build. A cached `web_plugin_registrant.dart` once shipped without `shared_preferences` and the app hung on the splash screen in release only.
 - `vercel.json` rewrites unknown paths to the app; real files win, so `web/privacy/index.html` and `web/terms/index.html` serve the legal pages at `/privacy` and `/terms`.

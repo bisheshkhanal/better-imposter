@@ -90,7 +90,7 @@ Widget _buildTestAppWithRouter({
       ),
     ],
     child: MaterialApp.router(
-      theme: AppTheme.caseFile,
+      theme: AppTheme.offCentre,
       routerConfig: GoRouter(
         initialLocation: initialLocation,
         routes: [
@@ -270,7 +270,8 @@ void main() {
       expect(find.text('Round End Screen'), findsNothing);
 
       // Wait for delayed navigation
-      await tester.pumpAndSettle(const Duration(seconds: 2));
+      await tester.pump(AppDurations.tally);
+      await tester.pumpAndSettle();
 
       // Should navigate to round end
       expect(find.text('Round End Screen'), findsOneWidget);
@@ -304,11 +305,16 @@ void main() {
       await tester.tap(find.byKey(const Key('voting.submitVote')));
       await tester.pump();
 
+      // Settling here would run the count to its end, so step past the dialog
+      // animations by hand and stay inside the delay.
       await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.byKey(const Key('confirmQuit.quit')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
-      await tester.pump(const Duration(seconds: 3));
+      await tester.pump(AppDurations.tally * 2);
 
       expect(find.text('Setup Screen'), findsOneWidget);
       expect(find.text('Round End Screen'), findsNothing);
@@ -355,7 +361,7 @@ void main() {
 
       // Should be back to first voter without explicit re-vote UI
       expect(find.byKey(const Key('voting.revoteLabel')), findsOneWidget);
-      expect(find.text('TIE. RE-VOTE 2 OF 3'), findsOneWidget);
+      expect(find.text('It’s a tie. Vote 2 of 3.'), findsOneWidget);
       expect(find.text('ALEX'), findsWidgets); // Back to first voter
     });
   });
@@ -388,7 +394,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should show quit dialog
-      expect(find.text('QUIT THE CASE?'), findsOneWidget);
+      expect(find.text('LEAVE THIS GAME?'), findsOneWidget);
     });
 
     testWidgets('confirm quit navigates to setup', (WidgetTester tester) async {
