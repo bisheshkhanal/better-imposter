@@ -65,6 +65,31 @@ class GameState {
   final Map<String, int> sessionScores;
   final int roundsPlayed;
 
+  /// Crew caught the only imposter, who still has one guess at the word.
+  /// The word must stay off screen while this is true.
+  bool get awaitingImposterGuess =>
+      phase == GamePhase.ended &&
+      winner == Winner.crew &&
+      config.imposterCount == 1 &&
+      imposterGuess == null;
+
+  /// Whether [guess] names the secret word.
+  ///
+  /// Ignores case, spacing and punctuation: phone keyboards rewrite
+  /// apostrophes and hyphens, and "spiderman" should match "Spider-Man".
+  bool isSecretWord(String guess) =>
+      _normalizeGuess(guess) == _normalizeGuess(secretWord.word);
+
+  static final RegExp _nonWordCharacters =
+      RegExp(r'[^\p{L}\p{M}\p{N}]', unicode: true);
+
+  static String _normalizeGuess(String text) {
+    final String lower = text.trim().toLowerCase();
+    final String stripped = lower.replaceAll(_nonWordCharacters, '');
+    // A custom word can be symbols or emoji only. Compare those as typed.
+    return stripped.isEmpty ? lower : stripped;
+  }
+
   GameState copyWith({
     GameConfig? config,
     List<Player>? players,

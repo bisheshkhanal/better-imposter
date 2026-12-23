@@ -459,7 +459,7 @@ class SetupNotifier extends StateNotifier<SetupState> {
     }
 
     return GameConfig(
-      playerNames: List<String>.from(state.playerNames),
+      playerNames: state.playerNames.map((String name) => name.trim()).toList(),
       selectedCategoryIds: List<String>.from(state.selectedCategoryIds),
       customWords: List<String>.from(state.customWords),
       imposterCount: state.imposterCount,

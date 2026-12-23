@@ -2,23 +2,21 @@ import 'package:flutter/material.dart';
 
 import 'package:better_imposter/core/theme/app_theme.dart';
 
-/// Full-width red call to action. Label renders uppercase.
+/// Full-width call to action.
 ///
 /// Disabled when [onPressed] is null. Set [busy] to show a spinner and
-/// ignore taps.
+/// ignore taps. Long labels wrap; they are never cut off.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
     required this.label,
     required this.onPressed,
-    this.icon,
     this.busy = false,
     this.buttonKey,
   });
 
   final String label;
   final VoidCallback? onPressed;
-  final IconData? icon;
   final bool busy;
 
   /// Key applied to the inner [ElevatedButton], so tests can read its
@@ -33,31 +31,32 @@ class PrimaryButton extends StatelessWidget {
         key: buttonKey,
         onPressed: busy ? null : onPressed,
         child: busy
-            ? const SizedBox(
-                width: 20,
-                height: 20,
+            ? SizedBox(
+                width: 22,
+                height: 22,
                 child: CircularProgressIndicator(
-                    strokeWidth: 2, color: AppColors.onSignal),
+                  strokeWidth: 3,
+                  color: AppField.of(context).on,
+                  semanticsLabel: 'Starting',
+                ),
               )
-            : _ButtonLabel(label: label, icon: icon),
+            : Text(label.toUpperCase(), textAlign: TextAlign.center),
       ),
     );
   }
 }
 
-/// Full-width hairline button for quieter actions. Label renders uppercase.
+/// Full-width outlined button for the second action on a screen.
 class SecondaryButton extends StatelessWidget {
   const SecondaryButton({
     super.key,
     required this.label,
     required this.onPressed,
-    this.icon,
     this.buttonKey,
   });
 
   final String label;
   final VoidCallback? onPressed;
-  final IconData? icon;
 
   /// Key applied to the inner [OutlinedButton].
   final Key? buttonKey;
@@ -69,34 +68,8 @@ class SecondaryButton extends StatelessWidget {
       child: OutlinedButton(
         key: buttonKey,
         onPressed: onPressed,
-        child: _ButtonLabel(label: label, icon: icon),
+        child: Text(label.toUpperCase(), textAlign: TextAlign.center),
       ),
-    );
-  }
-}
-
-class _ButtonLabel extends StatelessWidget {
-  const _ButtonLabel({required this.label, this.icon});
-
-  final String label;
-  final IconData? icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Text(
-      label.toUpperCase(),
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      textAlign: TextAlign.center,
-    );
-    if (icon == null) return text;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Icon(icon, size: 20),
-        const SizedBox(width: AppSpace.x2),
-        Flexible(child: text),
-      ],
     );
   }
 }

@@ -8,7 +8,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 Widget _buildTestApp({UrlLauncherFn? urlLauncher}) {
   return MaterialApp(
-    theme: AppTheme.caseFile,
+    theme: AppTheme.offCentre,
     home: SettingsScreen(urlLauncher: urlLauncher),
   );
 }
@@ -46,7 +46,7 @@ void main() {
 
     testWidgets('shows static English language', (WidgetTester tester) async {
       await tester.pumpWidget(_buildTestApp());
-      expect(find.text('ENGLISH'), findsOneWidget);
+      expect(find.text('English'), findsOneWidget);
       expect(find.byType(Switch), findsNothing);
     });
 
@@ -73,12 +73,12 @@ void main() {
       });
     }
 
-    testWidgets('shows mono version footer', (WidgetTester tester) async {
+    testWidgets('shows version footer', (WidgetTester tester) async {
       await tester.pumpWidget(_buildTestApp());
       await tester.pump();
       final text =
           tester.widget<Text>(find.byKey(const Key('settings.version')));
-      expect(text.data, 'BETTER IMPOSTER · V1.0.0');
+      expect(text.data, 'Version 1.0.0');
     });
 
     testWidgets('failed launcher shows fallback', (WidgetTester tester) async {

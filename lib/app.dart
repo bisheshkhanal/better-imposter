@@ -11,7 +11,7 @@ class BetterImposterApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'Better Imposter',
       routerConfig: appRouter,
-      theme: AppTheme.caseFile,
+      theme: AppTheme.offCentre,
       debugShowCheckedModeBanner: false,
     );
   }

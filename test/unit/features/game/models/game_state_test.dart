@@ -1,3 +1,4 @@
+import 'package:better_imposter/features/categories/models/word_entry.dart';
 import 'package:better_imposter/features/game/models/game_state.dart';
 import 'package:better_imposter/features/game/models/player.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -149,6 +150,30 @@ void main() {
           throwsUnsupportedError,
         );
       });
+    });
+  });
+
+  group('isSecretWord', () {
+    GameState withWord(String word) => GameState.initial()
+        .copyWith(secretWord: WordEntry(word: word, hint: ''));
+
+    test('ignores case, spacing and punctuation', () {
+      expect(withWord('Spider-Man').isSecretWord(' spiderman '), isTrue);
+      expect(withWord('Spider-Man').isSecretWord('Spider man'), isTrue);
+      expect(
+          withWord("Rubik's Cube").isSecretWord('rubik\u2019s cube'), isTrue);
+      expect(withWord('Spider-Man').isSecretWord('Superman'), isFalse);
+    });
+
+    test('compares symbol-only custom words as typed', () {
+      expect(withWord('🍕').isSecretWord('🍕'), isTrue);
+      expect(withWord('🍕').isSecretWord('🍔'), isFalse);
+      expect(withWord('Pizza').isSecretWord('!!!'), isFalse);
+    });
+
+    test('keeps non-Latin letters and combining marks', () {
+      expect(withWord('नमस्ते').isSecretWord('नमस्ते'), isTrue);
+      expect(withWord('काम').isSecretWord('कम'), isFalse);
     });
   });
 }

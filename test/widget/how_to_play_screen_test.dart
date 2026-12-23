@@ -10,7 +10,7 @@ import 'package:go_router/go_router.dart';
 /// Wraps [HowToPlayScreen] in a [MaterialApp] with the production theme.
 Widget _buildTestApp() {
   return MaterialApp(
-    theme: AppTheme.caseFile,
+    theme: AppTheme.offCentre,
     home: const HowToPlayScreen(),
   );
 }
@@ -26,7 +26,7 @@ Widget _buildRoutedAppAtSetup() {
   return ProviderScope(
     child: MaterialApp.router(
       routerConfig: router,
-      theme: AppTheme.caseFile,
+      theme: AppTheme.offCentre,
     ),
   );
 }

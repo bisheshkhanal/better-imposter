@@ -95,7 +95,7 @@ Widget _buildTestAppWithRouter({
       ),
     ],
     child: MaterialApp.router(
-      theme: AppTheme.caseFile,
+      theme: AppTheme.offCentre,
       routerConfig: GoRouter(
         initialLocation: initialLocation,
         routes: [
@@ -190,7 +190,7 @@ Widget _buildSpyTestApp({
       setupProvider.overrideWith((ref) => spySetup),
     ],
     child: MaterialApp.router(
-      theme: AppTheme.caseFile,
+      theme: AppTheme.offCentre,
       routerConfig: GoRouter(
         initialLocation: AppRoutes.roundEnd,
         routes: [
@@ -248,7 +248,7 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: state));
 
       expect(find.byKey(const Key('roundEnd.scoreboard')), findsOneWidget);
-      expect(find.text('ROUND 3 LEDGER'), findsOneWidget);
+      expect(find.text('SCORES AFTER ROUND 3'), findsOneWidget);
       expect(find.byKey(const Key('roundEnd.score.0')), findsOneWidget);
       expect(find.byKey(const Key('roundEnd.score.2')), findsOneWidget);
       expect(
@@ -286,8 +286,8 @@ void main() {
       expect(find.text('CREW WINS!'), findsOneWidget);
       expect(find.text('Crew identified the imposter!'), findsOneWidget);
       expect(find.text('APPLE'), findsOneWidget);
-      expect(find.text('Bob'), findsOneWidget);
-      expect(find.text('THE IMPOSTER'), findsOneWidget);
+      expect(find.text('BOB'), findsOneWidget);
+      expect(find.text('The imposter'), findsOneWidget);
     });
 
     testWidgets('shows imposter win correctly', (WidgetTester tester) async {
@@ -316,8 +316,8 @@ void main() {
       expect(find.text('IMPOSTER WINS!'), findsOneWidget);
       expect(find.text('Imposter escaped detection!'), findsOneWidget);
       expect(find.text('APPLE'), findsOneWidget);
-      expect(find.text('Bob'), findsOneWidget);
-      expect(find.text('THE IMPOSTER'), findsOneWidget);
+      expect(find.text('BOB'), findsOneWidget);
+      expect(find.text('The imposter'), findsOneWidget);
     });
 
     testWidgets('shows multiple imposters correctly',
@@ -344,8 +344,8 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.text('THE IMPOSTERS'), findsOneWidget);
-      expect(find.text('Bob, Carol'), findsOneWidget);
+      expect(find.text('The imposters'), findsOneWidget);
+      expect(find.text('BOB, CAROL'), findsOneWidget);
     });
 
     testWidgets('shows imposter guess as correct if it matches secret word',
@@ -373,7 +373,7 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.text('IMPOSTER’S GUESS'), findsOneWidget);
+      expect(find.text('The imposter’s guess'), findsOneWidget);
       expect(find.text('apple (Correct)'), findsOneWidget);
     });
 
@@ -403,7 +403,7 @@ void main() {
       await tester.pumpWidget(_buildTestAppWithRouter(gameState: gameState));
       await tester.pumpAndSettle();
 
-      expect(find.text('IMPOSTER’S GUESS'), findsOneWidget);
+      expect(find.text('The imposter’s guess'), findsOneWidget);
       expect(find.text('banana (Incorrect)'), findsOneWidget);
     });
   });
@@ -521,7 +521,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should show correct result
-      expect(find.text('GUESSED IT'), findsOneWidget);
+      expect(find.text('NAILED IT'), findsOneWidget);
       expect(find.byKey(const Key('imposterGuess.continue')), findsOneWidget);
 
       // Tap continue
@@ -967,5 +967,47 @@ void main() {
       // Now navigation should have completed
       expect(find.text('Reveal Screen'), findsOneWidget);
     });
+  });
+
+  List<Player> threePlayers() => const <Player>[
+        Player(id: 'p0', name: 'Ann', isImposter: true, assignedWord: null),
+        Player(id: 'p1', name: 'Ben', isImposter: false, assignedWord: null),
+        Player(id: 'p2', name: 'Cat', isImposter: false, assignedWord: null),
+      ];
+
+  testWidgets('the word is not in the tree while the imposter guesses',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(_buildTestAppWithRouter(
+      gameState: _createEndedState(
+        players: threePlayers(),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Fruit'),
+        winner: Winner.crew,
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('imposterGuess.input')), findsOneWidget);
+    expect(find.text('APPLE'), findsNothing);
+
+    await tester.enterText(find.byKey(const Key('imposterGuess.input')), 'x');
+    await tester.tap(find.byKey(const Key('imposterGuess.submit')));
+    await tester.pumpAndSettle();
+    expect(find.text('APPLE'), findsOneWidget);
+  });
+
+  testWidgets('a final tie names every tied player',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(_buildTestAppWithRouter(
+      gameState: _createEndedState(
+        players: threePlayers(),
+        secretWord: const WordEntry(word: 'Apple', hint: 'Fruit'),
+        winner: Winner.imposter,
+      ).copyWith(
+        votes: const <String, String>{'p0': 'p1', 'p1': 'p2', 'p2': 'p0'},
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Tied'), findsOneWidget);
+    expect(find.text('Ann, Ben, Cat'), findsOneWidget);
+    expect(find.text('Accused'), findsNothing);
   });
 }

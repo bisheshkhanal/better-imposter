@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:better_imposter/core/router/app_routes.dart';
 import 'package:better_imposter/core/theme/app_theme.dart';
+import 'package:better_imposter/core/widgets/field_scaffold.dart';
 import 'package:better_imposter/core/widgets/primary_button.dart';
 import 'package:better_imposter/features/game/providers/game_provider.dart';
 import 'package:better_imposter/features/setup/providers/setup_provider.dart';
@@ -14,29 +15,56 @@ import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 Future<bool?> showConfirmQuitDialog(BuildContext context) {
   return showDialog<bool>(
     context: context,
-    builder: (BuildContext dialogContext) => AlertDialog(
-      title: Text('QUIT THE CASE?', style: AppText.display32),
-      content: Text(
-        'Round progress and the current verdict will be lost.',
-        style: AppText.body16.copyWith(color: AppColors.fog),
-      ),
-      actions: <Widget>[
-        SizedBox(
-          width: double.infinity,
-          child: TextButton(
-            key: const Key('confirmQuit.cancel'),
+    builder: (BuildContext dialogContext) => FieldTheme(
+      field: AppField.sheet,
+      child: AlertDialog(
+        scrollable: true,
+        title: const Text('LEAVE THIS GAME?'),
+        content: const Text(
+          'This round and all scores will be lost. Your players and settings stay.',
+        ),
+        actions: <Widget>[
+          PrimaryButton(
+            buttonKey: const Key('confirmQuit.cancel'),
+            label: 'Keep playing',
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('KEEP PLAYING'),
           ),
-        ),
-        PrimaryButton(
-          buttonKey: const Key('confirmQuit.quit'),
-          label: 'Quit',
-          onPressed: () => Navigator.of(dialogContext).pop(true),
-        ),
-      ],
+          const SizedBox(height: AppSpace.x2),
+          SecondaryButton(
+            buttonKey: const Key('confirmQuit.quit'),
+            label: 'Leave',
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+          ),
+        ],
+      ),
     ),
   );
+}
+
+/// Asks for confirmation, then ends the session and returns to setup.
+Future<void> confirmAndQuit(BuildContext context, WidgetRef ref) async {
+  final bool? shouldQuit = await showConfirmQuitDialog(context);
+  if (shouldQuit == true && context.mounted) {
+    ref.read(gameProvider.notifier).restartFull();
+    ref.read(setupProvider.notifier).resetForNewGame();
+    GoRouter.of(context).go(AppRoutes.setup);
+  }
+}
+
+/// Visible way out of a round. iPhones have no system back button and the
+/// gameplay routes have no page beneath them to swipe back to.
+class QuitButton extends ConsumerWidget {
+  const QuitButton({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return IconButton(
+      key: const Key('game.quit'),
+      tooltip: 'Quit game',
+      icon: const Icon(Icons.close),
+      onPressed: () => confirmAndQuit(context, ref),
+    );
+  }
 }
 
 /// Wraps a child widget with back-navigation interception.
@@ -56,14 +84,8 @@ class ConfirmQuitScope extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (bool didPop, Object? result) async {
-        if (didPop) return;
-        final bool? shouldQuit = await showConfirmQuitDialog(context);
-        if (shouldQuit == true && context.mounted) {
-          ref.read(gameProvider.notifier).restartFull();
-          ref.read(setupProvider.notifier).resetForNewGame();
-          GoRouter.of(context).go(AppRoutes.setup);
-        }
+      onPopInvokedWithResult: (bool didPop, Object? result) {
+        if (!didPop) confirmAndQuit(context, ref);
       },
       child: child,
     );

@@ -18,8 +18,11 @@ Scope: local delta from the repo root `AGENTS.md`.
 - Prefer `find.byKey(...)`; this repo has stable keys for most important UI interactions.
 - Some files mix `testWidgets(...)` and plain `test(...)` in the same file, especially `test/widget/setup_screen_test.dart`.
 - Route smoke tests use `buildAppRoutes(enableSetupPulseAnimation: false)` instead of a special route graph.
-- Reveal tests hold the card with `tester.startGesture(...)` and release with `gesture.up()`; a plain `tester.tap` is a zero-length hold.
+- Reveal tests hold the disc with `tester.startGesture(...)` and release with `gesture.up()`; a plain `tester.tap` is a zero-length hold.
 - Gotchas: double-tap tests need `tap`, `pump()`, `tap`. Widgets below the 800x600 test viewport need `ensureVisible` or a scroll before tapping. `PackageInfo.setMockInitialValues` is cached statically, so version-failure paths need their own file.
+
+- `layout_stress_test.dart` pumps every screen at nine size and text-scale combinations with ten long names. Add new screens and states to its map.
+- `reveal_secrecy_test.dart` compares crew and imposter screens block by block, plus their haptics. If it fails, the reveal leaks the role; do not raise the threshold.
 
 ## ANTI-PATTERNS
 - Do not assume `test/widget/` means widget-only helpers; read the whole file before editing.

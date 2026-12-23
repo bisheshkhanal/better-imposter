@@ -18,6 +18,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:better_imposter/core/theme/app_theme.dart';
 import 'package:better_imposter/core/widgets/confirm_quit_scope.dart';
+import 'package:better_imposter/core/widgets/not_found_screen.dart';
 import 'package:better_imposter/features/categories/data/categories_repository.dart';
 import 'package:better_imposter/features/categories/models/word_entry.dart';
 import 'package:better_imposter/features/game/models/game_state.dart';
@@ -35,9 +36,22 @@ import 'package:better_imposter/features/setup/providers/setup_provider.dart';
 
 const Size _phone = Size(390, 844);
 const Size _smallPhone = Size(320, 568);
+const Size _landscape = Size(844, 390);
 const Size _web = Size(1280, 800);
 
 const List<String> _names = <String>['Maya', 'Jonas', 'Priya', 'Tomas', 'Lena'];
+const List<String> _longNames = <String>[
+  'Bartholomew Featherstonehaughs',
+  'Maximiliana-Konstantina Papado',
+  'Wolfeschlegelsteinhausenberger',
+  'Jo',
+  'Anne-Marie Delacroix-Beaumont',
+  'Priya',
+  'Christopher Montgomery-Wallace',
+  'Lena',
+  'Alexandrina Victoria Hannover',
+  'Tomas',
+];
 const WordEntry _word = WordEntry(word: 'Elephant', hint: 'trunk');
 
 Future<void> _loadFonts() async {
@@ -52,20 +66,10 @@ Future<void> _loadFonts() async {
   }
 
   // Weights are resolved from each font file's own metadata.
-  await load('BarlowCondensed', <String>[
-    'barlow_condensed/BarlowCondensed-Bold.ttf',
-    'barlow_condensed/BarlowCondensed-ExtraBold.ttf',
-    'barlow_condensed/BarlowCondensed-Black.ttf',
-  ]);
-  await load('Barlow', <String>[
-    'barlow/Barlow-Regular.ttf',
-    'barlow/Barlow-Medium.ttf',
-    'barlow/Barlow-SemiBold.ttf',
-  ]);
-  await load('IBMPlexMono', <String>[
-    'ibm_plex_mono/IBMPlexMono-Regular.ttf',
-    'ibm_plex_mono/IBMPlexMono-Medium.ttf',
-    'ibm_plex_mono/IBMPlexMono-SemiBold.ttf',
+  await load('BowlbyOne', <String>['bowlby_one/BowlbyOne-Regular.ttf']);
+  await load('AtkinsonHyperlegible', <String>[
+    'atkinson_hyperlegible/AtkinsonHyperlegible-Regular.ttf',
+    'atkinson_hyperlegible/AtkinsonHyperlegible-Bold.ttf',
   ]);
   // flutter_test does not load the Material icon font by itself.
   // Walk up from the test runner binary to the Flutter SDK cache.
@@ -88,23 +92,23 @@ Future<void> _loadFonts() async {
   }
 }
 
-List<Player> _players({int imposterIndex = 1}) => <Player>[
-      for (int i = 0; i < _names.length; i++)
+List<Player> _players(List<String> names, Set<int> imposters) => <Player>[
+      for (int i = 0; i < names.length; i++)
         Player(
           id: 'p$i',
-          name: _names[i],
-          isImposter: i == imposterIndex,
-          assignedWord: i == imposterIndex ? null : _word,
+          name: names[i],
+          isImposter: imposters.contains(i),
+          assignedWord: imposters.contains(i) ? null : _word,
         ),
     ];
 
-GameConfig _config() => GameConfig(
-      playerNames: _names,
+GameConfig _config(List<String> names, int imposters, bool timer) => GameConfig(
+      playerNames: names,
       selectedCategoryIds: const <String>['animals'],
       customWords: const <String>[],
-      imposterCount: 1,
+      imposterCount: imposters,
       hintEnabled: true,
-      timerEnabled: true,
+      timerEnabled: timer,
       timerSeconds: 180,
     );
 
@@ -123,10 +127,13 @@ GameState _state({
   String? imposterGuess,
   Map<String, int> scores = const <String, int>{},
   int roundsPlayed = 0,
+  List<String> names = _names,
+  Set<int> imposters = const <int>{1},
+  bool timer = true,
 }) {
   return GameState(
-    config: _config(),
-    players: _players(),
+    config: _config(names, imposters.length, timer),
+    players: _players(names, imposters),
     secretWord: _word,
     currentPlayerIndex: currentPlayerIndex,
     phase: phase,
@@ -155,13 +162,23 @@ class _SeededGame extends GameProvider {
 
 class _Shot {
   _Shot(this.name, this.screen,
-      {this.game, this.size = _phone, this.setup, this.act});
+      {this.game,
+      this.size = _phone,
+      this.setup,
+      this.act,
+      this.textScale = 1,
+      this.settle = true});
 
   final String name;
   final Widget screen;
   final GameState? game;
   final Size size;
   final void Function(SetupNotifier)? setup;
+
+  final double textScale;
+
+  /// False when [act] stops an animation midway.
+  final bool settle;
 
   /// Interaction after the first settle, e.g. pressing the reveal card.
   final Future<void> Function(WidgetTester)? act;
@@ -188,7 +205,12 @@ Future<void> _shoot(WidgetTester tester, _Shot shot) async {
         key: key,
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.caseFile,
+          theme: AppTheme.offCentre,
+          builder: (BuildContext context, Widget? child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(shot.textScale)),
+            child: child!,
+          ),
           home: shot.screen,
         ),
       ),
@@ -197,7 +219,7 @@ Future<void> _shoot(WidgetTester tester, _Shot shot) async {
   await tester.pumpAndSettle();
   if (shot.act != null) {
     await shot.act!(tester);
-    await tester.pumpAndSettle();
+    if (shot.settle) await tester.pumpAndSettle();
   }
 
   final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(key));
@@ -212,7 +234,7 @@ Future<void> _shoot(WidgetTester tester, _Shot shot) async {
   await tester.pumpWidget(const SizedBox());
 }
 
-void _fiveSuspects(SetupNotifier n) {
+void _fivePlayers(SetupNotifier n) {
   n.addPlayer();
   n.addPlayer();
   for (int i = 0; i < _names.length; i++) {
@@ -223,6 +245,35 @@ void _fiveSuspects(SetupNotifier n) {
   n.toggleCategory('movies_tv');
   n.setTimerEnabled(true);
 }
+
+void _tenLongNames(SetupNotifier n) {
+  for (int i = 3; i < _longNames.length; i++) {
+    n.addPlayer();
+  }
+  for (int i = 0; i < _longNames.length; i++) {
+    n.updatePlayerName(i, _longNames[i]);
+  }
+  n.toggleAllCategories();
+  n.setImposterCount(4);
+}
+
+/// Casts the last vote, then stops [at] into the count.
+Future<void> Function(WidgetTester) _castLast(Duration at) =>
+    (WidgetTester t) async {
+      await t.tap(find.byKey(const Key('voting.playerCard.p1')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('voting.submitVote')));
+      await t.pump();
+      await t.pump(at);
+      await t.pump();
+    };
+
+const Map<String, String> _firstFourVotes = <String, String>{
+  'p0': 'p1',
+  'p1': 'p3',
+  'p2': 'p1',
+  'p3': 'p0',
+};
 
 Future<void> _hold(WidgetTester tester) async {
   await tester.startGesture(
@@ -251,26 +302,26 @@ void main() {
 
   final shots = <_Shot>[
     _Shot('setup', const SetupScreen(enablePulseAnimation: false),
-        setup: _fiveSuspects),
-    _Shot('setup_files', const SetupScreen(enablePulseAnimation: false),
-        setup: _fiveSuspects, act: (t) async {
+        setup: _fivePlayers),
+    _Shot('setup_words', const SetupScreen(enablePulseAnimation: false),
+        setup: _fivePlayers, act: (t) async {
       await t.drag(
           find.byType(SingleChildScrollView).first, const Offset(0, -640));
     }),
     _Shot('setup_rules', const SetupScreen(enablePulseAnimation: false),
-        setup: _fiveSuspects, act: (t) async {
+        setup: _fivePlayers, act: (t) async {
       await t.drag(
           find.byType(SingleChildScrollView).first, const Offset(0, -3000));
     }),
     _Shot('setup_rules_320', const SetupScreen(enablePulseAnimation: false),
-        setup: _fiveSuspects, size: _smallPhone, act: (t) async {
+        setup: _fivePlayers, size: _smallPhone, act: (t) async {
       await t.drag(
           find.byType(SingleChildScrollView).first, const Offset(0, -3000));
     }),
     _Shot('setup_320', const SetupScreen(enablePulseAnimation: false),
-        setup: _fiveSuspects, size: _smallPhone),
+        setup: _fivePlayers, size: _smallPhone),
     _Shot('setup_web', const SetupScreen(enablePulseAnimation: false),
-        setup: _fiveSuspects, size: _web),
+        setup: _fivePlayers, size: _web),
     _Shot('reveal_hidden', const RevealScreen(),
         game: _state(phase: GamePhase.reveal, currentPlayerIndex: 2)),
     _Shot('reveal_held_crew', const RevealScreen(),
@@ -332,7 +383,7 @@ void main() {
         game: _state(
           phase: GamePhase.ended,
           winner: Winner.imposter,
-          winReason: 'Imposter escaped detection',
+          winReason: 'Imposter escaped detection!',
           votes: const <String, String>{
             'p0': 'p3',
             'p1': 'p0',
@@ -353,7 +404,7 @@ void main() {
         game: _state(
           phase: GamePhase.ended,
           winner: Winner.crew,
-          winReason: 'Crew identified the imposter',
+          winReason: 'Crew identified the imposter!',
           imposterGuess: 'banana',
           votes: const <String, String>{
             'p0': 'p1',
@@ -375,7 +426,7 @@ void main() {
         game: _state(
           phase: GamePhase.ended,
           winner: Winner.crew,
-          winReason: 'Crew identified the imposter',
+          winReason: 'Crew identified the imposter!',
           roundsPlayed: 3,
         )),
     _Shot('round_end_320', const RoundEndScreen(),
@@ -383,7 +434,7 @@ void main() {
         game: _state(
           phase: GamePhase.ended,
           winner: Winner.imposter,
-          winReason: 'Imposter escaped detection',
+          winReason: 'Imposter escaped detection!',
           roundsPlayed: 3,
           scores: const <String, int>{'Maya': 3, 'Jonas': 2},
         )),
@@ -393,7 +444,100 @@ void main() {
       showConfirmQuitDialog(t.element(find.byType(Scaffold)));
       await t.pump();
     }),
+    _Shot('voting_count', const VotingScreen(),
+        settle: false,
+        game: _state(
+            phase: GamePhase.voting,
+            currentVoterIndex: 4,
+            votes: _firstFourVotes),
+        act: _castLast(const Duration(milliseconds: 1000))),
+    _Shot('voting_result', const VotingScreen(),
+        settle: false,
+        game: _state(
+            phase: GamePhase.voting,
+            currentVoterIndex: 4,
+            votes: _firstFourVotes),
+        act: _castLast(const Duration(milliseconds: 2800))),
+    for (final bool right in <bool>[true, false])
+      _Shot('guess_${right ? 'right' : 'wrong'}', const RoundEndScreen(),
+          game: _state(
+            phase: GamePhase.ended,
+            winner: Winner.crew,
+            winReason: 'Crew identified the imposter!',
+            roundsPlayed: 3,
+          ), act: (t) async {
+        await t.enterText(find.byKey(const Key('imposterGuess.input')),
+            right ? 'elephant' : 'hippo');
+        await t.tap(find.byKey(const Key('imposterGuess.submit')));
+      }),
+    _Shot('discussion_no_timer', const DiscussionScreen(),
+        game: _state(
+            phase: GamePhase.discussion,
+            timer: false,
+            currentTurnIndex: 0,
+            firstTurnIndex: 0)),
+    _Shot('round_end_three_imposters', const RoundEndScreen(),
+        game: _state(
+          phase: GamePhase.ended,
+          imposters: const <int>{0, 2, 4},
+          winner: Winner.imposter,
+          winReason: 'Tie after 3 rounds - imposters win by default',
+          votes: const <String, String>{
+            'p0': 'p1',
+            'p1': 'p2',
+            'p2': 'p1',
+            'p3': 'p2',
+          },
+          scores: const <String, int>{'Maya': 2, 'Priya': 2, 'Lena': 2},
+          roundsPlayed: 1,
+        )),
+    _Shot('not_found', const NotFoundScreen()),
+    // Stress: landscape, large text, ten long names.
+    _Shot('reveal_landscape', const RevealScreen(),
+        size: _landscape,
+        game: _state(phase: GamePhase.reveal, currentPlayerIndex: 1),
+        act: _hold),
+    _Shot('discussion_landscape', const DiscussionScreen(),
+        size: _landscape,
+        game: _state(phase: GamePhase.discussion, currentTurnIndex: 2)),
+    _Shot('reveal_text2', const RevealScreen(),
+        textScale: 2,
+        game: _state(phase: GamePhase.reveal, currentPlayerIndex: 1),
+        act: _hold),
+    _Shot('setup_text2', const SetupScreen(enablePulseAnimation: false),
+        textScale: 2, setup: _fivePlayers),
+    _Shot('setup_ten_long', const SetupScreen(enablePulseAnimation: false),
+        setup: _tenLongNames, act: (t) async {
+      await t.drag(
+          find.byType(SingleChildScrollView).first, const Offset(0, -330));
+    }),
+    _Shot('reveal_ten_long_320', const RevealScreen(),
+        size: _smallPhone,
+        game: _state(
+            phase: GamePhase.reveal, names: _longNames, currentPlayerIndex: 2)),
+    _Shot('discussion_ten_long', const DiscussionScreen(),
+        game: _state(
+            phase: GamePhase.discussion,
+            names: _longNames,
+            currentTurnIndex: 0)),
+    _Shot('voting_ten_long', const VotingScreen(),
+        game: _state(
+            phase: GamePhase.voting, names: _longNames, currentVoterIndex: 3)),
+    _Shot('voting_web', const VotingScreen(),
+        size: _web,
+        game: _state(phase: GamePhase.voting, currentVoterIndex: 1)),
+    _Shot('round_end_web', const RoundEndScreen(),
+        size: _web,
+        game: _state(
+          phase: GamePhase.ended,
+          winner: Winner.imposter,
+          winReason: 'Imposter escaped detection!',
+          roundsPlayed: 3,
+          scores: const <String, int>{'Maya': 3, 'Jonas': 2},
+        )),
     _Shot('how_to_play', const HowToPlayScreen()),
+    _Shot('how_to_play_full', const HowToPlayScreen(),
+        size: const Size(390, 2700)),
     _Shot('settings', const SettingsScreen()),
   ];
 
